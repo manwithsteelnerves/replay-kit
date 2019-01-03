@@ -1,0 +1,63 @@
+﻿using UnityEngine;
+using System.Collections;
+using VoxelBusters.Utility;
+using System;
+
+#if UNITY_EDITOR
+using System.Xml;
+
+namespace VoxelBusters.ReplayKit
+{
+	using Internal;
+	public class ReplayKitAndroidManifestGenerator : AndroidManifestGenerator
+	{
+		#region Application Methods
+
+		protected override void WriteApplicationProperties (XmlWriter xmlWriter)
+		{
+			WriteProviderInfo(xmlWriter);
+		}
+
+		private void WriteProviderInfo (XmlWriter _xmlWriter)
+		{
+			// Provider
+			_xmlWriter.WriteComment("Custom File Provider. Sharing from internal folders");
+			_xmlWriter.WriteStartElement("provider");
+			{
+                WriteAttributeString(_xmlWriter, "android", "name", null, "android.support.v4.content.FileProvider");
+				WriteAttributeString(_xmlWriter, "android", "authorities", null, string.Format("{0}.replaykit.fileprovider", PlayerSettings.GetBundleIdentifier()));
+
+				WriteAttributeString(_xmlWriter, "android", "exported", null, "false");
+				WriteAttributeString(_xmlWriter, "android", "grantUriPermissions", null, "true");
+
+				_xmlWriter.WriteStartElement("meta-data");
+				{
+					WriteAttributeString(_xmlWriter, "android", "name", null, "android.support.FILE_PROVIDER_PATHS");
+                    WriteAttributeString(_xmlWriter, "android", "resource", null, "@xml/file_paths");
+				}
+				_xmlWriter.WriteEndElement();
+			}
+			_xmlWriter.WriteEndElement();
+		}
+
+		#endregion
+
+		#region Permission Methods
+
+		protected override void WritePermissions (XmlWriter _xmlWriter)
+		{
+            //Record Audio Permission
+            WriteUsesPermission(_xmlWriter: _xmlWriter,
+                                _name:      "android.permission.RECORD_AUDIO",
+                                _comment:   "Required for recording audio");
+
+            //Camera Permission
+            /*WriteUsesPermission(_xmlWriter: _xmlWriter,
+                                _name: "android.permission.CAMERA",
+                                _comment: "Required for internet access");*/
+        }
+
+		#endregion
+	}
+}
+#endif

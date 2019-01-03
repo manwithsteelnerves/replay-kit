@@ -1,0 +1,25 @@
+fileFormatVersion: 2
+guid: 73ce1eb5f6bfc427fb9ad58cb18a95db
+labels:
+- Android
+- Capture
+- Commentry
+- Gif
+- Ios
+- Record
+- Replay
+- Replaykit
+- Screen
+- Screenrecording
+- Social
+- Video
+timeCreated: 1542786049
+licenseType: Free
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

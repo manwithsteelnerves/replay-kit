@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--DONT MODIFY HERE. AUTO GENERATED DEPENDENCIES FROM ReplayKitAndroidLibraryDependencies.cs.-->
+<dependencies>
+	<androidPackages>
+		<androidPackage
+			spec="com.android.support:support-v4:26+" />
+	</androidPackages>
+</dependencies>
