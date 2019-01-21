@@ -4,7 +4,7 @@ using System.Collections;
 #if UNITY_EDITOR && !(UNITY_WEBPLAYER || UNITY_WEBGL || NETFX_CORE)
 using UnityEditor;
 using System.IO;
-using VoxelBusters.Utility;
+using VoxelBusters.ReplayKit.Common.Utility;
 
 namespace VoxelBusters.ReplayKit.Internal
 {

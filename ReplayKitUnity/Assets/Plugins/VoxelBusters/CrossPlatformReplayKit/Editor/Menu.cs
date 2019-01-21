@@ -3,7 +3,7 @@ using System.Collections;
 
 #if UNITY_EDITOR
 using UnityEditor;
-using VoxelBusters.Utility;
+using VoxelBusters.ReplayKit.Common.Utility;
 
 namespace VoxelBusters.ReplayKit.Internal
 {

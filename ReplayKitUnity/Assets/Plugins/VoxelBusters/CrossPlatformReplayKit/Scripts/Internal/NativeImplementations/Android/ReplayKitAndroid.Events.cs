@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 using System.Collections;
-using VoxelBusters.Utility;
+using VoxelBusters.ReplayKit.Common.Utility;
 
 #if UNITY_ANDROID
 namespace VoxelBusters.ReplayKit.Internal

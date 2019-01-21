@@ -3,6 +3,8 @@
 <dependencies>
 	<androidPackages>
 		<androidPackage
-			spec="com.android.support:support-v4:26+" />
+			spec="com.android.support:support-compat:26+" />
+		<androidPackage
+			spec="com.android.support:design:26+" />
 	</androidPackages>
 </dependencies>

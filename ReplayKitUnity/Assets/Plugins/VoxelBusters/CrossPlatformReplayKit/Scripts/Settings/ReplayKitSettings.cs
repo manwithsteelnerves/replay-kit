@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections;
-using VoxelBusters.Utility;
-using VoxelBusters.UASUtils;
+using VoxelBusters.ReplayKit.Common.Utility;
+using VoxelBusters.ReplayKit.Common.UASUtils;
 using System;
 using System.Xml;
 
@@ -17,13 +17,14 @@ using System.Runtime.CompilerServices;
 
 namespace VoxelBusters.ReplayKit.Internal
 {
+    [AssetCollectionFolderAttribute(Constants.kPluginFolderName)]
     public partial class ReplayKitSettings : SharedScriptableObject<ReplayKitSettings>, IAssetStoreProduct
     {
         #region Constants
 
         // Product info
         private const string kProductName = "Replay Kit";
-        private const string kProductVersion = "1.0.0";
+        private const string kProductVersion = "1.1";
 
         // Pref key
         internal const string kPrefsKeyPropertyModified = "replaykit-property-modified";
@@ -156,13 +157,13 @@ namespace VoxelBusters.ReplayKit.Internal
 #if UNITY_ANDROID
             switch(Android.VideoMaxQuality)
             {
-                case eVideoQuality.QUALITY_1080P:
+                case VideoQuality.QUALITY_1080P:
                     break;
 
-                case eVideoQuality.QUALITY_720P:
+                case VideoQuality.QUALITY_720P:
                     break;
 
-                case eVideoQuality.QUALITY_480P:
+                case VideoQuality.QUALITY_480P:
                     break;
 
             }

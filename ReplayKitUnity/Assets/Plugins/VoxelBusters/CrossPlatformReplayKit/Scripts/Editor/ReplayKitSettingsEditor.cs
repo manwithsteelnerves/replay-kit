@@ -3,8 +3,8 @@ using UnityEngine;
 using System.Collections;
 using UnityEditor;
 using System.Collections.Generic;
-using VoxelBusters.Utility;
-using VoxelBusters.UASUtils;
+using VoxelBusters.ReplayKit.Common.Utility;
+using VoxelBusters.ReplayKit.Common.UASUtils;
 
 using Array		= System.Array;
 

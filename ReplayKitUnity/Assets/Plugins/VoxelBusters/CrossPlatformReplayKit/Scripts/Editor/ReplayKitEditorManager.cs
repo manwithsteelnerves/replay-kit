@@ -4,9 +4,8 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEditor;
-using VoxelBusters.Utility;
 
-using PlayerSettings	= VoxelBusters.Utility.PlayerSettings;
+using PlayerSettings	= VoxelBusters.ReplayKit.Common.Utility.PlayerSettings;
 
 namespace VoxelBusters.ReplayKit.Internal
 {

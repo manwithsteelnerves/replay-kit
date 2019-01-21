@@ -1,7 +1,7 @@
 ﻿#if UNITY_EDITOR
 using System;
 using UnityEditor;
-using VoxelBusters.Utility;
+using VoxelBusters.ReplayKit.Common.Utility;
 using System.Collections.Generic;
 using System.Xml;
 
@@ -59,9 +59,13 @@ namespace VoxelBusters.ReplayKit
 						_xmlWriter.WriteStartElement ("androidPackages");
 						{
 
-                            AndroidDependency _supportLibraryV4Dependency = new AndroidDependency("com.android.support", "support-v4", SupportLibsVersionString);
+                            AndroidDependency _supportLibraryV4Dependency = new AndroidDependency("com.android.support", "support-compat", SupportLibsVersionString);
                             WritePackageDependency(_xmlWriter, _supportLibraryV4Dependency);
-						}
+
+                            AndroidDependency _supportLibraryDesignDependency = new AndroidDependency("com.android.support", "design", SupportLibsVersionString);
+                            WritePackageDependency(_xmlWriter, _supportLibraryDesignDependency);
+
+                        }
 						_xmlWriter.WriteEndElement();
 					}
 					_xmlWriter.WriteEndElement();

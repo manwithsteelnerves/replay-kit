@@ -1,3 +1,5 @@
+1.1
+    Fixed Compatibility with other VB Products
 1.0
 	Initial Release
 	- Record Screen

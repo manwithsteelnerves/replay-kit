@@ -1,4 +1,4 @@
-﻿using VoxelBusters.DesignPatterns;
+﻿using VoxelBusters.ReplayKit.Common.DesignPatterns;
 
 namespace VoxelBusters.ReplayKit
 {

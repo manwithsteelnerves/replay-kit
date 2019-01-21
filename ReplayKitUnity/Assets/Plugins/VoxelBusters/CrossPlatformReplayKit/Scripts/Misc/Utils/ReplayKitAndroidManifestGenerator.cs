@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 using System.Collections;
-using VoxelBusters.Utility;
+using VoxelBusters.ReplayKit.Common.Utility;
 using System;
 
 #if UNITY_EDITOR
