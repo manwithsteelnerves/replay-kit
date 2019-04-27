@@ -18,7 +18,7 @@ import android.view.Display;
 import android.view.WindowManager;
 
 import com.unity3d.player.UnityPlayer;
-import com.voxelbusters.replaykit.MainActivity;
+//import com.voxelbusters.replaykit.MainActivity;
 
 import java.io.File;
 import java.io.IOException;
@@ -41,37 +41,43 @@ public class Helper
     public static PackageManager getPackageManager()
     {
         PackageManager packageManager = getCurrentContext().getPackageManager();
-        return  packageManager;
+        return packageManager;
     }
 
     public static void scanMedia(String path)
     {
         File file = new File(path);
-        Uri uri = Uri.fromFile(file);
+        Uri  uri  = Uri.fromFile(file);
         Intent scanFileIntent = new Intent(
                 Intent.ACTION_MEDIA_SCANNER_SCAN_FILE, uri);
         getCurrentContext().sendBroadcast(scanFileIntent);
     }
 
-    public static String getRecordingsFolder()
+    public static String getRecordingsFolder(boolean useExternalStorage)
     {
-        return getCurrentContext().getFilesDir()+"/ReplayKit";
-        //return Environment.getExternalStorageDirectory() + "/" + getApplicationName();
+        if (useExternalStorage)
+        {
+            return Environment.getExternalStorageDirectory() + "/" + getApplicationName();
+        }
+        else
+        {
+            return getCurrentContext().getFilesDir() + "/ReplayKit";
+        }
     }
 
     public static Point getRawScreenSize()
     {
-        WindowManager wm = (WindowManager) getCurrentContext().getSystemService(Context.WINDOW_SERVICE);
-        Display display = wm.getDefaultDisplay();
-        Point size = new Point();
+        WindowManager wm      = (WindowManager) getCurrentContext().getSystemService(Context.WINDOW_SERVICE);
+        Display       display = wm.getDefaultDisplay();
+        Point         size    = new Point();
         display.getRealSize(size);
         return size;
     }
 
     public static int getDensityDpi()
     {
-        WindowManager wm = (WindowManager) getCurrentContext().getSystemService(Context.WINDOW_SERVICE);
-        Display display = wm.getDefaultDisplay();
+        WindowManager  wm             = (WindowManager) getCurrentContext().getSystemService(Context.WINDOW_SERVICE);
+        Display        display        = wm.getDefaultDisplay();
         DisplayMetrics displayMetrics = new DisplayMetrics();
         display.getMetrics(displayMetrics);
         return displayMetrics.densityDpi;
@@ -83,13 +89,15 @@ public class Helper
         return (config.orientation == ORIENTATION_LANDSCAPE);
     }
 
-    public static  boolean hasPermissions(String... permissions)
+    public static boolean hasPermissions(String... permissions)
     {
         Context context = getCurrentContext();
-        if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && context != null && permissions != null) {
+        if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && context != null && permissions != null)
+        {
             for (String permission : permissions)
             {
-                if (context.checkSelfPermission(permission) != PackageManager.PERMISSION_GRANTED) {
+                if (context.checkSelfPermission(permission) != PackageManager.PERMISSION_GRANTED)
+                {
                     return false;
                 }
             }
@@ -105,8 +113,8 @@ public class Helper
 
     public static String getPackageName()
     {
-        Context context = getCurrentContext();
-        String packageName = context.getPackageName();
+        Context context     = getCurrentContext();
+        String  packageName = context.getPackageName();
 
         return packageName;
     }
@@ -117,12 +125,11 @@ public class Helper
         return authorityName;
     }
 
-
     public static ApplicationInfo getApplicationInfo()
     {
-        Context context = getCurrentContext();
-        PackageManager packageManager = context.getPackageManager();
-        ApplicationInfo appInfo = null;
+        Context         context        = getCurrentContext();
+        PackageManager  packageManager = context.getPackageManager();
+        ApplicationInfo appInfo        = null;
         try
         {
             appInfo = packageManager.getApplicationInfo(getPackageName(), 0);
@@ -137,15 +144,15 @@ public class Helper
 
     public static String getApplicationName()
     {
-        Context context = getCurrentContext();
-        ApplicationInfo appInfo = getApplicationInfo();
-        PackageManager packageManager = context.getPackageManager();
-        String name = packageManager.getApplicationLabel(appInfo).toString();
+        Context         context        = getCurrentContext();
+        ApplicationInfo appInfo        = getApplicationInfo();
+        PackageManager  packageManager = context.getPackageManager();
+        String          name           = packageManager.getApplicationLabel(appInfo).toString();
 
         return name;
     }
 
-    public  static void deleteFolder(String folderPath)
+    public static void deleteFolder(String folderPath)
     {
         File dir = new File(folderPath);
         if (dir.isDirectory())
@@ -160,22 +167,26 @@ public class Helper
         dir.delete();
     }
 
-    public static void deleteFileFromMediaStore(final File file) {
+    public static void deleteFileFromMediaStore(final File file)
+    {
         final ContentResolver contentResolver = getCurrentContext().getContentResolver();
-        String canonicalPath;
+        String                canonicalPath;
         try
         {
             canonicalPath = file.getCanonicalPath();
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             canonicalPath = file.getAbsolutePath();
         }
         final Uri uri = MediaStore.Files.getContentUri("external");
         final int result = contentResolver.delete(uri,
-                MediaStore.Files.FileColumns.DATA + "=?", new String[] {canonicalPath});
-        if (result == 0) {
+                MediaStore.Files.FileColumns.DATA + "=?", new String[]{canonicalPath});
+        if (result == 0)
+        {
             final String absolutePath = file.getAbsolutePath();
-            if (!absolutePath.equals(canonicalPath)) {
+            if (!absolutePath.equals(canonicalPath))
+            {
                 contentResolver.delete(uri,
                         MediaStore.Files.FileColumns.DATA + "=?", new String[]{absolutePath});
             }

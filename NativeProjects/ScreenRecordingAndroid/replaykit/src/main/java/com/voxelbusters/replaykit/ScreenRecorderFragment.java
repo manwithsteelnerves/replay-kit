@@ -1,7 +1,7 @@
 package com.voxelbusters.replaykit;
 
-
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Fragment;
 import android.app.FragmentTransaction;
@@ -10,23 +10,34 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.hardware.display.DisplayManager;
 import android.hardware.display.VirtualDisplay;
+import android.media.MediaCodec;
 import android.media.MediaRecorder;
+import android.media.MediaRecorder.AudioEncoder;
+import android.media.MediaRecorder.AudioSource;
+import android.media.MediaRecorder.OutputFormat;
+import android.media.MediaRecorder.VideoEncoder;
+import android.media.MediaRecorder.VideoSource;
 import android.media.projection.MediaProjection;
 import android.media.projection.MediaProjectionManager;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Build.VERSION;
+import android.os.Build.VERSION_CODES;
 import android.provider.Settings;
 import android.support.annotation.NonNull;
 import android.support.design.widget.Snackbar;
 import android.util.Log;
+import android.view.Surface;
 import android.view.View;
 import android.widget.Toast;
-
 
 import com.voxelbusters.replaykit.datatypes.RecorderProfile;
 import com.voxelbusters.replaykit.interfaces.IRecordingListener;
 import com.voxelbusters.replaykit.utils.Helper;
 import com.voxelbusters.replaykitplugin.R;
+
+import java.util.ArrayList;
+import java.util.Arrays;
 
 import static android.app.Activity.RESULT_OK;
 
@@ -46,22 +57,26 @@ public class ScreenRecorderFragment extends Fragment implements MediaRecorder.On
     // For getting supported profile details
     private RecorderProfile mRecorderProfile;
 
-    private IRecordingListener      mListener;
+    private IRecordingListener mListener;
 
+    private static final int REQUEST_RECORD_PERMISSION_CODE                = 1111;
+    private static final int REQUEST_STORAGE_AUDIO_CAMERA_PERMISSIONS_CODE = 1112;
 
-    private static final int REQUEST_RECORD_PERMISSION_CODE = 1111;
-    private static final int REQUEST_STORAGE_AUDIO_CAMERA_PERMISSIONS_CODE = 1111;
-
-    private String  mRecordingPath;
+    private String mRecordingPath;
 
     private boolean mStartRecording;
+    private boolean mUseExternalStorage;
 
     @Override
-    public void onAttach(Activity activity)
+    public void onAttach(Activity activity) //For backward compatibility
     {
         super.onAttach(activity);
+        onContextAttached(activity);
+    }
 
-        if(mStartRecording)
+    private void onContextAttached(Context context)
+    {
+        if (mStartRecording)
         {
             startRecordingInternal();
         }
@@ -73,14 +88,15 @@ public class ScreenRecorderFragment extends Fragment implements MediaRecorder.On
     }
 
     //startRecording -> startRecordingInternal(do all permissions request) -> startSession(starts media projection intent (dialog for capture permission)) -> startMediaRecorder
-    public void startRecording(boolean isMicEnabled, int quality, float bitRateFactor)
+    public void startRecording(boolean isMicEnabled, int quality, float bitRateFactor, boolean useExternalStorage)
     {
         mStartRecording = true;
-        mIsMicEnabled   = isMicEnabled;
+        mIsMicEnabled = isMicEnabled;
         mPreferredQuality = quality;
-        mBitRateFactor    = bitRateFactor;
+        mBitRateFactor = bitRateFactor;
+        mUseExternalStorage = useExternalStorage;
 
-        if(getActivity() != null) // Else, Wait until the fragment is attached
+        if (getActivity() != null) // Else, Wait until the fragment is attached
         {
             startRecordingInternal();
         }
@@ -95,18 +111,21 @@ public class ScreenRecorderFragment extends Fragment implements MediaRecorder.On
     {
         finish();
 
-        if(mListener != null)
+        if (mListener != null)
+        {
             mListener.onRecordingStopped(mRecordingPath);
+        }
     }
 
     private void cleanup()
     {
-        if(mMediaRecorder !=null)
+        if (mMediaRecorder != null)
         {
-            try {
+            try
+            {
                 mMediaRecorder.stop();
             }
-            catch (IllegalStateException exception)
+            catch (Exception exception)
             {
                 exception.printStackTrace();
             }
@@ -129,37 +148,39 @@ public class ScreenRecorderFragment extends Fragment implements MediaRecorder.On
             }
 
             mIsRecording = false;
-            Helper.scanMedia(mRecordingPath);
+
+            if (mRecordingPath != null)
+            {
+                Helper.scanMedia(mRecordingPath);
+            }
         }
     }
 
     private void startRecordingInternal()
     {
-        String[] PERMISSIONS;
+        ArrayList<String> permissionsList = new ArrayList();
 
-        if(mIsMicEnabled)
+        if (mIsMicEnabled)
         {
-            PERMISSIONS = new String[]{
-//                    Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                    Manifest.permission.RECORD_AUDIO
-            };
-        }
-        else
-        {
-            PERMISSIONS = new String[]{
-//                    Manifest.permission.WRITE_EXTERNAL_STORAGE
-            };
+            permissionsList.add(Manifest.permission.RECORD_AUDIO);
         }
 
+        if (mUseExternalStorage)
+        {
+            permissionsList.add(Manifest.permission.READ_EXTERNAL_STORAGE);
+            permissionsList.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+        }
 
-        mRecordingPath  = null;
-        mIsRecording    = false;
+        mRecordingPath = null;
+        mIsRecording = false;
 
-        if (!Helper.hasPermissions(PERMISSIONS))
+        String[] permissions = permissionsList.toArray(new String[0]);
+
+        if (!Helper.hasPermissions(permissions))
         {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
             {
-                getActivity().requestPermissions(PERMISSIONS, REQUEST_STORAGE_AUDIO_CAMERA_PERMISSIONS_CODE);
+                getActivity().requestPermissions(permissions, REQUEST_STORAGE_AUDIO_CAMERA_PERMISSIONS_CODE);
             }
         }
         else
@@ -167,7 +188,6 @@ public class ScreenRecorderFragment extends Fragment implements MediaRecorder.On
             startSession();
         }
     }
-
 
     private void startSession()
     {
@@ -179,7 +199,7 @@ public class ScreenRecorderFragment extends Fragment implements MediaRecorder.On
         mMediaRecorder.setOnErrorListener(this);
         mProjectionManager = (MediaProjectionManager) getActivity().getSystemService(Context.MEDIA_PROJECTION_SERVICE);
 
-        if(mMediaProjection != null)
+        if (mMediaProjection != null)
         {
             startMediaRecorder();
         }
@@ -195,25 +215,25 @@ public class ScreenRecorderFragment extends Fragment implements MediaRecorder.On
         try
         {
 
-            mRecordingPath = Helper.getRecordingsFolder() + "/" + System.currentTimeMillis() + ".mp4";
+            mRecordingPath = Helper.getRecordingsFolder(mUseExternalStorage) + "/" + System.currentTimeMillis() + ".mp4";
 
             // This creates required directories
             Helper.makePathValid(mRecordingPath);
 
             mMediaRecorder.setOutputFile(mRecordingPath);
-            if(mIsMicEnabled)
+            if (mIsMicEnabled)
             {
-                mMediaRecorder.setAudioSource(MediaRecorder.AudioSource.MIC);
+                mMediaRecorder.setAudioSource(AudioSource.MIC);
             }
 
-            mMediaRecorder.setVideoSource(MediaRecorder.VideoSource.SURFACE);
-            mMediaRecorder.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);
+            mMediaRecorder.setVideoSource(VideoSource.SURFACE);
+            mMediaRecorder.setOutputFormat(OutputFormat.MPEG_4);
             mMediaRecorder.setVideoSize(mRecorderProfile.width, mRecorderProfile.height);
-            mMediaRecorder.setVideoEncoder(MediaRecorder.VideoEncoder.H264);
+            mMediaRecorder.setVideoEncoder(VideoEncoder.H264);
 
-            if(mIsMicEnabled)
+            if (mIsMicEnabled)
             {
-                mMediaRecorder.setAudioEncoder(MediaRecorder.AudioEncoder.AMR_NB);
+                mMediaRecorder.setAudioEncoder(AudioEncoder.AMR_NB);
             }
             mMediaRecorder.setVideoEncodingBitRate(mRecorderProfile.videoBitRate);
             mMediaRecorder.setVideoFrameRate(mRecorderProfile.videoFrameRate);
@@ -228,7 +248,7 @@ public class ScreenRecorderFragment extends Fragment implements MediaRecorder.On
 
             e.printStackTrace();
 
-            if(mListener != null)
+            if (mListener != null)
             {
                 mListener.onRecordingFailed(e.getMessage());
             }
@@ -243,7 +263,7 @@ public class ScreenRecorderFragment extends Fragment implements MediaRecorder.On
         mMediaRecorder.start();
         mIsRecording = true;
 
-        if(mListener != null)
+        if (mListener != null)
         {
             mListener.onRecordingStarted();
         }
@@ -257,19 +277,18 @@ public class ScreenRecorderFragment extends Fragment implements MediaRecorder.On
         fragmentTransaction.remove(this).commit();
     }
 
-
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data)
     {
-        if(requestCode == REQUEST_RECORD_PERMISSION_CODE)
+        if (requestCode == REQUEST_RECORD_PERMISSION_CODE)
         {
-            if(resultCode != RESULT_OK)
+            if (resultCode != RESULT_OK)
             {
                 String message = "Permission denied for screen capture";
 
                 Toast.makeText(this.getActivity(), message, Toast.LENGTH_LONG).show();
 
-                if(mListener != null)
+                if (mListener != null)
                 {
                     mListener.onRecordingFailed(getResources().getString(R.string.screen_capture_permission_denied));
                 }
@@ -286,10 +305,11 @@ public class ScreenRecorderFragment extends Fragment implements MediaRecorder.On
         startMediaRecorder();
     }
 
-
     @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String permissions[], @NonNull int[] grantResults) {
-        switch (requestCode) {
+    public void onRequestPermissionsResult(int requestCode, @NonNull String permissions[], @NonNull int[] grantResults)
+    {
+        switch (requestCode)
+        {
             case REQUEST_STORAGE_AUDIO_CAMERA_PERMISSIONS_CODE:
             {
                 if ((grantResults.length > 0) && (grantResults[0] + grantResults[1]) == PackageManager.PERMISSION_GRANTED)
@@ -303,9 +323,11 @@ public class ScreenRecorderFragment extends Fragment implements MediaRecorder.On
 
                     Snackbar.make(getActivity().findViewById(android.R.id.content), message,
                             Snackbar.LENGTH_INDEFINITE).setAction("ENABLE",
-                            new View.OnClickListener() {
+                            new View.OnClickListener()
+                            {
                                 @Override
-                                public void onClick(View v) {
+                                public void onClick(View v)
+                                {
                                     Intent intent = new Intent();
                                     intent.setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
                                     intent.addCategory(Intent.CATEGORY_DEFAULT);
@@ -317,7 +339,7 @@ public class ScreenRecorderFragment extends Fragment implements MediaRecorder.On
                                 }
                             }).show();
 
-                    if(mListener != null)
+                    if (mListener != null)
                     {
                         mListener.onRecordingFailed(message);
                     }
@@ -332,7 +354,7 @@ public class ScreenRecorderFragment extends Fragment implements MediaRecorder.On
     public void onError(MediaRecorder mr, int what, int extra)
     {
         Log.e("ScreenRecorderFragment", "onError - what : " + what + " extra : " + extra);
-        if(mListener != null)
+        if (mListener != null)
         {
             mListener.onRecordingFailed(getResources().getString(R.string.failure_when_recording));
         }

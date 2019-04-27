@@ -27,6 +27,10 @@ namespace VoxelBusters.ReplayKit.Internal
             [Tooltip("Enabling custom bitrates lets you set recommended bitrates compared to default values which give very big file sizes")]
             private CustomBitRateSetting m_customVideoBitrate;
 
+            [SerializeField]
+            [NotifySettingsOnValueChange]
+            [Tooltip("Use external storage for recording videos. This option allows to save the recorded videos automatically to gallery.")]
+            private bool m_useExternalStorage;
 
             public VideoQuality VideoMaxQuality
 			{
@@ -44,6 +48,13 @@ namespace VoxelBusters.ReplayKit.Internal
                 }
             }
 
+            public bool UseExternalStorageForRecording
+            {
+                get
+                {
+                    return m_useExternalStorage;
+                }
+            }
         }
 	}
 }

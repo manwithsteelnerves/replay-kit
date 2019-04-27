@@ -59,7 +59,7 @@ namespace VoxelBusters.ReplayKit.Internal
         {
             ReplayKitSettings.AndroidSettings androidSettings = ReplayKitSettings.Instance.Android;
             // Setting enableMicrophone to true always as we need microphone for recording the audio always on android
-            Plugin.Call(Native.Methods.START_RECORDING, true, (int)androidSettings.VideoMaxQuality,  androidSettings.CustomBitrateSetting.AllowCustomBitrates ? androidSettings.CustomBitrateSetting.BitrateFactor : -1f);
+            Plugin.Call(Native.Methods.START_RECORDING, true, (int)androidSettings.VideoMaxQuality,  androidSettings.CustomBitrateSetting.AllowCustomBitrates ? androidSettings.CustomBitrateSetting.BitrateFactor : -1f, androidSettings.UseExternalStorageForRecording);
         }
 
         public void StopRecording()

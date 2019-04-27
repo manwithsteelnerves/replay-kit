@@ -24,7 +24,7 @@ namespace VoxelBusters.ReplayKit.Internal
 
         // Product info
         private const string kProductName = "Replay Kit";
-        private const string kProductVersion = "1.1";
+        private const string kProductVersion = "1.2";
 
         // Pref key
         internal const string kPrefsKeyPropertyModified = "replaykit-property-modified";

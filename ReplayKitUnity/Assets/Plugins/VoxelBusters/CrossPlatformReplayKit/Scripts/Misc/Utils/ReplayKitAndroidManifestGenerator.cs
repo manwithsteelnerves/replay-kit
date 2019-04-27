@@ -51,6 +51,17 @@ namespace VoxelBusters.ReplayKit
                                 _name:      "android.permission.RECORD_AUDIO",
                                 _comment:   "Required for recording audio");
 
+            if (ReplayKitSettings.Instance.Android.UseExternalStorageForRecording)
+            {
+                WriteUsesPermission(_xmlWriter: _xmlWriter,
+                                    _name: "android.permission.READ_EXTERNAL_STORAGE",
+                                    _comment: "For reading files from external storage");
+
+                WriteUsesPermission(_xmlWriter: _xmlWriter,
+                                    _name: "android.permission.WRITE_EXTERNAL_STORAGE",
+                                    _comment: "For storing files in external storage");
+            }
+
             //Camera Permission
             /*WriteUsesPermission(_xmlWriter: _xmlWriter,
                                 _name: "android.permission.CAMERA",

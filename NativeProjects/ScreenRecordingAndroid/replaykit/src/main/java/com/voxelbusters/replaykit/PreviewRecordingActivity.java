@@ -33,23 +33,22 @@ import static android.view.View.SYSTEM_UI_FLAG_HIDE_NAVIGATION;
 
 public class PreviewRecordingActivity extends Activity //Don't change this to fragment as Unity WONT support drawing in their view in future.
 {
-    VideoView       videoView = null;
-    ProgressBar     progressBar = null;
-    String          videoPath  = null;
+    VideoView   videoView   = null;
+    ProgressBar progressBar = null;
+    String      videoPath   = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
 
-        if(savedInstanceState == null)
+        if (savedInstanceState == null)
         {
-            Intent intent = getIntent();
+            Intent intent     = getIntent();
             Bundle bundleInfo = intent.getExtras();
 
             String path = bundleInfo.getString("path");
             videoPath = path;
-
 
             setFullScreen();
             setContentView(R.layout.activity_preview_recording);
@@ -57,8 +56,9 @@ public class PreviewRecordingActivity extends Activity //Don't change this to fr
             progressBar = findViewById(R.id.progress_bar_layout);
             videoView = findViewById(R.id.video_view);
 
-            ImageButton cancel = (ImageButton)findViewById(R.id.cancel);
-            cancel.setOnClickListener(new View.OnClickListener() {
+            ImageButton cancel = (ImageButton) findViewById(R.id.cancel);
+            cancel.setOnClickListener(new View.OnClickListener()
+            {
                 @Override
                 public void onClick(View v)
                 {
@@ -67,20 +67,21 @@ public class PreviewRecordingActivity extends Activity //Don't change this to fr
                 }
             });
 
-            ImageButton share = (ImageButton)findViewById(R.id.share);
-            share.setOnClickListener(new View.OnClickListener() {
+            ImageButton share = (ImageButton) findViewById(R.id.share);
+            share.setOnClickListener(new View.OnClickListener()
+            {
                 @Override
-                public void onClick(View v) {
+                public void onClick(View v)
+                {
                     Intent sharingIntent = new Intent(Intent.ACTION_SEND);
                     sharingIntent.setType("video/mp4");
                     File fileToShare = new File(videoPath);
-                    Uri uri = FileProvider.getUriForFile(PreviewRecordingActivity.this, Helper.getFileProviderAuthoityName(), fileToShare);
+                    Uri  uri         = FileProvider.getUriForFile(PreviewRecordingActivity.this, Helper.getFileProviderAuthoityName(), fileToShare);
                     sharingIntent.putExtra(Intent.EXTRA_STREAM, uri);
-                    sharingIntent.setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                    sharingIntent.setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
                     startActivity(Intent.createChooser(sharingIntent, "Share Replay"));
                 }
             });
-
 
             hideProgressSpinner();
             playVideoWithPath(path);
@@ -88,7 +89,8 @@ public class PreviewRecordingActivity extends Activity //Don't change this to fr
     }
 
     @Override
-    public void onWindowFocusChanged(boolean hasFocus) {
+    public void onWindowFocusChanged(boolean hasFocus)
+    {
         super.onWindowFocusChanged(hasFocus);
         if (hasFocus)
         {
@@ -118,20 +120,23 @@ public class PreviewRecordingActivity extends Activity //Don't change this to fr
     {
         getWindow().getDecorView().setSystemUiVisibility(flags);
     }
+
     private void setFullScreen()
     {
 
-requestWindowFeature(Window.FEATURE_NO_TITLE);
-            getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
-
+        requestWindowFeature(Window.FEATURE_NO_TITLE);
+        getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
 
         final int flags = getFullScreenFlags();
         setFullScreenFlags(flags);
         final View decorView = getWindow().getDecorView();
-        decorView.setOnSystemUiVisibilityChangeListener(new View.OnSystemUiVisibilityChangeListener() {
+        decorView.setOnSystemUiVisibilityChangeListener(new View.OnSystemUiVisibilityChangeListener()
+        {
             @Override
-            public void onSystemUiVisibilityChange(int visibility) {
-                if ((visibility & View.SYSTEM_UI_FLAG_FULLSCREEN) == 0) {
+            public void onSystemUiVisibilityChange(int visibility)
+            {
+                if ((visibility & View.SYSTEM_UI_FLAG_FULLSCREEN) == 0)
+                {
                     decorView.setSystemUiVisibility(flags);
                 }
             }
@@ -160,8 +165,7 @@ requestWindowFeature(Window.FEATURE_NO_TITLE);
             return;
         }
 
-
-        videoView.setVideoURI(Uri.parse("file://"+urlPath));
+        videoView.setVideoURI(Uri.parse("file://" + urlPath));
         videoView.setOnPreparedListener(new MediaPlayer.OnPreparedListener()
         {
 
@@ -202,7 +206,7 @@ requestWindowFeature(Window.FEATURE_NO_TITLE);
         videoView.requestFocus();
         videoView.setSystemUiVisibility(SYSTEM_UI_FLAG_FULLSCREEN | SYSTEM_UI_FLAG_HIDE_NAVIGATION);
 
-        videoView.seekTo( 1 );
+        videoView.seekTo(1);
     }
 
     @Override
@@ -240,7 +244,6 @@ requestWindowFeature(Window.FEATURE_NO_TITLE);
         }
     }
 
-
     @Override
     public void onBackPressed()
     {
@@ -257,6 +260,7 @@ requestWindowFeature(Window.FEATURE_NO_TITLE);
             onVideoPlayUserExited();
         }
     }
+
     void cleanup()
     {
         if (videoView != null)

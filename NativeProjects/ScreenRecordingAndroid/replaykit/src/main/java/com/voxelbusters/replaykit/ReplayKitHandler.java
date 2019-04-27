@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.media.CamcorderProfile;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Environment;
 import android.provider.MediaStore;
 import android.support.v4.content.FileProvider;
 import android.util.Log;
@@ -21,10 +22,10 @@ import java.io.File;
 public class ReplayKitHandler implements IRecordingListener
 {
     // Create singleton instance
-    private static ReplayKitHandler	INSTANCE;
-    private static String TAG = "ReplayKitHandler";
-    private Context mContext;
-    private IReplayKitListener mListener;
+    private static ReplayKitHandler   INSTANCE;
+    private static String             TAG = "ReplayKitHandler";
+    private        Context            mContext;
+    private        IReplayKitListener mListener;
 
     private String mRecordingPath;
 
@@ -34,7 +35,7 @@ public class ReplayKitHandler implements IRecordingListener
     {
         if (INSTANCE == null)
         {
-            INSTANCE    = new ReplayKitHandler();
+            INSTANCE = new ReplayKitHandler();
         }
 
         return INSTANCE;
@@ -48,35 +49,36 @@ public class ReplayKitHandler implements IRecordingListener
     // Make constructor private for making singleton interface
     private ReplayKitHandler()
     {
-        mContext    = Helper.getCurrentContext();
+        mContext = Helper.getCurrentContext();
         setListener(new UnityReplayKitListener());//Setting unity listener by default
     }
 
-
     public boolean isRecordingApiAvailable()
     {
-        return  (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP);
+        return (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP);
     }
 
-
-    public void startRecording(boolean isMicEnabled, int preferredQuality, float bitRateFactor)
+    public void startRecording(boolean isMicEnabled, int preferredQuality, float bitRateFactor, boolean useExternalStorage)
     {
-        if(isRecordingApiAvailable())
+        if (isRecordingApiAvailable())
         {
             if (screenRecorderFragment == null)
             {
                 LaunchScreenRecordingFragment();
             }
 
-            // Discarding previous recording
-            discardRecording();
+            if (!useExternalStorage)
+            {
+                // Discarding previous recording
+                discardRecording();
+            }
 
             //CamcorderProfile.QUALITY_1080P - preferredQuality -> for converting from 0,1,2 levels to  QUALITY_1080P, QUALITY_720P, QUALITY_480P
-            screenRecorderFragment.startRecording(isMicEnabled, CamcorderProfile.QUALITY_1080P - preferredQuality, bitRateFactor);
+            screenRecorderFragment.startRecording(isMicEnabled, CamcorderProfile.QUALITY_1080P - preferredQuality, bitRateFactor, useExternalStorage);
         }
         else
         {
-            if(mListener != null)
+            if (mListener != null)
             {
                 mListener.onRecordingFailed(mContext.getResources().getString(R.string.recording_api_unavailable));
             }
@@ -86,16 +88,21 @@ public class ReplayKitHandler implements IRecordingListener
 
     public void stopRecording()
     {
-        if(isRecordingApiAvailable())
+        if (isRecordingApiAvailable())
         {
-            if (screenRecorderFragment != null) {
+            if (screenRecorderFragment != null)
+            {
                 screenRecorderFragment.stopRecording();
                 screenRecorderFragment = null;
+            }
+            else if (mListener != null)
+            {
+                mListener.onRecordingStopped(null);
             }
         }
         else
         {
-            if(mListener != null)
+            if (mListener != null)
             {
                 mListener.onRecordingFailed(mContext.getResources().getString(R.string.recording_api_unavailable));
             }
@@ -105,10 +112,10 @@ public class ReplayKitHandler implements IRecordingListener
     public boolean isRecording()
     {
 
-         if(screenRecorderFragment != null)
-         {
-             return screenRecorderFragment.isRecording();
-         }
+        if (screenRecorderFragment != null)
+        {
+            return screenRecorderFragment.isRecording();
+        }
 
         return false;
     }
@@ -131,21 +138,21 @@ public class ReplayKitHandler implements IRecordingListener
     public boolean previewRecording()
     {
 
-        if(!isRecordingApiAvailable())
+        if (!isRecordingApiAvailable())
         {
-            return  false;
+            return false;
         }
 
         //Show preview activity
-        if(mRecordingPath != null)
+        if (mRecordingPath != null)
         {
-            final Context context = Helper.getCurrentContext();
-            final File videoFile = new File(mRecordingPath);
-            Uri fileUri = FileProvider.getUriForFile(mContext, Helper.getFileProviderAuthoityName(), videoFile);
-            final Intent intent = new Intent(Intent.ACTION_VIEW);
+            final Context context   = Helper.getCurrentContext();
+            final File    videoFile = new File(mRecordingPath);
+            Uri           fileUri   = FileProvider.getUriForFile(mContext, Helper.getFileProviderAuthoityName(), videoFile);
+            final Intent  intent    = new Intent(Intent.ACTION_VIEW);
             intent.setDataAndType(fileUri, "video/mp4");
             intent.setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            intent.putExtra(MediaStore.EXTRA_FINISH_ON_COMPLETION,false);
+            intent.putExtra(MediaStore.EXTRA_FINISH_ON_COMPLETION, false);
 
             Runnable runnable = new Runnable()
             {
@@ -156,9 +163,9 @@ public class ReplayKitHandler implements IRecordingListener
                 }
             };
 
-            ((Activity)context).runOnUiThread(runnable);
+            ((Activity) context).runOnUiThread(runnable);
 
-            return  true;
+            return true;
         }
         else
         {
@@ -169,17 +176,24 @@ public class ReplayKitHandler implements IRecordingListener
 
     public boolean discardRecording()
     {
-        if(!isRecordingApiAvailable()  || mRecordingPath == null)
+        if (!isRecordingApiAvailable() || mRecordingPath == null)
         {
-            return  false;
+            return false;
         }
-
 
         //discard recorded capture. Delete the file.
         File file = new File(mRecordingPath);
-        if(file.exists())
+
+        if (mRecordingPath.contains(Environment.getExternalStorageDirectory().getAbsolutePath()))
         {
-            file.delete();
+            Helper.deleteFileFromMediaStore(file);
+        }
+        else
+        {
+            if (file.exists())
+            {
+                file.delete();
+            }
         }
 
         mRecordingPath = null;
@@ -189,12 +203,7 @@ public class ReplayKitHandler implements IRecordingListener
 
     public String getRecordingPath()
     {
-        return  mRecordingPath;
-    }
-
-    public void deleteAllRecordings()
-    {
-        Helper.deleteFolder(Helper.getRecordingsFolder());
+        return mRecordingPath;
     }
 
     private void LaunchScreenRecordingFragment()
@@ -202,7 +211,7 @@ public class ReplayKitHandler implements IRecordingListener
         screenRecorderFragment = new ScreenRecorderFragment();
 
         FragmentTransaction fragmentTransaction =
-                ((Activity)Helper.getCurrentContext()).getFragmentManager().beginTransaction();
+                ((Activity) Helper.getCurrentContext()).getFragmentManager().beginTransaction();
         fragmentTransaction.add(android.R.id.content, screenRecorderFragment);
 
         screenRecorderFragment.setListener(this);
@@ -213,7 +222,7 @@ public class ReplayKitHandler implements IRecordingListener
     @Override
     public void onRecordingStarted()
     {
-        if(mListener != null)
+        if (mListener != null)
         {
             mListener.onRecordingStarted();
         }
@@ -224,18 +233,20 @@ public class ReplayKitHandler implements IRecordingListener
     {
         mRecordingPath = filePath;
 
-        if(mListener != null)
+        if (mListener != null)
         {
             mListener.onRecordingStopped(filePath);
         }
+        screenRecorderFragment = null;
     }
 
     @Override
     public void onRecordingFailed(String error)
     {
-        if(mListener != null)
+        if (mListener != null)
         {
             mListener.onRecordingFailed(error);
         }
+        screenRecorderFragment = null;
     }
 }

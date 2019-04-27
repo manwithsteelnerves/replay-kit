@@ -78,6 +78,7 @@ public class RecorderProfile
             int camcorderProfileHeight  = (int)((isLandscape ? camcorderProfile.videoFrameHeight : camcorderProfile.videoFrameWidth));
 
 
+            float aspectRatio = size.y/(size.x * 1.0f);
             if(camcorderProfileWidth >= size.x  && camcorderProfileHeight >= size.y)
             {
                 recorderProfile.width   = size.x;
@@ -85,19 +86,22 @@ public class RecorderProfile
             }
             else
             {
-
+                recorderProfile.width = camcorderProfileWidth;
+                recorderProfile.height = camcorderProfileHeight;
+            }
+            /*else
+            {
                 if (isLandscape)
                 {
-                    recorderProfile.width = size.x * camcorderProfileHeight / size.y;
+                    recorderProfile.width = (int)((1/aspectRatio) * camcorderProfileHeight);
                     recorderProfile.height = camcorderProfileHeight;
                 }
                 else
                 {
-                    recorderProfile.width   = camcorderProfileWidth;
-                    recorderProfile.height  = size.y * camcorderProfileWidth / size.x;
+                    recorderProfile.width          = camcorderProfileWidth;
+                    recorderProfile.height           = (int)(camcorderProfileWidth * aspectRatio);
                 }
-
-            }
+            }*/
 
             recorderProfile.videoBitRate    = getPreferredBitRate(camcorderProfile.quality, camcorderProfile.videoBitRate, bitRateFactor);
 

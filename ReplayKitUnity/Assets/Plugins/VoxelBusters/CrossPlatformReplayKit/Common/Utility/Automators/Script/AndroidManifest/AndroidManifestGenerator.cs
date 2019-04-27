@@ -198,38 +198,28 @@ namespace VoxelBusters.ReplayKit.Common.Utility
 
         protected void WriteAttributeString(XmlWriter _xmlWriter, string _prefix, string _localName, string _nameSpace, string _value)
         {
-#if UNITY_2017_1_OR_NEWER
-            if (GetAPICompatibilityLevel() == ApiCompatibilityLevel.NET_4_6
-#if UNITY_2018_1_OR_NEWER
-                || 
-                GetAPICompatibilityLevel() == ApiCompatibilityLevel.NET_2_0_Subset
-#endif
-               )
+#if NET_4_6 || NET_STANDARD_2_0
+            if (string.IsNullOrEmpty(_prefix) && string.IsNullOrEmpty(_nameSpace))
+                _xmlWriter.WriteAttributeString(_localName, _value);
+            else
+                _xmlWriter.WriteAttributeString(_prefix, _localName, _nameSpace, _value);
+#else
+            if (!string.IsNullOrEmpty(_nameSpace))
             {
-				if (string.IsNullOrEmpty (_prefix) && string.IsNullOrEmpty (_nameSpace))
-					_xmlWriter.WriteAttributeString (_localName, _value);
-				else
-					_xmlWriter.WriteAttributeString (_prefix, _localName, _nameSpace, _value);
-			}
-			else
-#endif
+                _xmlWriter.WriteAttributeString(_prefix + ":" + _localName, _nameSpace, _value);
+            }
+            else if (!string.IsNullOrEmpty(_prefix))
             {
-				if (!string.IsNullOrEmpty (_nameSpace))
-				{
-					_xmlWriter.WriteAttributeString (_prefix + ":" + _localName, _nameSpace, _value);
-				}
-				else if (!string.IsNullOrEmpty (_prefix))
-				{
-					_xmlWriter.WriteAttributeString (_prefix + ":" + _localName, _value);
-				}
-				else
-				{
-					_xmlWriter.WriteAttributeString (_localName, _value);
-				}
-			}
-		}
+                _xmlWriter.WriteAttributeString(_prefix + ":" + _localName, _value);
+            }
+            else
+            {
+                _xmlWriter.WriteAttributeString(_localName, _value);
+            }
+#endif
+        }
 
-		private ApiCompatibilityLevel GetAPICompatibilityLevel ()
+        private ApiCompatibilityLevel GetAPICompatibilityLevel ()
 		{
 #if !UNITY_5_6_OR_NEWER
 			return UnityEditor.PlayerSettings.apiCompatibilityLevel;
