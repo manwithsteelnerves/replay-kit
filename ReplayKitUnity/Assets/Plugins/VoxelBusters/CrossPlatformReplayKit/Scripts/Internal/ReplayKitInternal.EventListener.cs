@@ -97,6 +97,14 @@ namespace VoxelBusters.ReplayKit
             }
         }
 
+        public void OnPreviewSaved(string error)
+        {
+            if (m_savePreviewCallback != null)
+            {
+                m_savePreviewCallback(string.IsNullOrEmpty(error) ? null : error);
+            }
+        }
+
         #endregion
     }
 }

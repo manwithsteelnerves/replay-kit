@@ -32,6 +32,13 @@ namespace VoxelBusters.ReplayKit
         /// <param name="message">String that describes the reason for the state, if any.</param>
         public delegate void PreviewStateChangedCallback(ReplayKitPreviewState state, string message);
 
+
+        /// <summary>
+        /// Delegate that will be called when the save of preview recording is complete.
+        /// </summary>
+        /// <param name="error">Error message code if fails to save</param>
+        public delegate void SavePreviewCompleteCallback(string error);
+
         #endregion
     }
 }

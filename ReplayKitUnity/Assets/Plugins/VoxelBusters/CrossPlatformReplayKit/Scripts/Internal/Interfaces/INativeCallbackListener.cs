@@ -17,5 +17,7 @@
         void OnPreviewOpened();
         void OnPreviewClosed();
         void OnPreviewShared();
+        void OnPreviewSaved(string error);
+
     }
 }

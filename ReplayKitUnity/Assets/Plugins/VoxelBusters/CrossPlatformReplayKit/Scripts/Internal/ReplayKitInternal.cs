@@ -7,11 +7,11 @@ namespace VoxelBusters.ReplayKit
     {
         INativeService m_service;
         private bool m_enableMicrophone;
-
+        private ReplayKitDelegates.SavePreviewCompleteCallback m_savePreviewCallback;
 
         #region Query Methods
 
-		public void Initialise()
+        public void Initialise()
         {
 			m_service.Initialise(this);
         }
@@ -62,11 +62,31 @@ namespace VoxelBusters.ReplayKit
             return m_service.Preview();
         }
 
+        public string GetPreviewFilePath()
+        {
+            return m_service.GetPreviewFilePath();
+        }
+
         public bool Discard()
         {
             return m_service.Discard();
         }
 
+
+        #endregion
+
+        #region Utility
+
+        public void SavePreview(ReplayKitDelegates.SavePreviewCompleteCallback callback)
+        {
+            m_savePreviewCallback = callback;
+            m_service.SavePreview();
+        }
+
+        public void SharePreview(string text = null, string subject = null)
+        {
+            m_service.SharePreview(text, subject);
+        }
 
         #endregion
 

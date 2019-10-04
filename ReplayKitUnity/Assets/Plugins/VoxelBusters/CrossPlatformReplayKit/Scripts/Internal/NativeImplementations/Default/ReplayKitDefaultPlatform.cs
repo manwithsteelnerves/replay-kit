@@ -5,8 +5,11 @@ namespace VoxelBusters.ReplayKit.Internal
 {
 	public partial class ReplayKitDefaultPlatform : MonoBehaviour, INativeService
 	{
-		private const string kUnSupportedFeature = "Not supported on this platform";
 		private INativeCallbackListener 		m_listener;
+        private bool m_isRecording = false;
+        private bool m_isPreviewAvailable = false;
+
+        private string m_previewVideoFile = "sample-video-recording.mp4";
 
         #region INativeService implementation
 
@@ -31,38 +34,76 @@ namespace VoxelBusters.ReplayKit.Internal
 
         public bool IsPreviewAvailable()
         {
-            return false;
+            return m_isPreviewAvailable;
         }
 
         public bool IsRecording()
         {
-            return false;
+            return m_isRecording;
         }
 
         public bool IsRecordingAPIAvailable()
         {
-            return false;
+            return true;
         }
 
 
         public void StartRecording(bool enableMicrophone)
         {
-            m_listener.OnRecordingFailed(kUnSupportedFeature);
+            m_isRecording = true;
+            m_listener.OnRecordingStarted();
         }
 
         public void StopRecording()
         {
-            m_listener.OnRecordingFailed(kUnSupportedFeature);
+            m_isRecording = false;
+            m_listener.OnRecordingStopped();
+            m_isPreviewAvailable = true;
+            m_listener.OnRecordingAvailable();
         }
 
         public bool Preview()
         {
-            return false;
+#if UNITY_EDITOR
+            if(m_isPreviewAvailable)
+            {
+                Object asset = UnityEditor.AssetDatabase.LoadMainAssetAtPath(System.IO.Path.Combine(Constants.kEditorAssetsPath, m_previewVideoFile));
+                UnityEditor.AssetDatabase.OpenAsset(asset);
+                return true;
+            }
+            else
+#endif
+            {
+                return false;
+            }
         }
 
         public bool Discard()
         {
-            return false;
+            m_isPreviewAvailable = false;
+            return true;
+        }
+
+        public string GetPreviewFilePath()
+        {
+            if(!m_isPreviewAvailable)
+            {
+                return null;
+            }
+            else
+            {
+                return "/" + System.IO.Path.Combine(Constants.kEditorAssetsPath, m_previewVideoFile);
+            }
+        }
+
+        public void SavePreview(string filename = null)
+        {
+            m_listener.OnPreviewSaved("");
+        }
+
+        public void SharePreview(string text = null, string subject = null)
+        {
+            m_listener.OnPreviewShared();
         }
 
         #endregion

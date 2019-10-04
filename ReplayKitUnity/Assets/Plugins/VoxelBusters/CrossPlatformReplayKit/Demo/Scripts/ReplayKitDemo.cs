@@ -60,6 +60,32 @@ namespace VoxelBusters.Demos.ReplayKit
             SetStatus("Is preview available : " + isPreviewAvailable);
         }
 
+        public void GetPreviewFilePath()
+        {
+            string filePath = ReplayKitManager.GetPreviewFilePath();
+            SetStatus("Recorded video preview file path : " + filePath);
+        }
+
+        public void SavePreview() //Saves preview to gallery
+        {
+            if(ReplayKitManager.IsPreviewAvailable())
+            {
+                ReplayKitManager.SavePreview((error) =>
+                {
+                    SetStatus("Saved preview to gallery with error : " + ((error == null) ? "null" : error));
+                });
+            }
+        }
+
+        public void SharePreview()
+        {
+            if(ReplayKitManager.IsPreviewAvailable())
+            {
+                ReplayKitManager.SharePreview();
+                SetStatus("Shared video preview");
+            }
+        }
+
         #endregion
 
         #region Recording
@@ -123,7 +149,7 @@ namespace VoxelBusters.Demos.ReplayKit
                     SetStatus("ReplayKitManager.DidRecordingStateChangeEvent : Video Recording Stopped");
                     break;
                 case ReplayKitRecordingState.Failed:
-                    SetStatus("ReplayKitManager.DidRecordingStateChangeEvent : Video Recording Failed with message [" + message+"]");
+                    SetStatus("ReplayKitManager.DidRecordingStateChangeEvent : Video Recording Failed with message [" + message +"]");
                     break;
                 case ReplayKitRecordingState.Available:
                     SetStatus("ReplayKitManager.DidRecordingStateChangeEvent : Video Recording available for preview");

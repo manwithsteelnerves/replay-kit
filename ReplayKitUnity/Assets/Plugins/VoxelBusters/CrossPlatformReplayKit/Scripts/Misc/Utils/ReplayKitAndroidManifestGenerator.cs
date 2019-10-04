@@ -24,7 +24,7 @@ namespace VoxelBusters.ReplayKit
 			_xmlWriter.WriteComment("Custom File Provider. Sharing from internal folders");
 			_xmlWriter.WriteStartElement("provider");
 			{
-                WriteAttributeString(_xmlWriter, "android", "name", null, "android.support.v4.content.FileProvider");
+                WriteAttributeString(_xmlWriter, "android", "name", null, "com.voxelbusters.replaykit.extensions.FileProviderExtended");
 				WriteAttributeString(_xmlWriter, "android", "authorities", null, string.Format("{0}.replaykit.fileprovider", PlayerSettings.GetBundleIdentifier()));
 
 				WriteAttributeString(_xmlWriter, "android", "exported", null, "false");
@@ -51,16 +51,23 @@ namespace VoxelBusters.ReplayKit
                                 _name:      "android.permission.RECORD_AUDIO",
                                 _comment:   "Required for recording audio");
 
-            if (ReplayKitSettings.Instance.Android.UseExternalStorageForRecording)
+            if (ReplayKitSettings.Instance.Android.AllowExternalStoragePermission)
             {
                 WriteUsesPermission(_xmlWriter: _xmlWriter,
                                     _name: "android.permission.READ_EXTERNAL_STORAGE",
+									_toolsOption : "android:maxSdkVersion",
                                     _comment: "For reading files from external storage");
 
                 WriteUsesPermission(_xmlWriter: _xmlWriter,
                                     _name: "android.permission.WRITE_EXTERNAL_STORAGE",
+									_toolsOption : "android:maxSdkVersion",
                                     _comment: "For storing files in external storage");
             }
+
+			/*WriteUsesPermission(_xmlWriter: _xmlWriter,
+                                _name:      "android.permission.FOREGROUND_SERVICE",
+                                _comment:   "Required starting from TargetAPI 29");
+			*/
 
             //Camera Permission
             /*WriteUsesPermission(_xmlWriter: _xmlWriter,

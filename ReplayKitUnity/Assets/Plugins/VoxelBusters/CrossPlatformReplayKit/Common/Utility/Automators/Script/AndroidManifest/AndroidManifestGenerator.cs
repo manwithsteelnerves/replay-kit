@@ -36,6 +36,7 @@ namespace VoxelBusters.ReplayKit.Common.Utility
 
                     _xmlWriter.WriteStartElement("manifest");
                     WriteAttributeString(_xmlWriter, "xmlns", "android", null, "http://schemas.android.com/apk/res/android");
+                    WriteAttributeString(_xmlWriter, "xmlns", "tools", null, "http://schemas.android.com/tools");
                     WriteAttributeString(_xmlWriter, null, "package", null, _packageName);
                     WriteAttributeString(_xmlWriter, "android", "versionCode", null, _versionCode);
                     WriteAttributeString(_xmlWriter, "android", "versionName", null, _versionName);
@@ -167,7 +168,7 @@ namespace VoxelBusters.ReplayKit.Common.Utility
             _xmlWriter.WriteEndElement();
         }
 
-        protected void WriteUsesPermission(XmlWriter _xmlWriter, string _name, Feature[] _features = null, string _comment = null)
+        protected void WriteUsesPermission(XmlWriter _xmlWriter, string _name, string _toolsOption = null, Feature[] _features = null, string _comment = null)
         {
             if (_comment != null)
                 _xmlWriter.WriteComment(_comment);
@@ -175,6 +176,10 @@ namespace VoxelBusters.ReplayKit.Common.Utility
             _xmlWriter.WriteStartElement("uses-permission");
             {
                 WriteAttributeString(_xmlWriter, "android", "name", null, _name);
+                if(_toolsOption != null)
+                {
+                    WriteAttributeString(_xmlWriter, "tools", "remove", null, _toolsOption);
+                }
             }
             _xmlWriter.WriteEndElement();
 
@@ -194,6 +199,8 @@ namespace VoxelBusters.ReplayKit.Common.Utility
                     _xmlWriter.WriteEndElement();
                 }
             }
+
+            
         }
 
         protected void WriteAttributeString(XmlWriter _xmlWriter, string _prefix, string _localName, string _nameSpace, string _value)

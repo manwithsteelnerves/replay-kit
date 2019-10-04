@@ -5,6 +5,7 @@ using System.IO;
 
 namespace VoxelBusters.ReplayKit.Common.Utility
 {
+#pragma warning disable
     using ThirdParty.ExifLibrary;
 
 	public class DownloadTexture : Request 
@@ -175,4 +176,5 @@ namespace VoxelBusters.ReplayKit.Common.Utility
 
 		#endregion
 	}
+#pragma warning restore
 }

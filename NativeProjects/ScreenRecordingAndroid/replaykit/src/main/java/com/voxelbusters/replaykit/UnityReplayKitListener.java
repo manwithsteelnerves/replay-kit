@@ -7,7 +7,6 @@ public class UnityReplayKitListener implements IReplayKitListener
 {
     final static String NativeGameObjectName = "ReplayKitInternal";
 
-
     @Override
     public void onPreviewOpened()
     {
@@ -15,29 +14,58 @@ public class UnityReplayKitListener implements IReplayKitListener
     }
 
     @Override
-    public void onPreviewClosed() {
+    public void onPreviewClosed()
+    {
         SendMessage("OnReplayKitPreviewClosed", "");
     }
 
     @Override
-    public void onPreviewShared(boolean success) {
-        SendMessage("OnReplayKitPreviewShared", success ? "true":"false");
+    public void onPreviewShared(boolean success)
+    {
+        SendMessage("OnReplayKitPreviewShared", success ? "true" : "false");
     }
 
     @Override
-    public void onRecordingStarted() {
+    public void onInitialiseSuccess()
+    {
+        SendMessage("OnReplayKitInitialiseSuccess", "");
+
+    }
+
+    @Override
+    public void onInitialiseFailed(String message)
+    {
+        SendMessage("OnReplayKitInitialiseFailed", message != null ? message : "");
+    }
+
+    @Override
+    public void onRecordingStarted()
+    {
         SendMessage("OnReplayKitRecordingStarted", "");
     }
 
     @Override
-    public void onRecordingStopped(String filePath) {
+    public void onRecordingStopped(String filePath)
+    {
         SendMessage("OnReplayKitRecordingStopped", (filePath != null) ? filePath : "");
     }
 
     @Override
     public void onRecordingFailed(String error)
     {
-        SendMessage("OnReplayKitRecordingFailed", error);
+        SendMessage("OnReplayKitRecordingFailed", error == null ? "Unknown Error" : error);
+    }
+
+    @Override
+    public void onPreviewSaveSuccess()
+    {
+        SendMessage("OnReplayKitPreviewSaveSuccess", "");
+    }
+
+    @Override
+    public void onPreviewSaveFailed(String error)
+    {
+        SendMessage("OnReplayKitPreviewSaveSuccess", error);
     }
 
     private void SendMessage(String method, String message)

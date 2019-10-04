@@ -3,7 +3,8 @@ using System.Collections;
 
 namespace VoxelBusters.ReplayKit.Common.Utility
 {
-	public class DownloadAssetBundle : Request 
+#pragma warning disable
+    public class DownloadAssetBundle : Request 
 	{
 		#region Delegates
 
@@ -56,4 +57,5 @@ namespace VoxelBusters.ReplayKit.Common.Utility
 
 		#endregion
 	}
+#pragma warning restore
 }

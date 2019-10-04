@@ -1,5 +1,7 @@
 package com.voxelbusters.replaykit.utils;
 
+import android.app.Activity;
+import android.app.FragmentTransaction;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
@@ -9,6 +11,7 @@ import android.content.res.Configuration;
 import android.graphics.Point;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.support.v4.app.ActivityCompat;
@@ -18,10 +21,17 @@ import android.view.Display;
 import android.view.WindowManager;
 
 import com.unity3d.player.UnityPlayer;
+import com.voxelbusters.replaykit.PermissionRequestFragment;
+import com.voxelbusters.replaykit.interfaces.IPermissionRequestCallback;
 //import com.voxelbusters.replaykit.MainActivity;
 
+import android.support.v4.content.FileProvider;
+
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.util.ArrayList;
 
 import static android.content.res.Configuration.ORIENTATION_LANDSCAPE;
 
@@ -190,6 +200,94 @@ public class Helper
                 contentResolver.delete(uri,
                         MediaStore.Files.FileColumns.DATA + "=?", new String[]{absolutePath});
             }
+        }
+    }
+
+    public static void requestPermission(String permission, String infoMessage, IPermissionRequestCallback callback)
+    {
+        ArrayList<String> arrayList = new ArrayList<String>();
+        arrayList.add(permission);
+        requestPermissions(arrayList, infoMessage, callback);
+    }
+
+    public static void copyFile(File src, File dest)
+    {
+        try
+        {
+            dest.createNewFile();
+            FileInputStream  inputStream  = new FileInputStream(src);
+            FileOutputStream outputStream = new FileOutputStream(dest);
+
+            // Transfer bytes from in to out
+            byte[] buf = new byte[1024];
+            int    len;
+            while ((len = inputStream.read(buf)) > 0)
+            {
+                outputStream.write(buf, 0, len);
+            }
+            inputStream.close();
+            outputStream.close();
+        }
+        catch (IOException e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    public static void requestPermissions(ArrayList<String> permissions, String infoMessage, IPermissionRequestCallback callback)
+    {
+        PermissionRequestFragment.requestPermissions(permissions, callback);
+    }
+
+    public static boolean verifyPermissions(int[] grantResults)
+    {
+        // At least one result must be checked.
+        if (grantResults.length < 1)
+        {
+            return false;
+        }
+
+        // Verify that each required permission has been granted, otherwise return false.
+        for (int result : grantResults)
+        {
+            if (result != PackageManager.PERMISSION_GRANTED)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void shareVideo(String filePath, String text, String subject)
+    {
+        File file = new File(filePath);
+        if (file.exists())
+        {
+            final Intent sharingIntent = new Intent(android.content.Intent.ACTION_SEND);
+            sharingIntent.setType("video/mp4");
+            if (text != null)
+            {
+                sharingIntent.putExtra(Intent.EXTRA_TEXT, text);
+            }
+
+            if (subject != null)
+            {
+                sharingIntent.putExtra(android.content.Intent.EXTRA_SUBJECT, subject);
+            }
+            Uri fileUri = FileProvider.getUriForFile(getCurrentContext(), Helper.getFileProviderAuthoityName(), file);
+
+            sharingIntent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            sharingIntent.putExtra(Intent.EXTRA_STREAM, fileUri);
+
+            final Activity activity = (Activity) getCurrentContext();
+            activity.runOnUiThread(new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    activity.startActivity(Intent.createChooser(sharingIntent, "Share via"));
+                }
+            });
         }
     }
 }

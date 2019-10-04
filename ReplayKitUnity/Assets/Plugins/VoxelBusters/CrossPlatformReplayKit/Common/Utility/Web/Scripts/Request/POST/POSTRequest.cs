@@ -3,7 +3,8 @@ using System.Collections;
 
 namespace VoxelBusters.ReplayKit.Common.Utility
 {
-	public class POSTRequest : WebRequest 
+#pragma warning disable
+    public class POSTRequest : WebRequest 
 	{
 		#region Constructors
 		
@@ -62,4 +63,5 @@ namespace VoxelBusters.ReplayKit.Common.Utility
 		
 		#endregion
 	}
+#pragma warning restore
 }

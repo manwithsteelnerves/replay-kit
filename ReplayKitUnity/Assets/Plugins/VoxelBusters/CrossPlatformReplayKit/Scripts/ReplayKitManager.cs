@@ -63,11 +63,25 @@ namespace VoxelBusters.ReplayKit
             return ReplayKitInternal.Instance.Preview();
         }
 
+        public static string GetPreviewFilePath()
+        {
+            return ReplayKitInternal.Instance.GetPreviewFilePath();
+        }
+
         public static bool Discard()
         {
             return ReplayKitInternal.Instance.Discard();
         }
 
+        public static void SavePreview(ReplayKitDelegates.SavePreviewCompleteCallback callback)
+        {
+            ReplayKitInternal.Instance.SavePreview(callback);
+        }
+
+        public static void SharePreview()
+        {
+            ReplayKitInternal.Instance.SharePreview(null);
+        }
 
         #endregion
 

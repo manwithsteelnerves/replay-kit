@@ -5,7 +5,8 @@ using System;
 
 namespace VoxelBusters.ReplayKit.Common.Utility
 {
-	public class GETRequest : WebRequest 
+#pragma warning disable
+    public class GETRequest : WebRequest 
 	{
 		#region Constructors
 		
@@ -141,4 +142,5 @@ namespace VoxelBusters.ReplayKit.Common.Utility
 		
 		#endregion
 	}
+#pragma warning restore
 }

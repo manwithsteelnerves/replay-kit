@@ -8,6 +8,16 @@ namespace VoxelBusters.ReplayKit.Internal
 	public partial class ReplayKitAndroid : MonoBehaviour, INativeService
 	{
 
+        public void OnReplayKitInitialiseSuccess(string message)
+        {
+            m_listener.OnInitialiseSuccess();
+        }
+
+        public void OnReplayKitInitialiseFailed(string message)
+        {
+            m_listener.OnInitialiseFailed(message);
+        }
+
         public void OnReplayKitRecordingStarted(string message)
         {
             m_listener.OnRecordingStarted();
@@ -40,6 +50,18 @@ namespace VoxelBusters.ReplayKit.Internal
         {
             m_listener.OnPreviewShared();
         }
-	}
+
+        public void OnReplayKitPreviewSaveSuccess(string message)
+        {
+            m_listener.OnPreviewSaved(null);
+        }
+
+        public void OnReplayKitPreviewSaved(string message)
+        {
+            //PREVIEW_UNAVAILABLE
+            //PERMISSION_UNAVAILABLE
+            m_listener.OnPreviewSaved(message);
+        }
+    }
 }
 #endif

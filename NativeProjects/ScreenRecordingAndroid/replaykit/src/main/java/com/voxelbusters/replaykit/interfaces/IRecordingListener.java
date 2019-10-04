@@ -2,7 +2,17 @@ package com.voxelbusters.replaykit.interfaces;
 
 public interface IRecordingListener
 {
+    void onInitialiseSuccess();
+
+    void onInitialiseFailed(String message);
+
     void onRecordingStarted();
+
     void onRecordingStopped(String filePath);
+
     void onRecordingFailed(String error);
+
+    void onPreviewSaveSuccess();
+
+    void onPreviewSaveFailed(String error);
 }

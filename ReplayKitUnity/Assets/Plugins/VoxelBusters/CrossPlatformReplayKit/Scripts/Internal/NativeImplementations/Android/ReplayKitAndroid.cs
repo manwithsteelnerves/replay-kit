@@ -9,7 +9,7 @@ namespace VoxelBusters.ReplayKit.Internal
 
 		private INativeCallbackListener 		m_listener;
 
-		#region Constructors
+#region Constructors
 
 		public ReplayKitAndroid()
 		{
@@ -17,9 +17,9 @@ namespace VoxelBusters.ReplayKit.Internal
 			Plugin = _class.CallStatic<AndroidJavaObject>("getInstance");
 		}
 
-        #endregion
+#endregion
 
-        #region INativeService implementation
+#region INativeService implementation
 
         public void Initialise(INativeCallbackListener listener)
 		{
@@ -27,7 +27,8 @@ namespace VoxelBusters.ReplayKit.Internal
 
             if (IsRecordingAPIAvailable())
             {
-                m_listener.OnInitialiseSuccess();
+                InitialisationSettings settings = ReplayKitSettings.Instance.Android.ARRecordingSettings;
+                Plugin.Call(Native.Methods.INITIALISE, settings.RequestScreenRecordPermissionOnInitialise, settings.RequestMicrophonePermissionOnInitialise);
             }
             else
             {
@@ -37,7 +38,7 @@ namespace VoxelBusters.ReplayKit.Internal
 
         public bool IsRecordingAPIAvailable()
         {
-            return Plugin.Call<bool>(Native.Methods.IS_RECORDING_API_AVAILABLE); ;
+            return Plugin.Call<bool>(Native.Methods.IS_RECORDING_API_AVAILABLE);
         }
 
         public bool IsRecording()
@@ -58,8 +59,7 @@ namespace VoxelBusters.ReplayKit.Internal
         public void StartRecording(bool enableMicrophone)
         {
             ReplayKitSettings.AndroidSettings androidSettings = ReplayKitSettings.Instance.Android;
-            // Setting enableMicrophone to true always as we need microphone for recording the audio always on android
-            Plugin.Call(Native.Methods.START_RECORDING, true, (int)androidSettings.VideoMaxQuality,  androidSettings.CustomBitrateSetting.AllowCustomBitrates ? androidSettings.CustomBitrateSetting.BitrateFactor : -1f, androidSettings.UseExternalStorageForRecording);
+            Plugin.Call(Native.Methods.START_RECORDING, enableMicrophone, (int)androidSettings.VideoMaxQuality,  androidSettings.CustomBitrateSetting.AllowCustomBitrates ? androidSettings.CustomBitrateSetting.BitrateFactor : -1f, false);
         }
 
         public void StopRecording()
@@ -77,7 +77,28 @@ namespace VoxelBusters.ReplayKit.Internal
             return Plugin.Call<bool>(Native.Methods.DISCARD_RECORDING);
         }
 
-        #endregion
+        public string GetPreviewFilePath()
+        {
+            return Plugin.Call<string>(Native.Methods.PREVIEW_FILE_PATH);
+        }
+
+        public void SavePreview(string filename = null)
+        {
+            if(!ReplayKitSettings.Instance.Android.AllowExternalStoragePermission)
+            {
+                string message = "Please enable AllowExternalStoragePermission in ReplayKit Settings and click on save to use this feature!";
+                Debug.LogError("[ReplayKit] " + message);
+                Plugin.Call(Native.Methods.SHOW_MESSAGE, message);
+            }
+            Plugin.Call(Native.Methods.SAVE_PREVIEW, filename);
+        }
+
+        public void SharePreview(string text = null, string subject = null)
+        {
+            Plugin.Call(Native.Methods.SHARE_PREVIEW, text, subject);
+        }
+
+#endregion
     }
 }
 #endif

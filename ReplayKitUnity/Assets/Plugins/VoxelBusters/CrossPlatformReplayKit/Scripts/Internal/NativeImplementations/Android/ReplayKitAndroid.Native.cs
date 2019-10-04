@@ -5,7 +5,7 @@ namespace VoxelBusters.ReplayKit.Internal
 {
 	public partial class ReplayKitAndroid : MonoBehaviour, INativeService 
 	{
-		#region Platform Native Info
+#region Platform Native Info
 
 		private class Native
 		{
@@ -22,16 +22,22 @@ namespace VoxelBusters.ReplayKit.Internal
 				internal const string IS_RECORDING		            = "isRecording";
 				internal const string IS_PREVIEW_AVAILABLE			= "isPreviewAvailable";
                 internal const string IS_CAMERA_ENABLED             = "isCameraEnabled";
+                internal const string INITIALISE                    = "initialise";
                 internal const string START_RECORDING               = "startRecording";
                 internal const string STOP_RECORDING                = "stopRecording";
                 internal const string PREVIEW_RECORDING             = "previewRecording";
                 internal const string DISCARD_RECORDING             = "discardRecording";
+                internal const string PREVIEW_FILE_PATH             = "getRecordingPath";
+				internal const string SAVE_PREVIEW             		= "savePreviewRecordingToGallery";
+				internal const string SHARE_PREVIEW             	= "sharePreviewRecording";
+
+				internal const string SHOW_MESSAGE					= "showMessage";
             }
 		}
 
-		#endregion
+#endregion
 
-		#region  Native Access Variables
+#region  Native Access Variables
 
 		private AndroidJavaObject  	Plugin
 		{
@@ -39,7 +45,7 @@ namespace VoxelBusters.ReplayKit.Internal
 			set;
 		}
 
-		#endregion
+#endregion
 	}
 }
 #endif

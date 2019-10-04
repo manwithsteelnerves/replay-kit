@@ -9,39 +9,59 @@
 
     <Button
         android:id="@+id/IsAvailable"
+        style="@android:style/Widget.Button.Small"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Is Available" />
 
     <Button
+        android:id="@+id/Initialise"
+        style="@android:style/Widget.Button.Small"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Initialize" />
+
+    <Button
         android:id="@+id/Start"
+        style="@android:style/Widget.Button.Small"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Start Recording" />
 
     <Button
         android:id="@+id/Stop"
+        style="@android:style/Widget.Button.Small"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Stop Recording" />
 
     <Button
         android:id="@+id/PreviewRecording"
+        style="@android:style/Widget.Button.Small"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Preview Recording" />
 
     <Button
         android:id="@+id/DiscardRecording"
+        style="@android:style/Widget.Button.Small"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Discard Recording" />
 
     <Button
         android:id="@+id/GetRecordingPath"
+        style="@android:style/Widget.Button.Small"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Get Recording Path" />
+
+    <Button
+        android:id="@+id/SaveToGallery"
+        style="@android:style/Widget.Button.Small"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Save to gallery" />
 
     <RadioGroup
         android:id="@+id/qualitySelection"

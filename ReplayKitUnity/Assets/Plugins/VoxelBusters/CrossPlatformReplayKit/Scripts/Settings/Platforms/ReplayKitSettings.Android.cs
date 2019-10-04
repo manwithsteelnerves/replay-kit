@@ -29,8 +29,15 @@ namespace VoxelBusters.ReplayKit.Internal
 
             [SerializeField]
             [NotifySettingsOnValueChange]
-            [Tooltip("Use external storage for recording videos. This option allows to save the recorded videos automatically to gallery.")]
-            private bool m_useExternalStorage;
+            [Tooltip("Enable this if you want to use SavePreview feature. This adds external storage permission to the manifest. Default is false")]
+            private bool m_allowExternalStoragePermission = false;
+
+
+            [SerializeField]
+            [Space(30)]
+            [Header("Advanced Settings (Useful for Vuforia to avoid ARCamera restart)")]
+            [Tooltip("Enable the options if you want to show the screen recording permission and microphone permission at the time of initialisation. Else this permission will be displayed when StartRecording is called. This is useful for Vuforia as it will avoid restart of ARCamera. Default is false")]
+            private InitialisationSettings m_initialisationSettings;
 
             public VideoQuality VideoMaxQuality
 			{
@@ -48,11 +55,19 @@ namespace VoxelBusters.ReplayKit.Internal
                 }
             }
 
-            public bool UseExternalStorageForRecording
+            public InitialisationSettings ARRecordingSettings
             {
                 get
                 {
-                    return m_useExternalStorage;
+                    return m_initialisationSettings;
+                }
+            }
+
+            public bool AllowExternalStoragePermission
+            {
+                get
+                {
+                    return m_allowExternalStoragePermission;
                 }
             }
         }

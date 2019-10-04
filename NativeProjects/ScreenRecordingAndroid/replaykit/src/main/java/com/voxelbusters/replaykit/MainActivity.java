@@ -18,11 +18,13 @@ public class MainActivity extends Activity implements IReplayKitListener
     public static MainActivity INSTANCE;
 
     private Button     isAvailable;
+    private Button     initialise;
     private Button     startRecording;
     private Button     stopRecording;
     private Button     previewRecording;
     private Button     discardRecording;
     private Button     getRecordingPath;
+    private Button     saveToGallery;
     private RadioGroup qualitySelection;
 
     @Override
@@ -33,16 +35,15 @@ public class MainActivity extends Activity implements IReplayKitListener
         setContentView(R.layout.activity_main);
 
         isAvailable = (Button) findViewById(R.id.IsAvailable);
+        initialise = (Button) findViewById(R.id.Initialise);
         startRecording = (Button) findViewById(R.id.Start);
         stopRecording = (Button) findViewById(R.id.Stop);
         previewRecording = (Button) findViewById(R.id.PreviewRecording);
         discardRecording = (Button) findViewById(R.id.DiscardRecording);
         getRecordingPath = (Button) findViewById(R.id.GetRecordingPath);
+        saveToGallery = (Button) findViewById(R.id.SaveToGallery);
 
         qualitySelection = (RadioGroup) findViewById(R.id.qualitySelection);
-
-        // Changing to this listener
-        ReplayKitHandler.getInstance().setListener(this);
 
         isAvailable.setOnClickListener(new View.OnClickListener()
         {
@@ -52,6 +53,15 @@ public class MainActivity extends Activity implements IReplayKitListener
                 Log.d("MainActivity", "isAvailable :" + isAvailable);
             }
         });
+
+        initialise.setOnClickListener(new View.OnClickListener()
+        {
+            public void onClick(View arg0)
+            {
+                ReplayKitHandler.getInstance().initialise(true, true);
+            }
+        });
+
         startRecording.setOnClickListener(new View.OnClickListener()
         {
             public void onClick(View arg0)
@@ -71,7 +81,7 @@ public class MainActivity extends Activity implements IReplayKitListener
                         break;
                 }
 
-                ReplayKitHandler.getInstance().startRecording(true, selectedQuality, -1.0f, true);
+                ReplayKitHandler.getInstance().startRecording(true, selectedQuality, -1.0f, false);
             }
         });
 
@@ -109,6 +119,17 @@ public class MainActivity extends Activity implements IReplayKitListener
             }
         });
 
+        saveToGallery.setOnClickListener(new View.OnClickListener()
+        {
+            public void onClick(View arg0)
+            {
+                String path = ReplayKitHandler.getInstance().getRecordingPath();
+                Log.d("MainActivity", "Recording Path : " + path);
+                ReplayKitHandler.getInstance().savePreviewRecordingToGallery("ReplayKitRecordedVideo");
+                //ReplayKitHandler.getInstance().sharePreviewRecording("New recorded video!", "Replay kit Subject");
+            }
+        });
+
     }
 
     @Override
@@ -136,6 +157,19 @@ public class MainActivity extends Activity implements IReplayKitListener
     }
 
     @Override
+    public void onInitialiseSuccess()
+    {
+        Log.d("MainActivity", "onInitialiseSuccess");
+
+    }
+
+    @Override
+    public void onInitialiseFailed(String message)
+    {
+        Log.d("MainActivity", "onInitialiseFailed" + " Message : " + message);
+    }
+
+    @Override
     public void onRecordingStarted()
     {
         Log.d("MainActivity", "onRecordingStarted");
@@ -151,5 +185,17 @@ public class MainActivity extends Activity implements IReplayKitListener
     public void onRecordingFailed(String error)
     {
         Log.d("MainActivity", "onRecordingFailed : " + error);
+    }
+
+    @Override
+    public void onPreviewSaveSuccess()
+    {
+        Log.d("MainActivity", "onPreviewSaveSuccess");
+    }
+
+    @Override
+    public void onPreviewSaveFailed(String error)
+    {
+        Log.d("MainActivity", "onPreviewSaveFailed : " + error);
     }
 }

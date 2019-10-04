@@ -5,7 +5,8 @@ using System.Collections.Generic;
 
 namespace VoxelBusters.ReplayKit.Common.Utility
 {
-	public abstract class WebRequest : Request
+#pragma warning disable
+    public abstract class WebRequest : Request
 	{
 		#region Delegates
 
@@ -85,4 +86,5 @@ namespace VoxelBusters.ReplayKit.Common.Utility
 
 		#endregion
 	}
+#pragma warning restore
 }
