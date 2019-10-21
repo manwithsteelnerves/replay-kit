@@ -28,7 +28,7 @@ namespace VoxelBusters.ReplayKit.Internal
             if (IsRecordingAPIAvailable())
             {
                 InitialisationSettings settings = ReplayKitSettings.Instance.Android.ARRecordingSettings;
-                Plugin.Call(Native.Methods.INITIALISE, settings.RequestScreenRecordPermissionOnInitialise, settings.RequestMicrophonePermissionOnInitialise);
+                Plugin.Call(Native.Methods.INITIALISE, settings.RequestScreenRecordPermissionOnInitialise, settings.RequestMicrophonePermissionOnInitialise, ReplayKitSettings.Instance.Android.PrioritiseAppAudioWhenUsingMicrophone);
             }
             else
             {

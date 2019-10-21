@@ -1,28 +1,18 @@
 package com.voxelbusters.replaykit;
 
-import android.Manifest;
 import android.app.Activity;
 import android.app.Fragment;
 import android.app.FragmentTransaction;
-import android.content.Context;
-import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.media.MediaRecorder;
-import android.media.projection.MediaProjectionManager;
 import android.os.Build;
-import android.os.Build.VERSION_CODES;
 import android.os.Bundle;
-import android.support.annotation.NonNull;
-import android.support.annotation.RequiresApi;
-import android.widget.Toast;
+import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
 
-import com.voxelbusters.replaykit.datatypes.RecorderProfile;
 import com.voxelbusters.replaykit.interfaces.IPermissionRequestCallback;
 import com.voxelbusters.replaykit.utils.Helper;
 
 import java.util.ArrayList;
-
-import static android.app.Activity.RESULT_OK;
 
 public class PermissionRequestFragment extends Fragment
 {

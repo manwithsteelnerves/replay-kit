@@ -8,7 +8,9 @@ public interface IRecordingListener
 
     void onRecordingStarted();
 
-    void onRecordingStopped(String filePath);
+    void onRecordingStopped();
+
+    void onRecordingAvailable(String filePath);
 
     void onRecordingFailed(String error);
 

@@ -58,7 +58,7 @@ public class MainActivity extends Activity implements IReplayKitListener
         {
             public void onClick(View arg0)
             {
-                ReplayKitHandler.getInstance().initialise(true, true);
+                ReplayKitHandler.getInstance().initialise(true, true, false);
             }
         });
 
@@ -176,9 +176,15 @@ public class MainActivity extends Activity implements IReplayKitListener
     }
 
     @Override
-    public void onRecordingStopped(String filePath)
+    public void onRecordingStopped()
     {
         Log.d("MainActivity", "onRecordingStopped");
+    }
+
+    @Override
+    public void onRecordingAvailable(String filePath)
+    {
+        Log.d("MainActivity", "onRecordingAvailable" + " Message : " + filePath);
     }
 
     @Override

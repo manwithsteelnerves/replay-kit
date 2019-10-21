@@ -19,10 +19,10 @@ namespace VoxelBusters.ReplayKit
 		/// The name of your plugin.  This is used to create a settings file
 		/// which contains the dependencies specific to your plugin.
 		/// </summary>
-		private static readonly string DependencyName 		= "ReplayKitDependencies.xml";
+		private static readonly string DependencyName 		        = "ReplayKitDependencies.xml";
 
-        private static readonly string Path 				= Constants.kPluginAssetsPath + "/Editor/" + DependencyName;
-        private static readonly string SupportLibsVersionString = "26+";
+        private static readonly string Path 				        = Constants.kPluginAssetsPath + "/Editor/" + DependencyName;
+        private static readonly string AndroidXLibsVersionString    = "1.0.0+";
 
 
         /// <summary>
@@ -59,11 +59,9 @@ namespace VoxelBusters.ReplayKit
 						_xmlWriter.WriteStartElement ("androidPackages");
 						{
 
-                            AndroidDependency _supportLibraryV4Dependency = new AndroidDependency("com.android.support", "support-compat", SupportLibsVersionString);
-                            WritePackageDependency(_xmlWriter, _supportLibraryV4Dependency);
-
-                            AndroidDependency _supportLibraryDesignDependency = new AndroidDependency("com.android.support", "design", SupportLibsVersionString);
-                            WritePackageDependency(_xmlWriter, _supportLibraryDesignDependency);
+                            _xmlWriter.WriteComment("Dependency added for using AndroidX Libraries");
+                            AndroidDependency _androidxCoreDependency = new AndroidDependency("androidx.core", "core", AndroidXLibsVersionString);
+                            WritePackageDependency(_xmlWriter, _androidxCoreDependency);
 
                         }
 						_xmlWriter.WriteEndElement();

@@ -130,7 +130,7 @@ namespace VoxelBusters.ReplayKit.Internal
 #if UNITY_2017_4_OR_NEWER
                 _generator.SaveManifest("com.voxelbusters.replaykitplugin", _manifestFolderPath + "/AndroidManifest.xml", "16", "28");
 #else
-				_generator.SaveManifest("com.voxelbusters.replaykitplugin", _manifestFolderPath + "/AndroidManifest.xml", "14", "26");
+				_generator.SaveManifest("com.voxelbusters.replaykitplugin", _manifestFolderPath + "/AndroidManifest.xml", "16", "26");
 #endif
             }
         }

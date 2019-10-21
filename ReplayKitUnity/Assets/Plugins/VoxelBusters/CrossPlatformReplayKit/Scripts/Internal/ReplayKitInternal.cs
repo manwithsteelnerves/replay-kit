@@ -3,17 +3,23 @@
 namespace VoxelBusters.ReplayKit
 {
 	using Internal;
-	internal partial class ReplayKitInternal : SingletonPattern<ReplayKitInternal>, INativeCallbackListener
+    using UnityEngine;
+
+    internal partial class ReplayKitInternal : SingletonPattern<ReplayKitInternal>, INativeCallbackListener
     {
         INativeService m_service;
         private bool m_enableMicrophone;
         private ReplayKitDelegates.SavePreviewCompleteCallback m_savePreviewCallback;
 
+        private bool m_audioListenerStatus;
+        private bool m_isInitialised;
+
         #region Query Methods
 
         public void Initialise()
         {
-			m_service.Initialise(this);
+            m_isInitialised = true;
+            m_service.Initialise(this);
         }
 
         public bool IsRecordingAPIAvailable()
@@ -47,12 +53,28 @@ namespace VoxelBusters.ReplayKit
 
         public void StartRecording(bool enableMicrophone)
         {
+#if !DONT_ALLOW_REPLAY_KIT_PAUSE_RESUME_AUDIO_LISTENER
+            if(m_isInitialised && !IsRecording())
+            {
+                m_audioListenerStatus = AudioListener.pause;
+                AudioListener.pause = true;
+            }
+#endif
+
             m_enableMicrophone          = enableMicrophone;
             m_service.StartRecording(enableMicrophone);
         }
 
         public void StopRecording()
         {
+#if !DONT_ALLOW_REPLAY_KIT_PAUSE_RESUME_AUDIO_LISTENER
+            if (m_isInitialised && IsRecording())
+            {
+                m_audioListenerStatus = AudioListener.pause;
+                AudioListener.pause = true;
+            }
+#endif
+
             m_service.StopRecording();
         }
 
@@ -73,9 +95,9 @@ namespace VoxelBusters.ReplayKit
         }
 
 
-        #endregion
+#endregion
 
-        #region Utility
+#region Utility
 
         public void SavePreview(ReplayKitDelegates.SavePreviewCompleteCallback callback)
         {
@@ -88,10 +110,10 @@ namespace VoxelBusters.ReplayKit
             m_service.SharePreview(text, subject);
         }
 
-        #endregion
+#endregion
 
 
-        #region Overriden Methods
+#region Overriden Methods
 
         protected override void Init()
         {
@@ -101,15 +123,15 @@ namespace VoxelBusters.ReplayKit
             if (instance != this)
                 return;
 
-#if 	(UNITY_ANDROID && !UNITY_EDITOR)
+#if (UNITY_ANDROID && !UNITY_EDITOR)
 			m_service = this.gameObject.AddComponent<ReplayKitAndroid>();
-#elif   (UNITY_IOS && !UNITY_EDITOR)
+#elif (UNITY_IOS && !UNITY_EDITOR)
 			m_service = this.gameObject.AddComponent<ReplayKitIOS>();
 #else
 			m_service = this.gameObject.AddComponent<ReplayKitDefaultPlatform>();
 #endif
         }
 
-        #endregion
+#endregion
     }
 }

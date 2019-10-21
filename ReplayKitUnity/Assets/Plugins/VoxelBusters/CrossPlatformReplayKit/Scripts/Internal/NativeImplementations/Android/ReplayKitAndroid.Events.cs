@@ -26,7 +26,10 @@ namespace VoxelBusters.ReplayKit.Internal
         public void OnReplayKitRecordingStopped(string message)
         {
             m_listener.OnRecordingStopped();
+        }
 
+        public void OnReplayKitRecordingAvailable(string message)
+        {
             // This is required as in future we may have some video processing (Audio+Video Mux)
             m_listener.OnRecordingAvailable();
         }

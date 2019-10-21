@@ -13,6 +13,7 @@ import android.media.MediaRecorder.VideoEncoder;
 import android.media.MediaRecorder.VideoSource;
 import android.media.projection.MediaProjection;
 import android.media.projection.MediaProjectionManager;
+import android.os.FileObserver;
 import android.util.Log;
 
 import com.voxelbusters.replaykit.datatypes.RecorderProfile;
@@ -21,7 +22,6 @@ import com.voxelbusters.replaykit.utils.Helper;
 
 public class ScreenRecorderController implements MediaRecorder.OnErrorListener, MediaRecorder.OnInfoListener
 {
-
     private MediaRecorder           mMediaRecorder;
     private MediaProjection         mMediaProjection;
     private MediaProjectionManager  mProjectionManager;
@@ -41,6 +41,7 @@ public class ScreenRecorderController implements MediaRecorder.OnErrorListener, 
 
     private boolean mRequestPermission;
     private boolean mUseExternalStorage;
+    private boolean mPrioritiseAppAudioWhenUsingMicrophone;
 
     private Intent mPermissionIntentResultData;
 
@@ -55,14 +56,15 @@ public class ScreenRecorderController implements MediaRecorder.OnErrorListener, 
     }
 
     //startRecording -> startRecordingInternal(do all permissions request) -> startSession(starts media projection intent (dialog for capture permission)) -> startMediaRecorder
-    public void startRecording(boolean isMicEnabled, int quality, float bitRateFactor, boolean useExternalStorage, Intent permissionResultData)
+    public void startRecording(boolean isMicEnabled, int quality, float bitRateFactor, boolean useExternalStorage, Intent permissionResultData, boolean prioritiseAppAudioWhenUsingMicrophone)
     {
+        cleanup(); // Do cleanup if any exist
         mIsMicEnabled = isMicEnabled;
         mPreferredQuality = quality;
         mBitRateFactor = bitRateFactor;
         mUseExternalStorage = useExternalStorage;
         mPermissionIntentResultData = permissionResultData;
-
+        mPrioritiseAppAudioWhenUsingMicrophone = prioritiseAppAudioWhenUsingMicrophone;
         startRecordingInternal();
     }
 
@@ -79,14 +81,12 @@ public class ScreenRecorderController implements MediaRecorder.OnErrorListener, 
 
     public void stopRecording()
     {
-        stopRecordingInternal();
-
+        cleanup();
         if (mListener != null)
         {
-            mListener.onRecordingStopped(mRecordingPath);
+            mListener.onRecordingStopped();
+            mListener.onRecordingAvailable(mRecordingPath);
         }
-
-        cleanup();
     }
 
     private void stopRecordingInternal()
@@ -95,11 +95,8 @@ public class ScreenRecorderController implements MediaRecorder.OnErrorListener, 
         {
             try
             {
-                if (mIsRecording)
-                {
-                    mMediaRecorder.stop();
-                    mIsRecording = false;
-                }
+                mIsRecording = false;
+                mMediaRecorder.stop();
             }
             catch (Exception exception)
             {
@@ -115,10 +112,13 @@ public class ScreenRecorderController implements MediaRecorder.OnErrorListener, 
             stopRecordingInternal();
 
             mMediaRecorder.reset();
+            mMediaRecorder.release();
+            mMediaRecorder = null;
 
             if (mVirtualDisplay != null)
             {
                 mVirtualDisplay.release();
+                mVirtualDisplay = null;
             }
 
             if (mMediaProjection != null)
@@ -129,11 +129,6 @@ public class ScreenRecorderController implements MediaRecorder.OnErrorListener, 
             }
 
             mIsRecording = false;
-
-            if (mRecordingPath != null)
-            {
-                Helper.scanMedia(mRecordingPath);
-            }
         }
     }
 
@@ -151,7 +146,6 @@ public class ScreenRecorderController implements MediaRecorder.OnErrorListener, 
     {
         try
         {
-            mMediaRecorder.reset();
             mMediaRecorder.setOnInfoListener(this);
             mMediaRecorder.setOnErrorListener(this);
 
@@ -163,22 +157,44 @@ public class ScreenRecorderController implements MediaRecorder.OnErrorListener, 
             mMediaRecorder.setOutputFile(mRecordingPath);
             if (mIsMicEnabled)
             {
-                mMediaRecorder.setAudioSource(AudioSource.MIC);
+                mMediaRecorder.setAudioSource(mPrioritiseAppAudioWhenUsingMicrophone ? AudioSource.CAMCORDER : AudioSource.MIC); //CAMCORDER Good if you want to capture with out mic as priority
             }
 
             mMediaRecorder.setVideoSource(VideoSource.SURFACE);
             mMediaRecorder.setOutputFormat(OutputFormat.MPEG_4);
+            try
+            {
+                mMediaRecorder.setVideoFrameRate(30);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+                System.out.println("Exception while setting framerate : " + e);
+            }
             mMediaRecorder.setVideoSize(mRecorderProfile.width, mRecorderProfile.height);
             mMediaRecorder.setVideoEncoder(VideoEncoder.H264);
 
             if (mIsMicEnabled)
             {
-                mMediaRecorder.setAudioEncoder(AudioEncoder.AAC);
+                //mMediaRecorder.setAudioEncodingBitRate(64 * 1024);
+                //mMediaRecorder.setAudioEncoder(AudioEncoder.AAC);
+                mMediaRecorder.setAudioEncoder(AudioEncoder.AMR_NB);
             }
             mMediaRecorder.setVideoEncodingBitRate(mRecorderProfile.videoBitRate);
             mMediaRecorder.setVideoFrameRate(mRecorderProfile.videoFrameRate);
 
             mMediaRecorder.prepare();
+
+            mVirtualDisplay = mMediaProjection.createVirtualDisplay("Screen Recording", mRecorderProfile.width, mRecorderProfile.height, Helper.getDensityDpi(),
+                    DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR | DisplayManager.VIRTUAL_DISPLAY_FLAG_PRESENTATION, mMediaRecorder.getSurface(), null, null);
+
+            mMediaRecorder.start();
+            mIsRecording = true;
+
+            if (mListener != null)
+            {
+                mListener.onRecordingStarted();
+            }
 
             Log.d("ScreenRecorderFragment", "RecorderProfile : " + mRecorderProfile);
         }
@@ -197,16 +213,6 @@ public class ScreenRecorderController implements MediaRecorder.OnErrorListener, 
             return;
         }
 
-        mVirtualDisplay = mMediaProjection.createVirtualDisplay("Screen Recording", mRecorderProfile.width, mRecorderProfile.height, Helper.getDensityDpi(),
-                DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, mMediaRecorder.getSurface(), null, null);
-
-        mMediaRecorder.start();
-        mIsRecording = true;
-
-        if (mListener != null)
-        {
-            mListener.onRecordingStarted();
-        }
     }
 
     @Override
@@ -228,7 +234,7 @@ public class ScreenRecorderController implements MediaRecorder.OnErrorListener, 
 
         if (what == MediaRecorder.MEDIA_RECORDER_INFO_MAX_DURATION_REACHED)
         {
-            cleanup();
+            stopRecording();
         }
 
     }

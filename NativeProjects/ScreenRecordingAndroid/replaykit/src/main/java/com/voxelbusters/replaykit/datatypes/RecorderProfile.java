@@ -13,11 +13,11 @@ import java.util.Map;
 public class RecorderProfile
 {
     public final static int[] allProfiles = new int[]
-    {
-        CamcorderProfile.QUALITY_1080P,
-        CamcorderProfile.QUALITY_720P,
-        CamcorderProfile.QUALITY_480P
-    };
+            {
+                    CamcorderProfile.QUALITY_1080P,
+                    CamcorderProfile.QUALITY_720P,
+                    CamcorderProfile.QUALITY_480P
+            };
 
     private final static Map bitRateMapping = new HashMap();
 
@@ -35,54 +35,58 @@ public class RecorderProfile
         bitRateMapping.put(CamcorderProfile.QUALITY_LOW, new Range<Integer>(400 * 1000, 1000 * 1000));
     }
 
-
-    public static RecorderProfile getRecorderProfile(int preferredQuality, float bitRateFactor) {
+    public static RecorderProfile getRecorderProfile(int preferredQuality, float bitRateFactor)
+    {
         RecorderProfile profile = new RecorderProfile();
 
         CamcorderProfile camcorderProfile = null;
 
         try
         {
-            for (int eachQualityProfile : allProfiles) {
+            for (int eachQualityProfile : allProfiles)
+            {
                 // Just fetch only profiles <= preferredQuality
                 if (eachQualityProfile > preferredQuality)
+                {
                     continue;
+                }
 
                 camcorderProfile = CamcorderProfile.get(eachQualityProfile);
 
-                if (camcorderProfile != null) {
+                if (camcorderProfile != null)
+                {
                     break;
                 }
 
             }
 
-            if (camcorderProfile == null) {
+            if (camcorderProfile == null)
+            {
                 camcorderProfile = CamcorderProfile.get(CamcorderProfile.QUALITY_LOW); //This profile is gaurenteed to exist.
             }
         }
-        catch(Exception e)
+        catch (Exception e)
         {
             Log.e("RecorderProfile", "Error fetching Camcorder profile : " + e.getMessage());
         }
 
-
         RecorderProfile recorderProfile = new RecorderProfile();
-        Point size = Helper.getRawScreenSize();
-        boolean isLandscape = Helper.isLandscape();
+        Point           size            = Helper.getRawScreenSize();
+        boolean         isLandscape     = Helper.isLandscape();
 
-        if(camcorderProfile != null)
+        if (camcorderProfile != null)
         {
+            Log.d("RecorderProfile", "Bit rate : " + camcorderProfile.audioBitRate + " Sample Rate : " + camcorderProfile.audioSampleRate + " Channels : " + camcorderProfile.audioChannels);
             // Camcorder profile's dimensions are always in landscape orientation (as they are defined based on height 1080p or 720p)
             // These values consider orientation
-            int camcorderProfileWidth   = (int)((isLandscape ? camcorderProfile.videoFrameWidth : camcorderProfile.videoFrameHeight));
-            int camcorderProfileHeight  = (int)((isLandscape ? camcorderProfile.videoFrameHeight : camcorderProfile.videoFrameWidth));
+            int camcorderProfileWidth  = (int) ((isLandscape ? camcorderProfile.videoFrameWidth : camcorderProfile.videoFrameHeight));
+            int camcorderProfileHeight = (int) ((isLandscape ? camcorderProfile.videoFrameHeight : camcorderProfile.videoFrameWidth));
 
-
-            float aspectRatio = size.y/(size.x * 1.0f);
-            if(camcorderProfileWidth >= size.x  && camcorderProfileHeight >= size.y)
+            float aspectRatio = size.y / (size.x * 1.0f);
+            if (camcorderProfileWidth >= size.x && camcorderProfileHeight >= size.y)
             {
-                recorderProfile.width   = size.x;
-                recorderProfile.height  = size.y;
+                recorderProfile.width = size.x;
+                recorderProfile.height = size.y;
             }
             else
             {
@@ -103,29 +107,29 @@ public class RecorderProfile
                 }
             }*/
 
-            recorderProfile.videoBitRate    = getPreferredBitRate(camcorderProfile.quality, camcorderProfile.videoBitRate, bitRateFactor);
+            recorderProfile.videoBitRate = getPreferredBitRate(camcorderProfile.quality, camcorderProfile.videoBitRate, bitRateFactor);
 
-            recorderProfile.videoFrameRate  = camcorderProfile.videoFrameRate;
-            recorderProfile.profileQuality  = camcorderProfile.quality;
+            recorderProfile.videoFrameRate = camcorderProfile.videoFrameRate;
+            recorderProfile.profileQuality = camcorderProfile.quality;
 
         }
         else
         {
             Log.e("RecorderProfile", "Didn't find any camcorder profiles. Setting default settings");
 
-            recorderProfile.width           = size.x;
-            recorderProfile.height          = size.y;
-            recorderProfile.videoBitRate    = 4000000;
-            recorderProfile.videoFrameRate  = 30;
-            recorderProfile.profileQuality  = -1; //Unknown
+            recorderProfile.width = size.x;
+            recorderProfile.height = size.y;
+            recorderProfile.videoBitRate = 4000000;
+            recorderProfile.videoFrameRate = 30;
+            recorderProfile.profileQuality = -1; //Unknown
         }
 
-        return  recorderProfile;
+        return recorderProfile;
     }
 
     private static int getPreferredBitRate(int quality, int defaultBitRate, float bitRateFactor)
     {
-        if(bitRateFactor < 0f)
+        if (bitRateFactor < 0f)
         {
             return defaultBitRate;
         }
@@ -133,10 +137,12 @@ public class RecorderProfile
         {
             Range<Integer> range = (Range<Integer>) bitRateMapping.get(quality);
 
-            if(range == null)
-                return  defaultBitRate;
+            if (range == null)
+            {
+                return defaultBitRate;
+            }
 
-            int requiredBitRate =  (int)(range.getLower() + (range.getUpper() - range.getLower()) * bitRateFactor);
+            int requiredBitRate = (int) (range.getLower() + (range.getUpper() - range.getLower()) * bitRateFactor);
 
             return Math.min(requiredBitRate, defaultBitRate);
         }
@@ -145,6 +151,6 @@ public class RecorderProfile
     @Override
     public String toString()
     {
-        return  "Width : " + width + " " + "Height : " + height + " " + "Bitrate : " + videoBitRate + " " + "FrameRate : " + videoFrameRate;
+        return "Width : " + width + " " + "Height : " + height + " " + "Bitrate : " + videoBitRate + " " + "FrameRate : " + videoFrameRate;
     }
 }

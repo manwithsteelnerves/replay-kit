@@ -45,9 +45,15 @@ public class UnityReplayKitListener implements IReplayKitListener
     }
 
     @Override
-    public void onRecordingStopped(String filePath)
+    public void onRecordingAvailable(String filePath)
     {
-        SendMessage("OnReplayKitRecordingStopped", (filePath != null) ? filePath : "");
+        SendMessage("OnReplayKitRecordingAvailable", filePath);
+    }
+
+    @Override
+    public void onRecordingStopped()
+    {
+        SendMessage("OnReplayKitRecordingStopped", "");
     }
 
     @Override

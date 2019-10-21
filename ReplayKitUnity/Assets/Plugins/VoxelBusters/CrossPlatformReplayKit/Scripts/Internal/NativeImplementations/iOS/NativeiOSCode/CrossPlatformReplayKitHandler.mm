@@ -520,7 +520,7 @@
     else
     {
         NSLog(@"Unable to save video to camera roll!");
-        UnitySendMessage(kReplayKitNativeGameObject, kSavingToGalleryFinished, "UNKNOWN"));
+        UnitySendMessage(kReplayKitNativeGameObject, kSavingToGalleryFinished, "UNKNOWN");
     }
 }
 

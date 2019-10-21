@@ -33,7 +33,7 @@ namespace VoxelBusters.ReplayKit
 				_xmlWriter.WriteStartElement("meta-data");
 				{
 					WriteAttributeString(_xmlWriter, "android", "name", null, "android.support.FILE_PROVIDER_PATHS");
-                    WriteAttributeString(_xmlWriter, "android", "resource", null, "@xml/file_paths");
+                    WriteAttributeString(_xmlWriter, "android", "resource", null, "@xml/replay_kit_file_paths");
 				}
 				_xmlWriter.WriteEndElement();
 			}

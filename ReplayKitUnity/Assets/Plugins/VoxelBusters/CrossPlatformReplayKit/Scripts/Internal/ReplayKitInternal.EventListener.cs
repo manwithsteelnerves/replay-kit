@@ -3,7 +3,9 @@
 namespace VoxelBusters.ReplayKit
 {
 	using Internal;
-	internal partial class ReplayKitInternal : SingletonPattern<ReplayKitInternal>, INativeCallbackListener
+    using UnityEngine;
+
+    internal partial class ReplayKitInternal : SingletonPattern<ReplayKitInternal>, INativeCallbackListener
     {
         #region Events
 
@@ -34,7 +36,11 @@ namespace VoxelBusters.ReplayKit
 
         public void OnRecordingStarted ()
 		{
-			if (DidRecordingStateChangeEvent != null) 
+#if !DONT_ALLOW_REPLAY_KIT_PAUSE_RESUME_AUDIO_LISTENER
+            AudioListener.pause = m_audioListenerStatus;
+#endif
+
+            if (DidRecordingStateChangeEvent != null) 
 			{
                 DidRecordingStateChangeEvent(ReplayKitRecordingState.Started, string.Empty);
 			}
@@ -42,9 +48,25 @@ namespace VoxelBusters.ReplayKit
 
         public void OnRecordingStopped()
         {
+#if !DONT_ALLOW_REPLAY_KIT_PAUSE_RESUME_AUDIO_LISTENER
+            AudioListener.pause = m_audioListenerStatus;
+#endif
+
             if (DidRecordingStateChangeEvent != null)
             {
                 DidRecordingStateChangeEvent(ReplayKitRecordingState.Stopped, string.Empty);
+            }
+        }
+
+        public void OnRecordingFailed(string message)
+        {
+#if !DONT_ALLOW_REPLAY_KIT_PAUSE_RESUME_AUDIO_LISTENER
+            AudioListener.pause = m_audioListenerStatus;
+#endif
+
+            if (DidRecordingStateChangeEvent != null)
+            {
+                DidRecordingStateChangeEvent(ReplayKitRecordingState.Failed, message);
             }
         }
 
@@ -53,14 +75,6 @@ namespace VoxelBusters.ReplayKit
             if (DidRecordingStateChangeEvent != null)
             {
                 DidRecordingStateChangeEvent(ReplayKitRecordingState.Available, string.Empty);
-            }
-        }
-
-        public void OnRecordingFailed(string message)
-        {
-            if (DidRecordingStateChangeEvent != null)
-            {
-                DidRecordingStateChangeEvent(ReplayKitRecordingState.Failed, message);
             }
         }
 

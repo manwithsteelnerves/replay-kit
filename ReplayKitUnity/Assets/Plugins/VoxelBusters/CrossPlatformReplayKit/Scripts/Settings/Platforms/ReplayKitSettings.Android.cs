@@ -27,17 +27,23 @@ namespace VoxelBusters.ReplayKit.Internal
             [Tooltip("Enabling custom bitrates lets you set recommended bitrates compared to default values which give very big file sizes")]
             private CustomBitRateSetting m_customVideoBitrate;
 
+            
             [SerializeField]
-            [NotifySettingsOnValueChange]
+            [Space(30)]
+            [Header("Optional Settings")]
+            [Tooltip("This captures app audio better when enabled")]
+            private bool m_prioritiseAppAudioWhenUsingMicrophone = false;
+
+            [SerializeField]
             [Tooltip("Enable this if you want to use SavePreview feature. This adds external storage permission to the manifest. Default is false")]
             private bool m_allowExternalStoragePermission = false;
 
-
-            [SerializeField]
+            // Disabling as still its not perfect
+            /*[SerializeField]
             [Space(30)]
             [Header("Advanced Settings (Useful for Vuforia to avoid ARCamera restart)")]
-            [Tooltip("Enable the options if you want to show the screen recording permission and microphone permission at the time of initialisation. Else this permission will be displayed when StartRecording is called. This is useful for Vuforia as it will avoid restart of ARCamera. Default is false")]
-            private InitialisationSettings m_initialisationSettings;
+            [Tooltip("Enable the options if you want to show the screen recording permission and microphone permission at the time of initialisation. Else this permission will be displayed when StartRecording is called. This is useful for Vuforia as it will avoid restart of ARCamera. Default is false")]*/
+            private InitialisationSettings m_initialisationSettings = new InitialisationSettings();
 
             public VideoQuality VideoMaxQuality
 			{
@@ -52,6 +58,14 @@ namespace VoxelBusters.ReplayKit.Internal
                 get
                 {
                     return m_customVideoBitrate;
+                }
+            }
+
+            public bool PrioritiseAppAudioWhenUsingMicrophone
+            {
+                get
+                {
+                    return m_prioritiseAppAudioWhenUsingMicrophone;
                 }
             }
 

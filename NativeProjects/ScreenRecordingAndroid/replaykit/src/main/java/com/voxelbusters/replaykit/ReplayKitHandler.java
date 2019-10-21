@@ -11,7 +11,9 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
 import android.provider.MediaStore;
-import android.support.v4.content.FileProvider;
+
+import androidx.core.content.FileProvider;
+
 import android.util.Log;
 import android.widget.Toast;
 
@@ -39,6 +41,7 @@ public class ReplayKitHandler implements IRecordingListener, IScreenRecorderPerm
 
     private ScreenRecorderController screenRecorderController;
 
+    private boolean mPrioritiseAppAudioWhenUsingMicrophone;
     private boolean mRequestMicrophonePermissionOnInit = false;
 
     public static ReplayKitHandler getInstance()
@@ -66,12 +69,19 @@ public class ReplayKitHandler implements IRecordingListener, IScreenRecorderPerm
         screenRecorderController = new ScreenRecorderController(this);
     }
 
-    public void initialise(boolean requestScreenRecordPermission, boolean requestMicrophonePermission)
+    public void initialise(boolean requestScreenRecordPermission, boolean requestMicrophonePermission, boolean prioritiseAppAudioWhenUsingMicrophone)
     {
+        requestScreenRecordPermission = false;
+        requestMicrophonePermission = false;
         mRequestMicrophonePermissionOnInit = requestMicrophonePermission;
+        mPrioritiseAppAudioWhenUsingMicrophone = prioritiseAppAudioWhenUsingMicrophone;
         if (requestScreenRecordPermission && (screenRecordingPermissionIntentData == null))
         {
             requestScreenRecordingPermissionFragment(this);
+        }
+        else
+        {
+            onInitialiseSuccess();
         }
     }
 
@@ -82,6 +92,11 @@ public class ReplayKitHandler implements IRecordingListener, IScreenRecorderPerm
 
     public void startRecording(final boolean isMicEnabled, final int preferredQuality, final float bitRateFactor, final boolean useExternalStorage)
     {
+        if (isRecording())
+        {
+            return;
+        }
+
         if (isRecordingApiAvailable())
         {
             if (!useExternalStorage)
@@ -239,6 +254,7 @@ public class ReplayKitHandler implements IRecordingListener, IScreenRecorderPerm
 
     private void requestScreenRecordingPermissionFragment(IScreenRecorderPermissionRequestCallback listener)
     {
+        screenRecordingPermissionIntentData = null;
         if (screenRecordingPermissionIntentData == null)
         {
             screenRecorderPermissionFragment = new ScreenRecorderPermissionFragment();
@@ -254,7 +270,7 @@ public class ReplayKitHandler implements IRecordingListener, IScreenRecorderPerm
         {
             if (listener != null)
             {
-                listener.onScreenRecordingPermissionGranted(screenRecordingPermissionIntentData);
+                listener.onScreenRecordingPermissionGranted((Intent) screenRecordingPermissionIntentData.clone());
             }
         }
     }
@@ -288,13 +304,23 @@ public class ReplayKitHandler implements IRecordingListener, IScreenRecorderPerm
     }
 
     @Override
-    public void onRecordingStopped(String filePath)
+    public void onRecordingStopped()
+    {
+        if (mListener != null)
+        {
+            mListener.onRecordingStopped();
+        }
+    }
+
+    @Override
+    public void onRecordingAvailable(String filePath)
     {
         mRecordingPath = filePath;
+        Log.d("ReplayKitHandler", "onRecordingAvailable : " + filePath);
 
         if (mListener != null)
         {
-            mListener.onRecordingStopped(filePath);
+            mListener.onRecordingAvailable(filePath);
         }
     }
 
@@ -302,6 +328,7 @@ public class ReplayKitHandler implements IRecordingListener, IScreenRecorderPerm
     public void onRecordingFailed(String error)
     {
         mRecordingPath = null;
+        Log.d("ReplayKitHandler", "onRecordingFailed : " + error);
         if (mListener != null)
         {
             mListener.onRecordingFailed(error);
@@ -397,6 +424,7 @@ public class ReplayKitHandler implements IRecordingListener, IScreenRecorderPerm
     public void onScreenRecordingPermissionGranted(Intent result)
     {
         screenRecordingPermissionIntentData = result;
+        onInitialiseSuccess();
 
         PermissionRequestFragment.requestPermissions(this.getRequiredPermissions(mRequestMicrophonePermissionOnInit, false), new IPermissionRequestCallback()
         {
@@ -452,7 +480,7 @@ public class ReplayKitHandler implements IRecordingListener, IScreenRecorderPerm
             {
                 screenRecordingPermissionIntentData = result;
                 //CamcorderProfile.QUALITY_1080P - preferredQuality -> for converting from 0,1,2 levels to  QUALITY_1080P, QUALITY_720P, QUALITY_480P
-                screenRecorderController.startRecording(isMicEnabled, CamcorderProfile.QUALITY_1080P - preferredQuality, bitRateFactor, useExternalStorage, (Intent) screenRecordingPermissionIntentData.clone());
+                screenRecorderController.startRecording(isMicEnabled, CamcorderProfile.QUALITY_1080P - preferredQuality, bitRateFactor, useExternalStorage, (Intent) screenRecordingPermissionIntentData, mPrioritiseAppAudioWhenUsingMicrophone);
             }
 
             @Override

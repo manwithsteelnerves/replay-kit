@@ -1,7 +1,6 @@
 package com.voxelbusters.replaykit.utils;
 
 import android.app.Activity;
-import android.app.FragmentTransaction;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
@@ -11,10 +10,11 @@ import android.content.res.Configuration;
 import android.graphics.Point;
 import android.net.Uri;
 import android.os.Build;
-import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
-import android.support.v4.app.ActivityCompat;
+
+import androidx.core.app.ActivityCompat;
+
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.Display;
@@ -25,7 +25,7 @@ import com.voxelbusters.replaykit.PermissionRequestFragment;
 import com.voxelbusters.replaykit.interfaces.IPermissionRequestCallback;
 //import com.voxelbusters.replaykit.MainActivity;
 
-import android.support.v4.content.FileProvider;
+import androidx.core.content.FileProvider;
 
 import java.io.File;
 import java.io.FileInputStream;

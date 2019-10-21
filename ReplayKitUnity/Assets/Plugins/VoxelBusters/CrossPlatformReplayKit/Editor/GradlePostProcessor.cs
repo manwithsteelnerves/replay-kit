@@ -19,7 +19,7 @@ namespace VoxelBusters.ReplayKit.Internal
 #if UNITY_2018_4_OR_NEWER
             MatchUnityGradleVersion(path);
 #endif
-            EnableJetifierIfRequired(path);
+            //EnableJetifierIfRequired(path);
         }
 
         private void MatchUnityGradleVersion(string path)
