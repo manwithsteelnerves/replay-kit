@@ -3,6 +3,8 @@ package com.voxelbusters.replaykit;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.Resources;
+import android.graphics.Point;
 import android.hardware.display.DisplayManager;
 import android.hardware.display.VirtualDisplay;
 import android.media.MediaRecorder;
@@ -15,6 +17,8 @@ import android.media.projection.MediaProjection;
 import android.media.projection.MediaProjectionManager;
 import android.os.FileObserver;
 import android.util.Log;
+import android.view.Display;
+import android.view.WindowManager;
 
 import com.voxelbusters.replaykit.datatypes.RecorderProfile;
 import com.voxelbusters.replaykit.interfaces.IRecordingListener;
@@ -171,14 +175,24 @@ public class ScreenRecorderController implements MediaRecorder.OnErrorListener, 
                 e.printStackTrace();
                 System.out.println("Exception while setting framerate : " + e);
             }
+
             mMediaRecorder.setVideoSize(mRecorderProfile.width, mRecorderProfile.height);
+            //mMediaRecorder.setVideoSize(Resources.getSystem().getDisplayMetrics().widthPixels, Resources.getSystem().getDisplayMetrics().heightPixels);
+
+            /*WindowManager wm      = (WindowManager) Helper.getCurrentContext().getSystemService(Context.WINDOW_SERVICE);
+            Display       display = wm.getDefaultDisplay();
+
+            Point size = new Point();
+            display.getSize(size);
+
+            mMediaRecorder.setVideoSize(size.x, size.y);*/
+
             mMediaRecorder.setVideoEncoder(VideoEncoder.H264);
 
             if (mIsMicEnabled)
             {
                 //mMediaRecorder.setAudioEncodingBitRate(64 * 1024);
-                //mMediaRecorder.setAudioEncoder(AudioEncoder.AAC);
-                mMediaRecorder.setAudioEncoder(AudioEncoder.AMR_NB);
+                mMediaRecorder.setAudioEncoder(AudioEncoder.AAC);
             }
             mMediaRecorder.setVideoEncodingBitRate(mRecorderProfile.videoBitRate);
             mMediaRecorder.setVideoFrameRate(mRecorderProfile.videoFrameRate);

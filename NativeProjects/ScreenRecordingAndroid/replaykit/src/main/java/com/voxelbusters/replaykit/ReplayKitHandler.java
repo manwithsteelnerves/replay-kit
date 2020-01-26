@@ -428,7 +428,6 @@ public class ReplayKitHandler implements IRecordingListener, IScreenRecorderPerm
 
         PermissionRequestFragment.requestPermissions(this.getRequiredPermissions(mRequestMicrophonePermissionOnInit, false), new IPermissionRequestCallback()
         {
-
             @Override
             public void onPermissionGrant()
             {
