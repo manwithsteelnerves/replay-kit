@@ -21,12 +21,13 @@ namespace VoxelBusters.ReplayKit.Internal
         public const string kPluginAssetsPath                   = kVBCodebasePath + "/" + kPluginFolderName;
 		public const string kEditorAssetsPath					= kPluginAssetsPath + "/EditorResources";
 		public const string kLogoPath							= kEditorAssetsPath + "/Logo/ReplayKit.png";
+        public const string kPluginResourcesPath                = kVBCodebasePath + "/PluginResources/" + kPluginFolderName;
 
-		#endregion
-		
-		#region GUI Style
+        #endregion
 
-		public const string kSampleUISkin						= "AssetStoreProductUISkin";//Available in AssetStoreProduct submodule
+        #region GUI Style
+
+        public const string kSampleUISkin						= "AssetStoreProductUISkin";//Available in AssetStoreProduct submodule
 		public const string kSubTitleStyle  					= "sub-title";
 		public const string	kButtonLeftStyle					= "ButtonLeft";
 		public const string	kButtonMidStyle						= "ButtonMid";

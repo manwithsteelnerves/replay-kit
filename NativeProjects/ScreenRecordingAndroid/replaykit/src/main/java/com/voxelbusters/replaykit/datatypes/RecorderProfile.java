@@ -1,5 +1,6 @@
 package com.voxelbusters.replaykit.datatypes;
 
+import android.content.Context;
 import android.graphics.Point;
 import android.media.CamcorderProfile;
 import android.util.Log;
@@ -35,7 +36,7 @@ public class RecorderProfile
         bitRateMapping.put(CamcorderProfile.QUALITY_LOW, new Range<Integer>(400 * 1000, 1000 * 1000));
     }
 
-    public static RecorderProfile getRecorderProfile(int preferredQuality, float bitRateFactor)
+    public static RecorderProfile getRecorderProfile(Context context, int preferredQuality, float bitRateFactor)
     {
         RecorderProfile profile = new RecorderProfile();
 
@@ -71,8 +72,8 @@ public class RecorderProfile
         }
 
         RecorderProfile recorderProfile = new RecorderProfile();
-        Point           size            = Helper.getRawScreenSize();
-        boolean         isLandscape     = Helper.isLandscape();
+        Point           size            = Helper.getRawScreenSize(context);
+        boolean         isLandscape     = Helper.isLandscape(context);
 
         if (camcorderProfile != null)
         {

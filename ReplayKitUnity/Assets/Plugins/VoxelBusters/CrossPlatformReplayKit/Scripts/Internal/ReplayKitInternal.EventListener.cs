@@ -2,7 +2,8 @@
 
 namespace VoxelBusters.ReplayKit
 {
-	using Internal;
+    using System;
+    using Internal;
     using UnityEngine;
 
     internal partial class ReplayKitInternal : SingletonPattern<ReplayKitInternal>, INativeCallbackListener
@@ -11,6 +12,7 @@ namespace VoxelBusters.ReplayKit
 
         public  event ReplayKitDelegates.InitialiseCallback                 DidInitialiseEvent;
         public  event ReplayKitDelegates.RecordingStateChangedCallback      DidRecordingStateChangeEvent;
+        public event ReplayKitDelegates.RecordingUIActionChangedCallback    DidRecordingUIActionChangeEvent;
         private event ReplayKitDelegates.PreviewStateChangedCallback        DidPreviewStateChangeEvent; // For future updates, we provide preview states. So currently making it private
 
         #endregion
@@ -20,105 +22,125 @@ namespace VoxelBusters.ReplayKit
 
         public void OnInitialiseSuccess ()
 		{
-			if (DidInitialiseEvent != null) 
-			{
-                DidInitialiseEvent(ReplayKitInitialisationState.Success, string.Empty);
-			}
+            Dispatch(() =>
+            {
+                DidInitialiseEvent?.Invoke(ReplayKitInitialisationState.Success, string.Empty);
+            });
 		}
 
         public void OnInitialiseFailed(string message)
         {
-            if (DidInitialiseEvent != null)
+            Dispatch(() =>
             {
-                DidInitialiseEvent(ReplayKitInitialisationState.Failed, message);
-            }
+                DidInitialiseEvent?.Invoke(ReplayKitInitialisationState.Failed, message);
+            });
         }
 
         public void OnRecordingStarted ()
 		{
-#if !DONT_ALLOW_REPLAY_KIT_PAUSE_RESUME_AUDIO_LISTENER
-            AudioListener.pause = m_audioListenerStatus;
-#endif
 
-            if (DidRecordingStateChangeEvent != null) 
-			{
-                DidRecordingStateChangeEvent(ReplayKitRecordingState.Started, string.Empty);
-			}
+            Dispatch(() =>
+            {
+                DidRecordingStateChangeEvent?.Invoke(ReplayKitRecordingState.Started, string.Empty);
+            });
 		}
 
         public void OnRecordingStopped()
         {
-#if !DONT_ALLOW_REPLAY_KIT_PAUSE_RESUME_AUDIO_LISTENER
-            AudioListener.pause = m_audioListenerStatus;
-#endif
-
-            if (DidRecordingStateChangeEvent != null)
+            Dispatch(() =>
             {
-                DidRecordingStateChangeEvent(ReplayKitRecordingState.Stopped, string.Empty);
-            }
+                DidRecordingStateChangeEvent?.Invoke(ReplayKitRecordingState.Stopped, string.Empty);
+            });
         }
 
         public void OnRecordingFailed(string message)
         {
-#if !DONT_ALLOW_REPLAY_KIT_PAUSE_RESUME_AUDIO_LISTENER
-            AudioListener.pause = m_audioListenerStatus;
-#endif
-
-            if (DidRecordingStateChangeEvent != null)
+            Dispatch(() =>
             {
-                DidRecordingStateChangeEvent(ReplayKitRecordingState.Failed, message);
-            }
+                DidRecordingStateChangeEvent?.Invoke(ReplayKitRecordingState.Failed, message);
+            });
         }
 
         public void OnRecordingAvailable()
         {
-            if (DidRecordingStateChangeEvent != null)
+            Dispatch(() =>
             {
-                DidRecordingStateChangeEvent(ReplayKitRecordingState.Available, string.Empty);
-            }
+                DidRecordingStateChangeEvent?.Invoke(ReplayKitRecordingState.Available, string.Empty);
+            });
         }
 
 
         public void OnPreviewOpened()
         {
-            if (DidPreviewStateChangeEvent != null)
+            Dispatch(() =>
             {
-                DidPreviewStateChangeEvent(ReplayKitPreviewState.Opened, string.Empty);
-            }
+                DidPreviewStateChangeEvent?.Invoke(ReplayKitPreviewState.Opened, string.Empty);
+            });
         }
 
         public void OnPreviewClosed()
         {
-            if (DidPreviewStateChangeEvent != null)
+            Dispatch(() =>
             {
-                DidPreviewStateChangeEvent(ReplayKitPreviewState.Closed, string.Empty);
-            }
+                DidPreviewStateChangeEvent?.Invoke(ReplayKitPreviewState.Closed, string.Empty);
+            });
         }
 
         public void OnPreviewPlayed()
         {
-            if (DidPreviewStateChangeEvent != null)
+            Dispatch(() =>
             {
-                DidPreviewStateChangeEvent(ReplayKitPreviewState.Played, string.Empty);
-            }
+                DidPreviewStateChangeEvent?.Invoke(ReplayKitPreviewState.Played, string.Empty);
+            });
         }
 
         public void OnPreviewShared()
         {
-            if (DidPreviewStateChangeEvent != null)
+            Dispatch(() =>
             {
-                DidPreviewStateChangeEvent(ReplayKitPreviewState.Shared, string.Empty);
-            }
+                DidPreviewStateChangeEvent?.Invoke(ReplayKitPreviewState.Shared, string.Empty);
+            });
         }
 
         public void OnPreviewSaved(string error)
         {
-            if (m_savePreviewCallback != null)
+            Dispatch(() =>
             {
-                m_savePreviewCallback(string.IsNullOrEmpty(error) ? null : error);
-            }
+                m_savePreviewCallback?.Invoke(string.IsNullOrEmpty(error) ? null : error);
+            });
+        }
+
+        public void OnRecordingUIStartAction()
+        {
+
+            Dispatch(() =>
+            {
+                DidRecordingUIActionChangeEvent?.Invoke(RecordingUIAction.Started);
+            });
+        }
+
+        public void OnRecordingUIStopAction()
+        {
+
+            Dispatch(() =>
+            {
+                DidRecordingUIActionChangeEvent?.Invoke(RecordingUIAction.Stopped);
+            });
+        }
+
+
+
+        #endregion
+
+        #region Private methods
+
+        private void Dispatch(Action action)
+        {
+            UnityThreadDispatcher.Enqueue(action);
         }
 
         #endregion
+
+
     }
 }

@@ -15,7 +15,10 @@ namespace VoxelBusters.ReplayKit.Internal
         bool IsCameraEnabled();
 
         // Actions
-        void    StartRecording(bool enableMicrophone);
+        void    SetMicrophoneStatus(bool enable);
+        void    SetRecordingUIVisibility(bool show); 
+
+        void    StartRecording();
         void    StopRecording();
         bool    Preview();
         bool    Discard();

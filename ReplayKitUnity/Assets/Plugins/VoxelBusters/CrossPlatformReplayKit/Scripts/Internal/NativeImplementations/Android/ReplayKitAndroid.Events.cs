@@ -20,11 +20,17 @@ namespace VoxelBusters.ReplayKit.Internal
 
         public void OnReplayKitRecordingStarted(string message)
         {
+            if (m_allowControllingAudio)
+                ResumeAudio();
+
             m_listener.OnRecordingStarted();
         }
 
         public void OnReplayKitRecordingStopped(string message)
         {
+            if (m_allowControllingAudio)
+                ResumeAudio();
+
             m_listener.OnRecordingStopped();
         }
 
@@ -36,6 +42,9 @@ namespace VoxelBusters.ReplayKit.Internal
 
         public void OnReplayKitRecordingFailed(string message)
         {
+            if (m_allowControllingAudio)
+                ResumeAudio();
+
             m_listener.OnRecordingFailed(message);
         }
 
@@ -59,7 +68,7 @@ namespace VoxelBusters.ReplayKit.Internal
             m_listener.OnPreviewSaved(null);
         }
 
-        public void OnReplayKitPreviewSaved(string message)
+        public void OnReplayKitPreviewSaveFailed(string message)
         {
             //PREVIEW_UNAVAILABLE
             //PERMISSION_UNAVAILABLE

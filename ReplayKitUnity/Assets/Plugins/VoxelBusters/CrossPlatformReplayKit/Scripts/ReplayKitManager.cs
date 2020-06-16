@@ -1,5 +1,7 @@
 ﻿using UnityEngine;
+using System;
 using System.Collections;
+
 
 namespace VoxelBusters.ReplayKit
 {
@@ -9,24 +11,32 @@ namespace VoxelBusters.ReplayKit
 
         #region Events
 
-        public static event ReplayKitDelegates.InitialiseCallback               DidInitialise;
-        public static event ReplayKitDelegates.RecordingStateChangedCallback    DidRecordingStateChange;
+        public static event ReplayKitDelegates.InitialiseCallback                   DidInitialise;
+        public static event ReplayKitDelegates.RecordingStateChangedCallback        DidRecordingStateChange;
 
-        #endregion
+		#endregion
 
-        #region Public Methods
-        /// <summary>
-        /// Initialise Replay Kit
-        /// </summary>
-        public static void Initialise()
+		#region Public Methods
+		/// <summary>
+		/// Initialise Replay Kit
+		/// </summary>
+		public static void Initialise()
         {
-            ReplayKitInternal.Instance.DidInitialiseEvent           -= DidInitialise;
-            ReplayKitInternal.Instance.DidInitialiseEvent           += DidInitialise;
+            if (!ReplayKitInternal.Instance.IsInitialised())
+            {
+                ReplayKitInternal.Instance.DidInitialiseEvent               += DidInitialise;
+                ReplayKitInternal.Instance.DidRecordingStateChangeEvent     += DidRecordingStateChange;
+				ReplayKitInternal.Instance.DidRecordingUIActionChangeEvent  += DidRecordingUIActionChange;
 
-            ReplayKitInternal.Instance.DidRecordingStateChangeEvent -= DidRecordingStateChange;
-            ReplayKitInternal.Instance.DidRecordingStateChangeEvent += DidRecordingStateChange;
-
-            ReplayKitInternal.Instance.Initialise();
+				ReplayKitInternal.Instance.Initialise();
+            }
+            else
+            {
+                if(DidInitialise != null)
+                {
+                    DidInitialise(ReplayKitInitialisationState.Success, "Already initialised");
+                }
+            }
         }
 
         /// <summary>
@@ -48,10 +58,33 @@ namespace VoxelBusters.ReplayKit
             return ReplayKitInternal.Instance.IsPreviewAvailable();
         }
 
+        public static void SetMicrophoneStatus(bool enabled)
+        {
+            ReplayKitInternal.Instance.SetMicrophoneStatus(enabled);
+        }
+
+        public static void ShowRecordingUI()
+        {
+            ReplayKitInternal.Instance.SetRecordingUIVisibility(true);
+        }
+
+        public static void HideRecordingUI()
+        {
+            ReplayKitInternal.Instance.SetRecordingUIVisibility(false);
+        }
+
+        [Obsolete("StartRecording(bool enableMicrophone) is deprecated. Please use SetMicrophoneStatus(bool enabled) for controlling microphone for recording and StartRecording() instead.")]
         public static void StartRecording(bool enableMicrophone)
         {
-            ReplayKitInternal.Instance.StartRecording(enableMicrophone);
+            SetMicrophoneStatus(enableMicrophone);
+            ReplayKitInternal.Instance.StartRecording();
         }
+
+        public static void StartRecording()
+        {
+            ReplayKitInternal.Instance.StartRecording();
+        }
+
 
         public static void StopRecording()
         {
@@ -92,8 +125,27 @@ namespace VoxelBusters.ReplayKit
             return ReplayKitInternal.Instance.IsCameraEnabled();
         }
 
-        #endregion
+		#endregion
 
+		#region Internal Callbacks
 
-    }
+		private static void DidRecordingUIActionChange(RecordingUIAction action)
+		{
+            switch(action)
+			{
+				case RecordingUIAction.Started:
+					StartRecording();
+					break;
+				case RecordingUIAction.Stopped:
+					StopRecording();
+					break;
+				default:
+					Debug.LogError("Not implemented");
+					break;
+			}
+		}
+
+		#endregion
+
+	}
 }

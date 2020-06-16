@@ -1,11 +1,11 @@
 apply plugin: 'com.android.application'
 android {
-    compileSdkVersion 28
-    buildToolsVersion '28.0.3'
+    compileSdkVersion 29
+    buildToolsVersion '29.0.1'
     defaultConfig {
         applicationId "com.voxelbusters.replaykitplugin"
         minSdkVersion 21
-        targetSdkVersion 28
+        targetSdkVersion 29
         versionCode 1
         versionName "1.0"
     }
@@ -24,7 +24,7 @@ android {
 task createFreshJarTask(type: Jar, dependsOn: 'assembleRelease') {
 
     FileTree tree = fileTree(dir: 'build/intermediates/javac/release/compileReleaseJavaWithJavac/classes').matching {
-        exclude "androidx", "com/google", "com/voxelbusters/replaykitplugin", "com/voxelbusters/replaykit/MainActivity.class", "com/voxelbusters/replaykit/internal"
+        exclude "androidx", "com/google", "com/voxelbusters/replaykitplugin", "com/voxelbusters/replaykit/MainActivity*.class"
         // relative to the file tree's root directory
     }
 

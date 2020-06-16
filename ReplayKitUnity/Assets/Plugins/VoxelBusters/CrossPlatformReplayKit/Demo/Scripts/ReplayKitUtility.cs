@@ -30,7 +30,10 @@ public class ReplayKitUtility : MonoBehaviour
     public void StartRecording()
     {
         if (ReplayKitManager.IsRecordingAPIAvailable())
-            ReplayKitManager.StartRecording(true);
+        {
+            ReplayKitManager.SetMicrophoneStatus(true);
+            ReplayKitManager.StartRecording();
+        }
         else
             Debug.LogError("Recording API not available!");
     }
@@ -60,7 +63,7 @@ public class ReplayKitUtility : MonoBehaviour
         switch(state)
         {
             case ReplayKitInitialisationState.Success:
-                Debug.Log("Initialised Success");
+                Debug.Log("Initialised Successfully");
                 break;
 
             case ReplayKitInitialisationState.Failed:

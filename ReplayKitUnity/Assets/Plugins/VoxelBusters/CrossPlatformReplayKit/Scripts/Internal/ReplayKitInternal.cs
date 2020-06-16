@@ -2,7 +2,8 @@
 
 namespace VoxelBusters.ReplayKit
 {
-	using Internal;
+    using System;
+    using Internal;
     using UnityEngine;
 
     internal partial class ReplayKitInternal : SingletonPattern<ReplayKitInternal>, INativeCallbackListener
@@ -20,6 +21,11 @@ namespace VoxelBusters.ReplayKit
         {
             m_isInitialised = true;
             m_service.Initialise(this);
+        }
+
+        public bool IsInitialised()
+        {
+            return m_isInitialised;
         }
 
         public bool IsRecordingAPIAvailable()
@@ -51,30 +57,24 @@ namespace VoxelBusters.ReplayKit
 
         #region Recording Operations
 
-        public void StartRecording(bool enableMicrophone)
+        public void SetMicrophoneStatus(bool enable)
         {
-#if !DONT_ALLOW_REPLAY_KIT_PAUSE_RESUME_AUDIO_LISTENER
-            if(m_isInitialised && !IsRecording())
-            {
-                m_audioListenerStatus = AudioListener.pause;
-                AudioListener.pause = true;
-            }
-#endif
+            m_enableMicrophone = enable;
+            m_service.SetMicrophoneStatus(enable);
+        }
 
-            m_enableMicrophone          = enableMicrophone;
-            m_service.StartRecording(enableMicrophone);
+        public void SetRecordingUIVisibility(bool visible)
+        {
+            m_service.SetRecordingUIVisibility(visible);
+        }
+
+        public void StartRecording()
+        {
+            m_service.StartRecording();
         }
 
         public void StopRecording()
         {
-#if !DONT_ALLOW_REPLAY_KIT_PAUSE_RESUME_AUDIO_LISTENER
-            if (m_isInitialised && IsRecording())
-            {
-                m_audioListenerStatus = AudioListener.pause;
-                AudioListener.pause = true;
-            }
-#endif
-
             m_service.StopRecording();
         }
 
@@ -133,5 +133,7 @@ namespace VoxelBusters.ReplayKit
         }
 
 #endregion
+
+
     }
 }

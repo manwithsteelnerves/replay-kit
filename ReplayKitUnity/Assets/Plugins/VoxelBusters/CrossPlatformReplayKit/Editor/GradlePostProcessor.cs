@@ -4,7 +4,7 @@ using UnityEngine;
 using System.Linq;
 using System.Text;
 
-#if UNITY_2018_2_OR_NEWER
+#if UNITY_2018_2_OR_NEWER && UNITY_EDITOR
 
 using UnityEditor.Android;
 using System.IO;
@@ -133,6 +133,9 @@ namespace VoxelBusters.ReplayKit.Internal
 
             if(files.Length > 0)
             {
+#if UNITY_2019_3_OR_NEWER
+                path = path + "/..";
+#endif
                 string gradlePropertiesPath = path + "/gradle.properties";
 
                 string[] lines = File.ReadAllLines(gradlePropertiesPath);

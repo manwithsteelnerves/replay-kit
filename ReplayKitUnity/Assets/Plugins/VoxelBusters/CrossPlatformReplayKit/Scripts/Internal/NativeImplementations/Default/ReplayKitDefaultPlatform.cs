@@ -9,7 +9,7 @@ namespace VoxelBusters.ReplayKit.Internal
         private bool m_isRecording = false;
         private bool m_isPreviewAvailable = false;
 
-        private string m_previewVideoFile = "sample-video-recording.mp4";
+        private string m_previewVideoFile = "https://www.youtube.com/watch?v=aqz-KE-bpKQ";
 
         #region INativeService implementation
 
@@ -47,8 +47,16 @@ namespace VoxelBusters.ReplayKit.Internal
             return true;
         }
 
+        public void SetMicrophoneStatus(bool enable)
+        {
+        }
 
-        public void StartRecording(bool enableMicrophone)
+        public void SetRecordingUIVisibility(bool show)
+        {
+            Debug.LogWarning("Not implemented on editor. Please check on device for the UI");
+        }
+
+        public void StartRecording()
         {
             m_isRecording = true;
             m_listener.OnRecordingStarted();
@@ -67,8 +75,7 @@ namespace VoxelBusters.ReplayKit.Internal
 #if UNITY_EDITOR
             if(m_isPreviewAvailable)
             {
-                Object asset = UnityEditor.AssetDatabase.LoadMainAssetAtPath(System.IO.Path.Combine(Constants.kEditorAssetsPath, m_previewVideoFile));
-                UnityEditor.AssetDatabase.OpenAsset(asset);
+                Application.OpenURL(m_previewVideoFile);
                 return true;
             }
             else
@@ -92,7 +99,7 @@ namespace VoxelBusters.ReplayKit.Internal
             }
             else
             {
-                return "/" + System.IO.Path.Combine(Constants.kEditorAssetsPath, m_previewVideoFile);
+                return m_previewVideoFile;
             }
         }
 

@@ -1,25 +1,33 @@
 ﻿using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 
 #if UNITY_ANDROID
 namespace VoxelBusters.ReplayKit.Internal
 {
 	public partial class ReplayKitAndroid : MonoBehaviour, INativeService
 	{
+        #region Fields
 
-		private INativeCallbackListener 		m_listener;
+        private INativeCallbackListener 		m_listener;
+        private bool                            m_allowControllingAudio;
 
-#region Constructors
+        private Dictionary<AudioSource, float> collection = new Dictionary<AudioSource, float>();
+        
 
-		public ReplayKitAndroid()
+        #endregion
+
+        #region Constructors
+
+        public ReplayKitAndroid()
 		{
 			AndroidJavaClass _class = new AndroidJavaClass(Native.Class.NAME);
 			Plugin = _class.CallStatic<AndroidJavaObject>("getInstance");
 		}
 
-#endregion
+        #endregion
 
-#region INativeService implementation
+        #region INativeService implementation
 
         public void Initialise(INativeCallbackListener listener)
 		{
@@ -27,8 +35,11 @@ namespace VoxelBusters.ReplayKit.Internal
 
             if (IsRecordingAPIAvailable())
             {
-                InitialisationSettings settings = ReplayKitSettings.Instance.Android.ARRecordingSettings;
-                Plugin.Call(Native.Methods.INITIALISE, settings.RequestScreenRecordPermissionOnInitialise, settings.RequestMicrophonePermissionOnInitialise, ReplayKitSettings.Instance.Android.PrioritiseAppAudioWhenUsingMicrophone);
+                bool isAppAudioPriority         = ReplayKitSettings.Instance.Android.PrioritiseAppAudioWhenUsingMicrophone;
+                m_allowControllingAudio         = ReplayKitSettings.Instance.Android.AllowControllingAudio;
+
+                Plugin.Call(Native.Methods.INITIALISE);
+                Plugin.Call(Native.Methods.SET_APP_AUDIO_PRIORITY, isAppAudioPriority);
             }
             else
             {
@@ -43,12 +54,12 @@ namespace VoxelBusters.ReplayKit.Internal
 
         public bool IsRecording()
         {
-            return Plugin.Call<bool>(Native.Methods.IS_RECORDING); ;
+            return Plugin.Call<bool>(Native.Methods.IS_RECORDING);
         }
 
         public bool IsPreviewAvailable()
         {
-            return Plugin.Call<bool>(Native.Methods.IS_PREVIEW_AVAILABLE); ;
+            return Plugin.Call<bool>(Native.Methods.IS_PREVIEW_AVAILABLE);
         }
 
         public bool IsCameraEnabled()
@@ -56,16 +67,53 @@ namespace VoxelBusters.ReplayKit.Internal
             return Plugin.Call<bool>(Native.Methods.IS_CAMERA_ENABLED);
         }
 
-        public void StartRecording(bool enableMicrophone)
+        public void SetMicrophoneStatus(bool enable)
         {
+            Plugin.Call(Native.Methods.SET_MICROPHONE_STATUS, enable);
+        }
+
+        public void SetRecordingUIVisibility(bool show)
+        {
+            Plugin.Call(Native.Methods.SET_RECORDING_UI_VISIBILITY, show);
+        }
+
+        public void StartRecording()
+        {
+            if (!IsRecording())
+            {
+                if (m_allowControllingAudio)
+                    PauseAudio();
+
+                StartCoroutine(StartRecordingInternal());
+            }
+        }
+
+        private IEnumerator StartRecordingInternal()
+        {
+            yield return new WaitForEndOfFrame();
+
             ReplayKitSettings.AndroidSettings androidSettings = ReplayKitSettings.Instance.Android;
-            Plugin.Call(Native.Methods.START_RECORDING, enableMicrophone, (int)androidSettings.VideoMaxQuality,  androidSettings.CustomBitrateSetting.AllowCustomBitrates ? androidSettings.CustomBitrateSetting.BitrateFactor : -1f, false);
+            Plugin.Call(Native.Methods.START_RECORDING, (int)androidSettings.VideoMaxQuality, androidSettings.CustomBitrateSetting.AllowCustomBitrates ? androidSettings.CustomBitrateSetting.BitrateFactor : -1f);
         }
 
         public void StopRecording()
         {
+            if (IsRecording())
+            {
+                if(m_allowControllingAudio)
+                    PauseAudio();
+
+                StartCoroutine(StopRecordingInternal());
+            }
+        }
+
+        private IEnumerator StopRecordingInternal()
+        {
+            yield return new WaitForEndOfFrame();
+
             Plugin.Call(Native.Methods.STOP_RECORDING);
         }
+
 
         public bool Preview()
         {
@@ -98,7 +146,44 @@ namespace VoxelBusters.ReplayKit.Internal
             Plugin.Call(Native.Methods.SHARE_PREVIEW, text, subject);
         }
 
-#endregion
+        #endregion
+
+        #region Helpers
+
+        private void PauseAudio()
+        {
+            AudioSource[] audioArray = FindObjectsOfType<AudioSource>();
+            collection.Clear();
+            foreach (AudioSource each in audioArray)
+            {
+                if (each.isPlaying)
+                {
+                    //Debug.Log("Stop audio : " + each.name + " Time : " + each.time);
+                    collection.Add(each, each.time);
+                    each.Stop();
+                }
+            }
+        }
+
+        private void ResumeAudio()
+        {
+            StartCoroutine(ResumeAudioInternal());
+        }
+
+        private IEnumerator ResumeAudioInternal()
+        {
+            yield return new WaitForSeconds(0.1f);
+
+            foreach (AudioSource each in collection.Keys)
+            {
+                each.time = collection[each];
+                each.Play();
+                //Debug.Log("Resume audio : " + each.name + " Time : " + each.time + " Mute ? : " + each.mute + " Is Playing : " + each.isPlaying);
+            }
+            collection.Clear();
+        }
+
+        #endregion
     }
 }
 #endif

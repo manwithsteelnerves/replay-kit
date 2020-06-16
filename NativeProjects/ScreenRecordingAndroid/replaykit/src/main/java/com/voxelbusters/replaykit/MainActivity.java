@@ -2,13 +2,11 @@ package com.voxelbusters.replaykit;
 
 import android.app.Activity;
 import android.content.res.Configuration;
-import android.media.CamcorderProfile;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.RadioGroup;
-import android.widget.TextView;
 
 import com.voxelbusters.replaykit.interfaces.IReplayKitListener;
 import com.voxelbusters.replaykitplugin.R;
@@ -45,6 +43,9 @@ public class MainActivity extends Activity implements IReplayKitListener
 
         qualitySelection = (RadioGroup) findViewById(R.id.qualitySelection);
 
+        ReplayKitHandler.getInstance().setListener(this);
+        ReplayKitHandler.getInstance().setIsAppAudioPriorityOverMicrophone(true);
+
         isAvailable.setOnClickListener(new View.OnClickListener()
         {
             public void onClick(View arg0)
@@ -58,7 +59,7 @@ public class MainActivity extends Activity implements IReplayKitListener
         {
             public void onClick(View arg0)
             {
-                ReplayKitHandler.getInstance().initialise(true, true, false);
+                ReplayKitHandler.getInstance().initialise();
             }
         });
 
@@ -81,7 +82,7 @@ public class MainActivity extends Activity implements IReplayKitListener
                         break;
                 }
 
-                ReplayKitHandler.getInstance().startRecording(true, selectedQuality, -1.0f, false);
+                ReplayKitHandler.getInstance().startRecording(true, selectedQuality, -1.0f);
             }
         });
 
@@ -130,6 +131,13 @@ public class MainActivity extends Activity implements IReplayKitListener
             }
         });
 
+    }
+
+    @Override
+    public void onDestroy()
+    {
+        super.onDestroy();
+        Log.d("***", "Activity destroying...");
     }
 
     @Override

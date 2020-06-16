@@ -80,12 +80,21 @@ namespace VoxelBusters.ReplayKit.Internal
 
         private static void UpdateXcodeProject(BuildInfo buildInfo)
         {
+#if UNITY_IOS
+            //Copy PluginResources to xcode project folder
+            string sourceFolder         = Path.Combine(Constants.kPluginResourcesPath, "Common");
+            string destinationFolder    = Path.Combine(buildInfo.Path, "Data", Constants.kPluginFolderName);
+
+            FileUtil.DeleteFileOrDirectory(destinationFolder);
+
+            FileUtil.CopyFileOrDirectory(sourceFolder, destinationFolder);
+#endif
+
         }
 
         private static void UpdateInfoPlist(BuildInfo buildInfo)
         {
 #if UNITY_IOS
-
             Debug.Log("[ReplayKit] Updating info.plist.");
 
             // open plist
@@ -109,7 +118,8 @@ namespace VoxelBusters.ReplayKit.Internal
 
         private static Dictionary<string, string> GetUsagePermissions()
         {
-            Dictionary<string, string>      requiredPermissionsDict     = new Dictionary<string, string>(4);
+            Dictionary<string, string>      requiredPermissionsDict     = new Dictionary<string, string>(3);
+            requiredPermissionsDict[InfoPlistKeys.kNSPhotoLibraryUsage] = "This app saves videos to your Photo Library.";
             requiredPermissionsDict[InfoPlistKeys.kNSPhotoLibraryAdd]   = "This app saves videos to your Photo Library.";
             requiredPermissionsDict[InfoPlistKeys.kNSMicrophoneUsage]   = "This app uses microphone while recording videos.";
 

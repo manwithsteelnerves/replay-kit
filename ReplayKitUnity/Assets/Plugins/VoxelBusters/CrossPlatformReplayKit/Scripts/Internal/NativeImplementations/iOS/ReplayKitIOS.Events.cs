@@ -19,9 +19,6 @@ namespace VoxelBusters.ReplayKit.Internal
 
         public void OnReplayKitSaveToGalleryFinished(string message)
         {
-            //PREVIEW_UNAVAILABLE
-            //PERMISSION_UNAVAILABLE
-            //UNKNOWN
             m_listener.OnPreviewSaved(message);
         }
 
@@ -34,6 +31,17 @@ namespace VoxelBusters.ReplayKit.Internal
         {
             m_listener.OnRecordingFailed(message);
         }
-	}
+
+        public void OnReplayKitRecordingUIStartAction(string message)
+        {
+            m_listener.OnRecordingUIStartAction();
+        }
+
+        public void OnReplayKitRecordingUIStopAction(string message)
+        {
+            m_listener.OnRecordingUIStopAction();
+        }
+
+    }
 }
 #endif

@@ -13,9 +13,10 @@ namespace VoxelBusters.ReplayKit
 	{
 		#region Application Methods
 
-		protected override void WriteApplicationProperties (XmlWriter xmlWriter)
+		protected override void WriteApplicationProperties (XmlWriter _xmlWriter)
 		{
-			WriteProviderInfo(xmlWriter);
+			WriteProviderInfo(_xmlWriter);
+            WriteServices(_xmlWriter);
 		}
 
 		private void WriteProviderInfo (XmlWriter _xmlWriter)
@@ -64,10 +65,10 @@ namespace VoxelBusters.ReplayKit
                                     _comment: "For storing files in external storage");
             }
 
-			/*WriteUsesPermission(_xmlWriter: _xmlWriter,
+            WriteUsesPermission(_xmlWriter: _xmlWriter,
                                 _name:      "android.permission.FOREGROUND_SERVICE",
                                 _comment:   "Required starting from TargetAPI 29");
-			*/
+			
 
             //Camera Permission
             /*WriteUsesPermission(_xmlWriter: _xmlWriter,
@@ -75,7 +76,19 @@ namespace VoxelBusters.ReplayKit
                                 _comment: "Required for internet access");*/
         }
 
-		#endregion
-	}
+        #endregion
+
+        #region Services
+
+        protected void WriteServices(XmlWriter _xmlWriter)
+        {
+            WriteService(_xmlWriter,
+                       "com.voxelbusters.replaykit.internal.ScreenRecordingService",
+                       _enabled: true,
+                       _foregroundServiceType: "mediaProjection") ;
+        }
+
+        #endregion
+    }
 }
 #endif

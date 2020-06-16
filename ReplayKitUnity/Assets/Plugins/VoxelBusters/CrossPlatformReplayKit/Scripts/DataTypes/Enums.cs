@@ -75,4 +75,11 @@ namespace VoxelBusters.ReplayKit
         /// </summary>
         QUALITY_480P
     }
+
+
+    public enum RecordingUIAction
+    {
+        Started,
+        Stopped
+    }
 }

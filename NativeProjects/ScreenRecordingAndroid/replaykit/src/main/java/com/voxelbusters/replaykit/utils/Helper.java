@@ -12,26 +12,21 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
 import android.provider.MediaStore;
-
-import androidx.core.app.ActivityCompat;
-
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.Display;
 import android.view.WindowManager;
 
-import com.unity3d.player.UnityPlayer;
-import com.voxelbusters.replaykit.PermissionRequestFragment;
 import com.voxelbusters.replaykit.interfaces.IPermissionRequestCallback;
-//import com.voxelbusters.replaykit.MainActivity;
-
-import androidx.core.content.FileProvider;
+import com.voxelbusters.replaykit.internal.PermissionRequestFragment;
 
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
+
+import androidx.core.content.FileProvider;
 
 import static android.content.res.Configuration.ORIENTATION_LANDSCAPE;
 
@@ -41,67 +36,81 @@ import static android.content.res.Configuration.ORIENTATION_LANDSCAPE;
 
 public class Helper
 {
-
-    public static Context getCurrentContext()
+    public static PackageManager getPackageManager(Context context)
     {
-        //return MainActivity.INSTANCE;
-        return (Context) UnityPlayer.currentActivity;
-    }
-
-    public static PackageManager getPackageManager()
-    {
-        PackageManager packageManager = getCurrentContext().getPackageManager();
+        PackageManager packageManager = context.getPackageManager();
         return packageManager;
     }
 
-    public static void scanMedia(String path)
+    public static void scanMedia(Context context, String path)
     {
         File file = new File(path);
         Uri  uri  = Uri.fromFile(file);
         Intent scanFileIntent = new Intent(
                 Intent.ACTION_MEDIA_SCANNER_SCAN_FILE, uri);
-        getCurrentContext().sendBroadcast(scanFileIntent);
+        context.sendBroadcast(scanFileIntent);
     }
 
-    public static String getRecordingsFolder(boolean useExternalStorage)
+    public static String getRecordingsFolder(Context context, boolean useExternalStorage)
     {
         if (useExternalStorage)
         {
-            return Environment.getExternalStorageDirectory() + "/" + getApplicationName();
+            return Environment.getExternalStorageDirectory() + "/" + getApplicationName(context);
         }
         else
         {
-            return getCurrentContext().getFilesDir() + "/ReplayKit";
+            return context.getFilesDir() + "/ReplayKit";
         }
     }
 
-    public static Point getRawScreenSize()
+    public static Point getRawScreenSize(Context context)
     {
-        WindowManager wm      = (WindowManager) getCurrentContext().getSystemService(Context.WINDOW_SERVICE);
+        WindowManager wm      = (WindowManager) context.getSystemService(Context.WINDOW_SERVICE);
         Display       display = wm.getDefaultDisplay();
         Point         size    = new Point();
         display.getRealSize(size);
         return size;
     }
 
-    public static int getDensityDpi()
+    public static int getDensityDpi(Context context)
     {
-        WindowManager  wm             = (WindowManager) getCurrentContext().getSystemService(Context.WINDOW_SERVICE);
+        WindowManager  wm             = (WindowManager) context.getSystemService(Context.WINDOW_SERVICE);
         Display        display        = wm.getDefaultDisplay();
         DisplayMetrics displayMetrics = new DisplayMetrics();
         display.getMetrics(displayMetrics);
         return displayMetrics.densityDpi;
     }
 
-    public static boolean isLandscape()
+    public static boolean isLandscape(Context context)
     {
-        Configuration config = getCurrentContext().getResources().getConfiguration();
-        return (config.orientation == ORIENTATION_LANDSCAPE);
+        return (getOrientation(context) == ORIENTATION_LANDSCAPE);
     }
 
-    public static boolean hasPermissions(String... permissions)
+    public static int getOrientation(Context context)
     {
-        Context context = getCurrentContext();
+        WindowManager wm = (WindowManager) context.getSystemService(Context.WINDOW_SERVICE);
+
+        Display display = wm.getDefaultDisplay();
+        Point   size    = new Point();
+
+        display.getSize(size);
+        int width  = size.x;
+        int height = size.y;
+
+        //Log.d("Replaykit Helper", "width : " + width + " height : " + height);
+
+        if (width > height)
+        {
+            return Configuration.ORIENTATION_LANDSCAPE;
+        }
+        else
+        {
+            return Configuration.ORIENTATION_PORTRAIT;
+        }
+    }
+
+    public static boolean hasPermissions(Context context, String... permissions)
+    {
         if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && context != null && permissions != null)
         {
             for (String permission : permissions)
@@ -121,28 +130,25 @@ public class Helper
         file.getParentFile().mkdirs();
     }
 
-    public static String getPackageName()
+    public static String getPackageName(Context context)
     {
-        Context context     = getCurrentContext();
         String  packageName = context.getPackageName();
-
         return packageName;
     }
 
-    public static String getFileProviderAuthoityName()
+    public static String getFileProviderAuthoityName(Context context)
     {
-        String authorityName = getPackageName() + ".replaykit.fileprovider";
+        String authorityName = getPackageName(context) + ".replaykit.fileprovider";
         return authorityName;
     }
 
-    public static ApplicationInfo getApplicationInfo()
+    public static ApplicationInfo getApplicationInfo(Context context)
     {
-        Context         context        = getCurrentContext();
         PackageManager  packageManager = context.getPackageManager();
         ApplicationInfo appInfo        = null;
         try
         {
-            appInfo = packageManager.getApplicationInfo(getPackageName(), 0);
+            appInfo = packageManager.getApplicationInfo(getPackageName(context), 0);
         }
         catch (PackageManager.NameNotFoundException e)
         {
@@ -152,10 +158,9 @@ public class Helper
         return appInfo;
     }
 
-    public static String getApplicationName()
+    public static String getApplicationName(Context context)
     {
-        Context         context        = getCurrentContext();
-        ApplicationInfo appInfo        = getApplicationInfo();
+        ApplicationInfo appInfo        = getApplicationInfo(context);
         PackageManager  packageManager = context.getPackageManager();
         String          name           = packageManager.getApplicationLabel(appInfo).toString();
 
@@ -177,9 +182,9 @@ public class Helper
         dir.delete();
     }
 
-    public static void deleteFileFromMediaStore(final File file)
+    public static void deleteFileFromMediaStore(Context context, final File file)
     {
-        final ContentResolver contentResolver = getCurrentContext().getContentResolver();
+        final ContentResolver contentResolver = context.getContentResolver();
         String                canonicalPath;
         try
         {
@@ -203,11 +208,11 @@ public class Helper
         }
     }
 
-    public static void requestPermission(String permission, String infoMessage, IPermissionRequestCallback callback)
+    public static void requestPermission(Context context, String permission, String infoMessage, IPermissionRequestCallback callback)
     {
         ArrayList<String> arrayList = new ArrayList<String>();
         arrayList.add(permission);
-        requestPermissions(arrayList, infoMessage, callback);
+        requestPermissions(context, arrayList, infoMessage, callback);
     }
 
     public static void copyFile(File src, File dest)
@@ -234,9 +239,9 @@ public class Helper
         }
     }
 
-    public static void requestPermissions(ArrayList<String> permissions, String infoMessage, IPermissionRequestCallback callback)
+    public static void requestPermissions(Context context, ArrayList<String> permissions, String infoMessage, IPermissionRequestCallback callback)
     {
-        PermissionRequestFragment.requestPermissions(permissions, callback);
+        PermissionRequestFragment.requestPermissions(context, permissions, callback);
     }
 
     public static boolean verifyPermissions(int[] grantResults)
@@ -258,7 +263,7 @@ public class Helper
         return true;
     }
 
-    public static void shareVideo(String filePath, String text, String subject)
+    public static void shareVideo(Context context, String filePath, String text, String subject)
     {
         File file = new File(filePath);
         if (file.exists())
@@ -274,12 +279,12 @@ public class Helper
             {
                 sharingIntent.putExtra(android.content.Intent.EXTRA_SUBJECT, subject);
             }
-            Uri fileUri = FileProvider.getUriForFile(getCurrentContext(), Helper.getFileProviderAuthoityName(), file);
+            Uri fileUri = FileProvider.getUriForFile(context, Helper.getFileProviderAuthoityName(context), file);
 
             sharingIntent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
             sharingIntent.putExtra(Intent.EXTRA_STREAM, fileUri);
 
-            final Activity activity = (Activity) getCurrentContext();
+            final Activity activity = (Activity) context;
             activity.runOnUiThread(new Runnable()
             {
                 @Override

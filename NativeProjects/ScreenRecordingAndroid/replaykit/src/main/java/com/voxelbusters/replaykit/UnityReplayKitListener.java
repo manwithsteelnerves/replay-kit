@@ -1,11 +1,14 @@
 package com.voxelbusters.replaykit;
 
+import android.util.Log;
+
 import com.unity3d.player.UnityPlayer;
 import com.voxelbusters.replaykit.interfaces.IReplayKitListener;
 
 public class UnityReplayKitListener implements IReplayKitListener
 {
-    final static String NativeGameObjectName = "ReplayKitInternal";
+    private final String TAG                  = "UnityReplayKitListener";
+    final static  String NativeGameObjectName = "ReplayKitInternal";
 
     @Override
     public void onPreviewOpened()
@@ -71,11 +74,12 @@ public class UnityReplayKitListener implements IReplayKitListener
     @Override
     public void onPreviewSaveFailed(String error)
     {
-        SendMessage("OnReplayKitPreviewSaveSuccess", error);
+        SendMessage("OnReplayKitPreviewSaveFailed", error);
     }
 
     private void SendMessage(String method, String message)
     {
+        Log.d(TAG, "[Method : " + method + "]" + " [Message : " + message + "]");
         UnityPlayer.UnitySendMessage(NativeGameObjectName, method, message);
     }
 }

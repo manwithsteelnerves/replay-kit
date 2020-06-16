@@ -22,7 +22,7 @@ namespace VoxelBusters.ReplayKit.Common.Utility
 			URL _URL;
 
 			// Check type of url
-			if (m_URLString.StartsWith("http"))
+			if (m_URLString.StartsWith("http", System.StringComparison.InvariantCulture))
 				_URL = URL.URLWithString(m_URLString);
 			else
 				_URL = URL.FileURLWithPath(m_URLString);

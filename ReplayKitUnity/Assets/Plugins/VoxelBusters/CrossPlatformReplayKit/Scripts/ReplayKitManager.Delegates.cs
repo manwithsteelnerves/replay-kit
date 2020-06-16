@@ -39,6 +39,9 @@ namespace VoxelBusters.ReplayKit
         /// <param name="error">Error message code if fails to save</param>
         public delegate void SavePreviewCompleteCallback(string error);
 
+
+        public delegate void RecordingUIActionChangedCallback(RecordingUIAction action);
+
         #endregion
     }
 }

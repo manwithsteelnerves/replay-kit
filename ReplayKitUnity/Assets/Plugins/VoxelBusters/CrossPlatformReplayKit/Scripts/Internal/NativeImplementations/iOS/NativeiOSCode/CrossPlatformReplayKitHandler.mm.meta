@@ -88,8 +88,9 @@ PluginImporter:
     second:
       enabled: 1
       settings:
+        AddToEmbeddedBinaries: false
         CompileFlags: 
-        FrameworkDependencies: AVKit;ReplayKit;
+        FrameworkDependencies: AVKit;Photos;ReplayKit;
   - first:
       tvOS: tvOS
     second:

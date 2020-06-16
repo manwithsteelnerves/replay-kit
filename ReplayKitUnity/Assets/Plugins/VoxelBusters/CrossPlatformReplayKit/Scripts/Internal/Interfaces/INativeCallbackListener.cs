@@ -19,5 +19,10 @@
         void OnPreviewShared();
         void OnPreviewSaved(string error);
 
+        // UI Callbacks
+        void OnRecordingUIStartAction();
+        void OnRecordingUIStopAction();
+
+
     }
 }

@@ -33,6 +33,11 @@ const char* replaykit_copyString(const char* charStr)
 
 #pragma mark - Query
 
+BOOL replaykit_isAPIAvailable ()
+{
+    return [[CrossPlatformReplayKitHandler sharedInstance] isAPIAvailable];
+}
+
 BOOL replaykit_isRecording ()
 {
     return [[CrossPlatformReplayKitHandler sharedInstance] isCurrentlyRecording];
@@ -51,9 +56,21 @@ const char* replaykit_getPreviewFilePath ()
 
 #pragma mark - Recording
 
-void replaykit_startRecording (BOOL microphoneEnabled)
+void replaykit_setRecordingUIVisibility(bool visible)
 {
- [[CrossPlatformReplayKitHandler sharedInstance] startRecording : microphoneEnabled];
+    [[CrossPlatformReplayKitHandler sharedInstance] setRecordingUIVisibility:visible];
+
+}
+
+void replaykit_setMicrophoneStatus(bool enable)
+{
+    [[CrossPlatformReplayKitHandler sharedInstance] setMicrophoneStatus:enable];
+
+}
+
+void replaykit_startRecording ()
+{
+ [[CrossPlatformReplayKitHandler sharedInstance] startRecording];
 } 
 
 void replaykit_stopRecording ()

@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using System.Collections;
+using VoxelBusters.ReplayKit.Internal;
 
 #if UNITY_EDITOR
 using System.Xml;
@@ -149,11 +150,34 @@ namespace VoxelBusters.ReplayKit.Common.Utility
 
             _xmlWriter.WriteStartElement("service");
             {
+                
                 WriteAttributeString(_xmlWriter, "android", "name", null, _name);
                 WriteAttributeString(_xmlWriter, "android", "permission", null, _permission);
+
             }
             _xmlWriter.WriteEndElement();
         }
+
+        protected void WriteService(XmlWriter _xmlWriter, string _name, string _foregroundServiceType, bool _enabled, string _comment = null)
+        {
+            if (_comment != null)
+                _xmlWriter.WriteComment(_comment);
+
+            _xmlWriter.WriteStartElement("service");
+            {
+                WriteAttributeString(_xmlWriter, "android", "name", null, _name);
+                WriteAttributeString(_xmlWriter, "android", "enabled", null, _enabled ? "true" : "false");
+
+                if (ReplayKitSettings.Instance.Android.AndroidQSupport) //i.e from 29 - Android Q
+                {
+                    WriteAttributeString(_xmlWriter, "android", "foregroundServiceType", null, _foregroundServiceType);
+                }
+
+            }
+            _xmlWriter.WriteEndElement();
+        }
+
+        
 
         protected void WritePermission(XmlWriter _xmlWriter, string _name, string _protectionLevel, string _comment = null)
         {

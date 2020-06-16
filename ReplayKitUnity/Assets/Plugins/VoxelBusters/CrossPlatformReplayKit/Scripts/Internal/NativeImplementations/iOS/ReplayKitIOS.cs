@@ -14,13 +14,16 @@ namespace VoxelBusters.ReplayKit.Internal
 #region Native Methods
 
         [DllImport("__Internal")]
-        private static extern void replaykit_startRecording(bool isMicrophoneEnabled);
+        private static extern void replaykit_startRecording();
 
         [DllImport("__Internal")]
         private static extern void replaykit_stopRecording();
 
         [DllImport("__Internal")]
         private static extern string replaykit_getPreviewFilePath();
+
+        [DllImport("__Internal")]
+        private static extern bool replaykit_isAPIAvailable();
 
         [DllImport("__Internal")]
         private static extern bool replaykit_isRecording();
@@ -40,6 +43,13 @@ namespace VoxelBusters.ReplayKit.Internal
         [DllImport("__Internal")]
         private static extern bool replaykit_discardRecording ();
 
+        [DllImport("__Internal")]
+        private static extern void replaykit_setRecordingUIVisibility(bool visible);
+
+        [DllImport("__Internal")]
+        private static extern void replaykit_setMicrophoneStatus(bool isEnabled);
+
+
 #endregion
 
 #region INativeService implementation
@@ -47,20 +57,13 @@ namespace VoxelBusters.ReplayKit.Internal
         public void Initialise(INativeCallbackListener listener)
         {
             m_listener = listener;
-
-            if (IsRecordingAPIAvailable())
-            {
-                m_listener.OnInitialiseSuccess();
-            }
-            else
-            {
-                m_listener.OnInitialiseFailed("Replay Kit API not available");
-            }
+            IsRecordingAPIAvailable();
+            m_listener.OnInitialiseSuccess();
         }
 
         public bool IsRecordingAPIAvailable()
         {
-            return UnityEngine.Apple.ReplayKit.ReplayKit.APIAvailable;
+            return replaykit_isAPIAvailable();
         }
 
         public bool IsRecording()
@@ -78,9 +81,9 @@ namespace VoxelBusters.ReplayKit.Internal
             return UnityEngine.Apple.ReplayKit.ReplayKit.cameraEnabled;
         }
 
-        public void StartRecording(bool enableMicrophone)
+        public void StartRecording()
         {
-            replaykit_startRecording(enableMicrophone);
+            replaykit_startRecording();
         }
 
         public void StopRecording()
@@ -122,6 +125,16 @@ namespace VoxelBusters.ReplayKit.Internal
         public void SharePreview(string text = null, string subject = null)
         {
             replaykit_sharePreview(text, subject);
+        }
+
+        public void SetMicrophoneStatus(bool enable)
+        {
+            replaykit_setMicrophoneStatus(enable);
+        }
+
+        public void SetRecordingUIVisibility(bool visible)
+        {
+            replaykit_setRecordingUIVisibility(visible);
         }
 
 #endregion

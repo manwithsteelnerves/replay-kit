@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 using UnityEngine.UI;
 using VoxelBusters.ReplayKit;
 
@@ -34,7 +35,7 @@ namespace VoxelBusters.Demos.ReplayKit
 
         public void Initialise()
         {
-            ReplayKitManager.Initialise();
+			ReplayKitManager.Initialise();
         }
 
         #endregion
@@ -66,6 +67,10 @@ namespace VoxelBusters.Demos.ReplayKit
             SetStatus("Recorded video preview file path : " + filePath);
         }
 
+        #endregion
+
+        #region Utilities
+
         public void SavePreview() //Saves preview to gallery
         {
             if(ReplayKitManager.IsPreviewAvailable())
@@ -74,6 +79,10 @@ namespace VoxelBusters.Demos.ReplayKit
                 {
                     SetStatus("Saved preview to gallery with error : " + ((error == null) ? "null" : error));
                 });
+            }
+            else
+            {
+                SetStatus("Preview recording not available. If you have already recoded, wait for ReplayKitRecordingState.Available status event and try saving again.");
             }
         }
 
@@ -90,9 +99,20 @@ namespace VoxelBusters.Demos.ReplayKit
 
         #region Recording
 
+        public void ShowRecordingUI()
+        {
+            ReplayKitManager.ShowRecordingUI();
+        }
+
+        public void HideRecordingUI()
+        {
+            ReplayKitManager.HideRecordingUI();
+        }
+
         public void StartRecording()
         {
-            ReplayKitManager.StartRecording(enableMicrophone: true);
+            ReplayKitManager.SetMicrophoneStatus(true);
+            ReplayKitManager.StartRecording();
         }
 
         public void StopRecording()
@@ -169,7 +189,10 @@ namespace VoxelBusters.Demos.ReplayKit
         private void SetStatus(string message)
         {
             Debug.Log("[ReplayKit] " + message);
-            m_statusText.text = message;
+            if (m_statusText != null)
+            {
+                m_statusText.text = message;
+            }
         }
 
         #endregion

@@ -8,17 +8,21 @@
 #import <Foundation/Foundation.h>
 #import <AVFoundation/AVFoundation.h>
 #import <AVKit/AVKit.h>
+#import "CrossPlatformReplayKitUIOverlayWindow.h"
 
 @interface CrossPlatformReplayKitHandler : NSObject<AVCaptureAudioDataOutputSampleBufferDelegate>
 
 + (id)sharedInstance;
+- (BOOL) isAPIAvailable;
 - (NSString*) getPreviewFilePath;
 - (BOOL) isPreviewAvailable;
 - (BOOL) isCurrentlyRecording;
-- (void) startRecording :(BOOL) microphoneEnabled;
+- (void) startRecording;
 - (void) stopRecording;
 - (BOOL) previewRecording;
 - (BOOL) discardRecording;
+- (void) setRecordingUIVisibility:(BOOL)visible;
+- (void) setMicrophoneStatus:(BOOL)enable;
 
 -(void) savePreview:(NSString*) path;
 -(void) sharePreview;
@@ -44,6 +48,10 @@
 
 @property(nonatomic, retain)    AVPlayerViewController        *moviePlayerVC;
 @property (nonatomic)           dispatch_queue_t              sessionQueue;
+
+@property (nonatomic, retain) CrossPlatformReplayKitUIOverlayWindow *overlayWindow;
+@property (nonatomic, retain) UIButton* uiButton;
+
 
 
 @end

@@ -25,25 +25,27 @@ namespace VoxelBusters.ReplayKit.Internal
 
             [SerializeField]
             [Tooltip("Enabling custom bitrates lets you set recommended bitrates compared to default values which give very big file sizes")]
-            private CustomBitRateSetting m_customVideoBitrate;
+            private CustomBitRateSetting m_customVideoBitrate;           
 
-            
             [SerializeField]
             [Space(30)]
-            [Header("Optional Settings")]
+            [Tooltip("Enable this if you want to use SavePreview feature. This adds external storage permission to the manifest. Default is true.")]
+            private bool m_allowExternalStoragePermission = true;
+
+
+            [SerializeField]
+            [Header("Advanced Settings")]
+            [Space(30)]
+            [Tooltip("Enabling this will allow ReplayKit plugin to pause/resume audio sources to reduce load while starting/stopping recording. It is recommended to keep this setting on.")]
+            private bool m_allowControllingAudio = true;
+
+            [SerializeField]
             [Tooltip("This captures app audio better when enabled")]
             private bool m_prioritiseAppAudioWhenUsingMicrophone = false;
 
             [SerializeField]
-            [Tooltip("Enable this if you want to use SavePreview feature. This adds external storage permission to the manifest. Default is false")]
-            private bool m_allowExternalStoragePermission = false;
+            private bool m_androidQSupport = false;
 
-            // Disabling as still its not perfect
-            /*[SerializeField]
-            [Space(30)]
-            [Header("Advanced Settings (Useful for Vuforia to avoid ARCamera restart)")]
-            [Tooltip("Enable the options if you want to show the screen recording permission and microphone permission at the time of initialisation. Else this permission will be displayed when StartRecording is called. This is useful for Vuforia as it will avoid restart of ARCamera. Default is false")]*/
-            private InitialisationSettings m_initialisationSettings = new InitialisationSettings();
 
             public VideoQuality VideoMaxQuality
 			{
@@ -69,19 +71,27 @@ namespace VoxelBusters.ReplayKit.Internal
                 }
             }
 
-            public InitialisationSettings ARRecordingSettings
-            {
-                get
-                {
-                    return m_initialisationSettings;
-                }
-            }
-
             public bool AllowExternalStoragePermission
             {
                 get
                 {
                     return m_allowExternalStoragePermission;
+                }
+            }
+
+            public bool AllowControllingAudio
+            {
+                get
+                {
+                    return m_allowControllingAudio;
+                }
+            }
+
+            public bool AndroidQSupport
+            {
+                get
+                {
+                    return m_androidQSupport;
                 }
             }
         }
