@@ -7,7 +7,7 @@
 
 #import <Foundation/Foundation.h>
 
-UIKIT_EXTERN const char* replaykit_getPreviewFilePath ();
+UIKIT_EXTERN const char* replaykit_getPreviewFilePath();
 UIKIT_EXTERN void replaykit_savePreview (const char* filename);
 UIKIT_EXTERN void replaykit_sharePreview (const char* text, const char* subject);
 UIKIT_EXTERN void replaykit_startRecording ();

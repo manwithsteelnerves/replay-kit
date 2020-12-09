@@ -24,9 +24,13 @@ namespace VoxelBusters.ReplayKit
         {
             if (!ReplayKitInternal.Instance.IsInitialised())
             {
-                ReplayKitInternal.Instance.DidInitialiseEvent               += DidInitialise;
-                ReplayKitInternal.Instance.DidRecordingStateChangeEvent     += DidRecordingStateChange;
-				ReplayKitInternal.Instance.DidRecordingUIActionChangeEvent  += DidRecordingUIActionChange;
+                ReplayKitInternal.Instance.DidInitialiseEvent               -= OnDidInitialise;
+                ReplayKitInternal.Instance.DidRecordingStateChangeEvent     -= OnDidRecordingStateChange;
+                ReplayKitInternal.Instance.DidRecordingUIActionChangeEvent  -= OnDidRecordingUIActionChange;
+
+                ReplayKitInternal.Instance.DidInitialiseEvent               += OnDidInitialise;
+                ReplayKitInternal.Instance.DidRecordingStateChangeEvent     += OnDidRecordingStateChange;
+				ReplayKitInternal.Instance.DidRecordingUIActionChangeEvent  += OnDidRecordingUIActionChange;
 
 				ReplayKitInternal.Instance.Initialise();
             }
@@ -125,11 +129,21 @@ namespace VoxelBusters.ReplayKit
             return ReplayKitInternal.Instance.IsCameraEnabled();
         }
 
-		#endregion
+        #endregion
 
-		#region Internal Callbacks
+        #region Internal Callbacks
 
-		private static void DidRecordingUIActionChange(RecordingUIAction action)
+        private static void OnDidInitialise(ReplayKitInitialisationState state, string message)
+        {
+            DidInitialise?.Invoke(state, message);
+        }
+
+        private static void OnDidRecordingStateChange(ReplayKitRecordingState state, string message)
+        {
+            DidRecordingStateChange?.Invoke(state, message);          
+        }
+
+        private static void OnDidRecordingUIActionChange(RecordingUIAction action)
 		{
             switch(action)
 			{

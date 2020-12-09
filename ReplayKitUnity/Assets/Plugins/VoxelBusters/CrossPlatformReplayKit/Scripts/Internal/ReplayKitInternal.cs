@@ -1,21 +1,31 @@
 ﻿using VoxelBusters.ReplayKit.Common.DesignPatterns;
 
+#if UNITY_IOS
+using System.Runtime.InteropServices;
+#endif
+
+
 namespace VoxelBusters.ReplayKit
 {
     using System;
     using Internal;
     using UnityEngine;
 
-    internal partial class ReplayKitInternal : SingletonPattern<ReplayKitInternal>, INativeCallbackListener
+	internal partial class ReplayKitInternal : SingletonPattern<ReplayKitInternal>, INativeCallbackListener
     {
-        INativeService m_service;
+#if UNITY_IOS
+	[DllImport("__Internal")]
+	protected static extern int UnityShouldAutorotate();
+#endif
+
+		INativeService m_service;
         private bool m_enableMicrophone;
         private ReplayKitDelegates.SavePreviewCompleteCallback m_savePreviewCallback;
 
         private bool m_audioListenerStatus;
         private bool m_isInitialised;
 
-        #region Query Methods
+#region Query Methods
 
         public void Initialise()
         {
@@ -53,9 +63,9 @@ namespace VoxelBusters.ReplayKit
             return m_service.IsPreviewAvailable();
         }
 
-        #endregion
+#endregion
 
-        #region Recording Operations
+#region Recording Operations
 
         public void SetMicrophoneStatus(bool enable)
         {
@@ -119,14 +129,21 @@ namespace VoxelBusters.ReplayKit
         {
             base.Init();
 
-            // Not interested in non singleton instance
-            if (instance != this)
+			// Not interested in non singleton instance
+			if (instance != this)
                 return;
 
 #if (UNITY_ANDROID && !UNITY_EDITOR)
 			m_service = this.gameObject.AddComponent<ReplayKitAndroid>();
 #elif (UNITY_IOS && !UNITY_EDITOR)
-			m_service = this.gameObject.AddComponent<ReplayKitIOS>();
+            /*if(UnityShouldAutorotate() == 1)
+            {
+                m_service = this.gameObject.AddComponent<ReplayKitIOSNormalRecorder>();
+            }
+            else*/
+            {
+                m_service = this.gameObject.AddComponent<ReplayKitIOSCustomRecorder>();
+            }
 #else
 			m_service = this.gameObject.AddComponent<ReplayKitDefaultPlatform>();
 #endif

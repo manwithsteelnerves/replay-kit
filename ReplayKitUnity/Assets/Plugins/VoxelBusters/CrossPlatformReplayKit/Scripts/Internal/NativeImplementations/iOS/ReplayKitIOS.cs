@@ -7,50 +7,51 @@ using System.IO;
 
 namespace VoxelBusters.ReplayKit.Internal
 {
-    public partial class ReplayKitIOS : MonoBehaviour, INativeService
+    public abstract partial class ReplayKitIOS : MonoBehaviour, INativeService
     {
-        private INativeCallbackListener m_listener;
+        protected INativeCallbackListener m_listener = null;
+        protected bool m_isMicrophoneEnabeld = false;
 
-#region Native Methods
-
-        [DllImport("__Internal")]
-        private static extern void replaykit_startRecording();
+        #region Native Methods
 
         [DllImport("__Internal")]
-        private static extern void replaykit_stopRecording();
+        protected static extern void replaykit_startRecording();
 
         [DllImport("__Internal")]
-        private static extern string replaykit_getPreviewFilePath();
+        protected static extern void replaykit_stopRecording();
 
         [DllImport("__Internal")]
-        private static extern bool replaykit_isAPIAvailable();
+        protected static extern string replaykit_getPreviewFilePath();
 
         [DllImport("__Internal")]
-        private static extern bool replaykit_isRecording();
+        protected static extern bool replaykit_isAPIAvailable();
 
         [DllImport("__Internal")]
-        private static extern bool replaykit_isPreviewAvailable();
+        protected static extern bool replaykit_isRecording();
 
         [DllImport("__Internal")]
-        private static extern bool replaykit_previewRecording();
+        protected static extern bool replaykit_isPreviewAvailable();
 
         [DllImport("__Internal")]
-        private static extern void replaykit_sharePreview (string text, string subject);
+        protected static extern bool replaykit_previewRecording();
 
         [DllImport("__Internal")]
-        private static extern void replaykit_savePreview (string filename);
+        protected static extern void replaykit_sharePreview (string text, string subject);
 
         [DllImport("__Internal")]
-        private static extern bool replaykit_discardRecording ();
+        protected static extern void replaykit_savePreview (string filename);
 
         [DllImport("__Internal")]
-        private static extern void replaykit_setRecordingUIVisibility(bool visible);
+        protected static extern bool replaykit_discardRecording ();
 
         [DllImport("__Internal")]
-        private static extern void replaykit_setMicrophoneStatus(bool isEnabled);
+        protected static extern void replaykit_setRecordingUIVisibility(bool visible);
+
+        [DllImport("__Internal")]
+        protected static extern void replaykit_setMicrophoneStatus(bool isEnabled);
 
 
-#endregion
+        #endregion
 
 #region INativeService implementation
 
@@ -61,83 +62,30 @@ namespace VoxelBusters.ReplayKit.Internal
             m_listener.OnInitialiseSuccess();
         }
 
-        public bool IsRecordingAPIAvailable()
-        {
-            return replaykit_isAPIAvailable();
-        }
+        public abstract bool IsRecordingAPIAvailable();
+        public abstract bool IsRecording();
+        public abstract bool IsPreviewAvailable();
+        public abstract void StartRecording();
+        public abstract void StopRecording();
+        public abstract bool Preview();
+        public abstract bool Discard();
+        public abstract string GetPreviewFilePath();
+        public abstract void SavePreview(string filename = null);
+        public abstract void SharePreview(string text = null, string subject = null);
+        public abstract void SetRecordingUIVisibility(bool visible);
 
-        public bool IsRecording()
-        {
-            return replaykit_isRecording();
-        }
 
-        public bool IsPreviewAvailable()
+        public virtual void SetMicrophoneStatus(bool enable)
         {
-            return replaykit_isPreviewAvailable();
+            m_isMicrophoneEnabeld = enable;
         }
 
         public bool IsCameraEnabled()
         {
-            return UnityEngine.Apple.ReplayKit.ReplayKit.cameraEnabled;
+            return false;
         }
 
-        public void StartRecording()
-        {
-            replaykit_startRecording();
-        }
-
-        public void StopRecording()
-        {
-            replaykit_stopRecording();
-        }
-
-        public bool Preview()
-        {
-            return replaykit_previewRecording();
-        }
-
-        public bool Discard()
-        {
-            return replaykit_discardRecording();
-        }
-
-        public string GetPreviewFilePath()
-        {
-            return replaykit_getPreviewFilePath();
-        }
-
-        public void SavePreview(string filename = null)
-        {
-            string previewFilePath  = GetPreviewFilePath();
-
-            if (!string.IsNullOrEmpty(previewFilePath))
-            {
-                replaykit_savePreview(previewFilePath);
-            }
-            else
-            {
-                Debug.LogError("No preview recording available for saving!");
-                return;
-            }
-
-        }
-
-        public void SharePreview(string text = null, string subject = null)
-        {
-            replaykit_sharePreview(text, subject);
-        }
-
-        public void SetMicrophoneStatus(bool enable)
-        {
-            replaykit_setMicrophoneStatus(enable);
-        }
-
-        public void SetRecordingUIVisibility(bool visible)
-        {
-            replaykit_setRecordingUIVisibility(visible);
-        }
-
-#endregion
+        #endregion
     }
 }
 #endif

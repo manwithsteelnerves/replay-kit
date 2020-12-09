@@ -13,6 +13,8 @@
 #import <ReplayKit/ReplayKit.h>
 #import <Photos/Photos.h>
 #import "CrossPlatformReplyKitUIOverlayViewController.h"
+#import "UnityReplayKit.h"
+#import "UnityInterface.h"
 
 #define kReplayKitNativeGameObject              "ReplayKitInternal"
 #define kSavingToGalleryFinished                "OnReplayKitSaveToGalleryFinished"
@@ -70,13 +72,21 @@
 
 - (NSString*) getPreviewFilePath
 {
-    if([self isPreviewAvailable])
+    /*BOOL getFromUnityPreviewController = (UnityShouldAutorotate() == 1);
+    if(getFromUnityPreviewController)
     {
-        return _recordingPath;
+        return [[[[UnityReplayKit sharedInstance] previewController] movieURL] path];
     }
-    else
+    else*/
     {
-        return NULL;
+        if([self isPreviewAvailable])
+        {
+            return _recordingPath;
+        }
+        else
+        {
+            return NULL;
+        }
     }
 }
 
@@ -236,6 +246,16 @@
     // Set flags
     _initialisedWriter  = FALSE;
     
+    UIInterfaceOrientation orientation;
+    if (@available(iOS 13.0, *))
+    {
+        orientation = [[[[[UIApplication sharedApplication] windows] firstObject] windowScene] interfaceOrientation];
+    }
+    else
+    {
+        orientation = [[UIApplication sharedApplication] statusBarOrientation];
+    }
+    
     dispatch_async(self.sessionQueue, ^{
         
         // Add capture session if microphone is required
@@ -246,7 +266,7 @@
         }
         
         // Create and setup Asset Writer
-        [self setupAssetWriter];
+        [self setupAssetWriter : orientation];
         _initialisedWriter = TRUE;
     });
         
@@ -310,7 +330,7 @@
              }
              else
              {
-                 NSLog(@"Screen capturing start failed with error code : %d  Description  : %@   ", error.code, error.localizedDescription);
+                 NSLog(@"Screen capturing start failed with error code : %ld  Description  : %@   ", error.code, error.localizedDescription);
                  [self cleanup : TRUE];
                  
                  const char* errorInfo = (error.code == RPRecordingErrorUserDeclined) ? "SCREEN_RECORDING_PERMISSION_UNAVAILABLE" : "START_RECORDING_FAILED";
@@ -401,6 +421,7 @@
 - (BOOL) previewRecording;
 {
     NSString* filePath = [self getPreviewFilePath];
+    
 
     if(filePath == nil)
         return FALSE;
@@ -419,7 +440,13 @@
     _moviePlayerVC.player = player;
     [player play];
 
-    [UnityGetGLViewController() presentViewController:_moviePlayerVC animated:TRUE completion:nil];
+    UnityPause(TRUE);
+    __weak id  _weakSelf = self;
+    [UnityGetGLViewController() presentViewController:_moviePlayerVC animated:TRUE completion:^ {
+        [_weakSelf checkVideoPlayerStatus];
+        [[NSNotificationCenter defaultCenter] addObserver:_weakSelf selector:@selector(onVideoPlayerStopped:) name:AVPlayerItemDidPlayToEndTimeNotification object:nil];
+        [[NSNotificationCenter defaultCenter] addObserver:_weakSelf selector:@selector(onVideoPlayerStopped:) name:AVPlayerItemFailedToPlayToEndTimeNotification object:nil];
+    }];
 
     return TRUE;
 }
@@ -471,7 +498,27 @@
     }
 }
 
-- (void) setupAssetWriter
+- (void) checkVideoPlayerStatus
+{
+    if ((_moviePlayerVC.player.rate != 0) && (_moviePlayerVC.player.error == nil)) {
+        [self performSelector:@selector(checkVideoPlayerStatus) withObject:nil afterDelay:0.5];
+    } else {
+        [self onVideoPlayerStopped : nil];
+    }
+}
+
+- (void) onVideoPlayerStopped :(NSNotification*) notification
+{
+    [[NSNotificationCenter defaultCenter] removeObserver:self name:AVPlayerItemDidPlayToEndTimeNotification object:nil];
+    [[NSNotificationCenter defaultCenter] removeObserver:self name:AVPlayerItemFailedToPlayToEndTimeNotification object:nil];
+    
+    [NSObject cancelPreviousPerformRequestsWithTarget:self];
+
+    UnityPause(FALSE);
+}
+
+
+- (void) setupAssetWriter : (UIInterfaceOrientation) orientation
 {
     NSError *writerError;
     NSURL *url = [self recordingURL];
@@ -481,11 +528,13 @@
     int width   = floor([UIScreen mainScreen].bounds.size.width/16) * 16;
     int height  = floor([UIScreen mainScreen].bounds.size.height/16) * 16;
     
+    NSLog(@"Width : %d Height : %d %f", width, height, contentScaleFactor);
+    
     NSDictionary <NSString *, id> *videoSettings = @{
                                                      AVVideoCodecKey: AVVideoCodecTypeH264,
                                                      AVVideoWidthKey: @(width * contentScaleFactor),
-                                                     AVVideoHeightKey: @(height * contentScaleFactor),
-                                                     AVVideoScalingModeKey: AVVideoScalingModeResizeAspectFill
+                                                     AVVideoHeightKey: @(height * contentScaleFactor)
+//                                                     AVVideoScalingModeKey: AVVideoScalingModeResizeAspectFill
                                                      };
     
     NSDictionary <NSString *, id> *appAudioSettings = @{
@@ -508,7 +557,7 @@
     
     self.writer = [AVAssetWriter assetWriterWithURL:url fileType:AVFileTypeMPEG4 error:&writerError];
     
-    
+    NSLog(@"%@",videoSettings);
     self.video  = [AVAssetWriterInput assetWriterInputWithMediaType:AVMediaTypeVideo outputSettings:videoSettings];
     self.audio  = [AVAssetWriterInput assetWriterInputWithMediaType:AVMediaTypeAudio outputSettings:appAudioSettings];
     
@@ -518,6 +567,10 @@
     
     self.video.expectsMediaDataInRealTime   = YES;
     self.audio.expectsMediaDataInRealTime   = YES;
+
+    self.video.transform = CGAffineTransformIdentity;
+    //self.video.transform = [self assetWriterVideoTransform: orientation];
+    NSLog(@"naturalSize %@", NSStringFromCGSize(self.video.naturalSize));  
     
     if(_microphoneEnabled)
         self.mic.expectsMediaDataInRealTime     = YES;
@@ -532,6 +585,27 @@
     BOOL isWriting = [_writer startWriting];
     NSLog(@"Is Writing %d",(int)isWriting);
 }
+
+- (CGAffineTransform)assetWriterVideoTransform:(UIInterfaceOrientation) orientation
+{
+    CGAffineTransform transform;
+
+    switch (orientation) {
+        case UIInterfaceOrientationLandscapeRight:
+            transform = CGAffineTransformMakeRotation(-M_PI_2);
+            break;
+        case UIInterfaceOrientationLandscapeLeft:
+            transform = CGAffineTransformMakeRotation(M_PI_2);
+            break;
+        case UIInterfaceOrientationPortraitUpsideDown:
+            transform = CGAffineTransformMakeRotation(M_PI);
+            break;
+        default:
+            transform = CGAffineTransformIdentity;
+    }
+    return transform;
+}
+
 
 - (NSURL *)recordingURL
 {
@@ -558,7 +632,7 @@
 
 -(void) savePreview:(NSString*) path
 {
-    if(![self isPreviewAvailable])
+    if(path == NULL)
     {
         UnitySendMessage(kReplayKitNativeGameObject, kSavingToGalleryFinished, "PREVIEW_UNAVAILABLE");
         return;
@@ -632,13 +706,26 @@
         __weak UIViewController *vc = GetAppController().rootViewController;
         
         dispatch_async(dispatch_get_main_queue(), ^{
-            if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPhone) {
-                [vc presentViewController:controller animated:YES completion:nil];
+            
+            UnityPause(TRUE);
+            
+            [controller setCompletionWithItemsHandler:^(UIActivityType _Nullable activityType, BOOL completed,
+                                                  NSArray * _Nullable returnedItems,
+                                                  NSError * _Nullable activityError) {
+
+                UnityPause(FALSE);
+            }];
+            
+
+            if (UI_USER_INTERFACE_IDIOM() != UIUserInterfaceIdiomPhone) {
+                controller.modalPresentationStyle = UIModalPresentationPopover;
+                controller.popoverPresentationController.sourceView = vc.view;
+            }else {
+                controller.modalPresentationStyle = UIModalPresentationFullScreen;
             }
-            else {
-                UIPopoverController *popup = [[UIPopoverController alloc] initWithContentViewController:controller];
-                [popup presentPopoverFromRect:CGRectMake(vc.view.frame.size.width/2, vc.view.frame.size.height/4, 0, 0)inView:vc.view permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
-            }
+            
+            [vc presentViewController:controller animated:YES completion:nil];
+            
         });
     }
     else
@@ -652,7 +739,7 @@
 - (void)savePreviewFinished:(NSString *)videoPath didFinishSavingWithError:(NSError *)error contextInfo:(void *)contextInfo
 {
     NSLog(@"Finished Saving to Gallery! [Error : %@]", error);
-    UnitySendMessage(kReplayKitNativeGameObject, kSavingToGalleryFinished, "UNKNOWN");
+    UnitySendMessage(kReplayKitNativeGameObject, kSavingToGalleryFinished, error == NULL ? "" : "UNKNOWN");
 }
 
 #pragma mark - UI Overlay

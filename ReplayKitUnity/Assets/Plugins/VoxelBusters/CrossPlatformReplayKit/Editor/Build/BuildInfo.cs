@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+#if UNITY_EDITOR
 using UnityEditor;
 
 namespace VoxelBusters.ReplayKit.Internal
@@ -24,3 +25,4 @@ namespace VoxelBusters.ReplayKit.Internal
         #endregion
     }
 }
+#endif

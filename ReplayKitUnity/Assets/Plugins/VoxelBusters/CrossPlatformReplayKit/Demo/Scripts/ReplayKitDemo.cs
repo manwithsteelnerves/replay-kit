@@ -189,7 +189,9 @@ namespace VoxelBusters.Demos.ReplayKit
         private void SetStatus(string message)
         {
             Debug.Log("[ReplayKit] " + message);
-            if (m_statusText != null)
+			Debug.Log("[m_statusText] " + m_statusText);
+
+			if (m_statusText != null)
             {
                 m_statusText.text = message;
             }

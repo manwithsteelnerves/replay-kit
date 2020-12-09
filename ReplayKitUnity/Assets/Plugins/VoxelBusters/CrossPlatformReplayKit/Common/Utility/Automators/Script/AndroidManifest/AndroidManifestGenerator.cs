@@ -45,12 +45,12 @@ namespace VoxelBusters.ReplayKit.Common.Utility
                     {
                         //Specify min and target versions
 
-                        _xmlWriter.WriteStartElement("uses-sdk");
+                        /*_xmlWriter.WriteStartElement("uses-sdk");
                         {
                             WriteAttributeString(_xmlWriter, "android", "minSdkVersion", null, _minSDKVersion);
                             WriteAttributeString(_xmlWriter, "android", "targetSdkVersion", null, _targetSDKVersion);
                         }
-                        _xmlWriter.WriteEndElement();
+                        _xmlWriter.WriteEndElement();*/
 
                         //********************
                         // Application

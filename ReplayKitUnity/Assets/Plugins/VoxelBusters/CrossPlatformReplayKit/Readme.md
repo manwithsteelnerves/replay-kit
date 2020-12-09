@@ -26,7 +26,7 @@ This setting allows you to choose from [optimal recommended settings](https://su
 > This will give a better file size without compromising much for the quality. Choosing the factor is based on the content length you may record in your game.
 
 ## Platforms Supported
-> iOS 9.0+ (iPhone 5S or later, iPad mini 2 or later, iPod Touch 6th generation, iPad Air or later.)
+> iOS 11.0+ (iPhone 5S or later, iPad mini 2 or later, iPod Touch 6th generation, iPad Air or later.)
 > Android API 21 or later (Devices running Android Lollipop & Above)
 
 ## Plugin Usage
@@ -145,7 +145,7 @@ The event informs about the current status of the recording.
  - ReplayKitRecordingState.Started 		:	Status triggered when video recording starts 
  - ReplayKitRecordingState.Stopped		:	Status triggered when video recording stopped
  - ReplayKitRecordingState.Failed 		:	Status triggered when video recording failed recording
- - ReplayKitRecordingState.Available	:	Status triggered when recorded video is available for preview
+ - **ReplayKitRecordingState.Available**	:	Status triggered when recorded video is available for preview. File is available once you get this status. **Only access/preview the recording after getting this status.**
 
 ```
 void OnEnable()
@@ -179,7 +179,7 @@ private  void  DidRecordingStateChange(ReplayKitRecordingState  state,  string  
 			Debug.Log("ReplayKitManager.DidRecordingStateChange : Video Recording Failed with message ["  +  message+"]");  
 			break;  
 		case  ReplayKitRecordingState.Available:  
-			Debug.Log("ReplayKitManager.DidRecordingStateChange : Video Recording available for preview");  
+			Debug.Log("ReplayKitManager.DidRecordingStateChange : Video Recording available for preview / file access");  
 			break;  
 		default:  
 			Debug.Log("Unknown State");  
@@ -190,9 +190,9 @@ private  void  DidRecordingStateChange(ReplayKitRecordingState  state,  string  
 ### Preview
 
 Once you recording state changes to **ReplayKitRecordingState.Available** the preview will be available.
-Calling this method opens up a view/intent to play the recorded video. This video can be shared/saved to gallery from this view.
+Calling this method opens up a view/intent to play the recorded video. 
 
-This call returns a bool where its true when the preview is opened successfully. It returns false if preview is not yet ready or there is no recording done earlier.
+This call returns a bool where it's true when the preview is opened successfully. It returns false if preview is not yet ready or there is no recording done earlier.
 
 ```
 bool Preview()
@@ -207,7 +207,7 @@ bool Preview()
 ```
 
 ### Discard
-Once after recording, the video can be discarded with this call. Its always recommended to call discard incase if you don't need the recording.
+Once after recording, the video can be discarded with this call. It's always recommended to call discard incase if you don't need the recording.
 
 This returns true if the recorded video is successfully deleted.
 
@@ -216,12 +216,69 @@ bool Discard()
 {
 	if(ReplayKitManager.IsPreviewAvailable())
 	{
-		return ReplayKitManager.Preview();	
+		return ReplayKitManager.Discard();	
 	}
-	// Still preview is not available. Make sure you call preview after you receive eReplayKitRecordingState.Available status from DidRecordingStateChange
 	return false;
 } 
 ```
+
+### Get Recorded File
+Once you recording state changes to **ReplayKitRecordingState.Available** the file can be accessed. This is a file internal to the app and if you want it to use it later, make sure you copy it your own folders. Else, on next start of recording, the file will get deleted by default.
+
+The file can be used to play it in your own custom video player or upload to your server if needed.
+
+```
+string GetRecordingFile()
+{
+	if(ReplayKitManager.IsPreviewAvailable())
+	{
+		return ReplayKitManager.GetPreviewFilePath();
+	}
+	else
+	{
+		Debug.LogError("File not yet available. Please wait for ReplayKitRecordingState.Available status");
+	}
+}
+```
+
+### Save Recorded Video to Gallery
+Once you recording state changes to **ReplayKitRecordingState.Available** the file can be saved to gallery. This saves the recorded file to gallery.
+
+```
+public void SavePreview() //Saves preview to gallery
+{
+    if(ReplayKitManager.IsPreviewAvailable())
+    {
+        ReplayKitManager.SavePreview((error) =>
+        {
+            Debug.Log("Saved preview to gallery with error : " + ((error == null) ? "null" : error));
+        });
+    }
+    else
+	{
+		Debug.LogError("Recorded file not yet available. Please wait for ReplayKitRecordingState.Available status");
+	}
+}
+```
+
+### Share Recorded Video
+Once you recording state changes to **ReplayKitRecordingState.Available** the file can be shared. This allows sharing of the recorded video.
+
+```
+public void SharePreview()
+ {
+     if(ReplayKitManager.IsPreviewAvailable())
+     {
+         ReplayKitManager.SharePreview();
+         Debug.Log("Shared video preview");
+     }
+     else
+	{
+		Debug.LogError("Recorded file not yet available. Please wait for ReplayKitRecordingState.Available status");
+	}
+ }
+``` 
+
 
 # Limitations
 

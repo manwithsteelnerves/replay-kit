@@ -48,7 +48,7 @@ BOOL replaykit_isPreviewAvailable ()
     return [[CrossPlatformReplayKitHandler sharedInstance] isPreviewAvailable];
 }
 
-const char* replaykit_getPreviewFilePath ()
+const char* replaykit_getPreviewFilePath()
 {
     NSString *path = [[CrossPlatformReplayKitHandler sharedInstance] getPreviewFilePath];
     return replaykit_copyString([path UTF8String]);
