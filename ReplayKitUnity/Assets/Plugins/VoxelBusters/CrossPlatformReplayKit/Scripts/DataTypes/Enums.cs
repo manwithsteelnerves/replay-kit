@@ -63,9 +63,13 @@ namespace VoxelBusters.ReplayKit
     public enum VideoQuality
     {
         /// <summary>
+        /// Quality setting for matching the screen resolution
+        /// </summary>
+        QUALITY_MATCH_SCREEN_SIZE = -1,
+        /// <summary>
         /// Quality setting for 1080p resolution
         /// </summary>
-        QUALITY_1080P = 0,
+        QUALITY_1080P,
         /// <summary>
         /// Quality setting for 720p resolution
         /// </summary>

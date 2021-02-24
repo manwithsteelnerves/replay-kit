@@ -47,12 +47,15 @@ namespace VoxelBusters.ReplayKit
 
 		protected override void WritePermissions (XmlWriter _xmlWriter)
 		{
-            //Record Audio Permission
-            WriteUsesPermission(_xmlWriter: _xmlWriter,
-                                _name:      "android.permission.RECORD_AUDIO",
-                                _comment:   "Required for recording audio");
+            if (ReplayKitSettings.Instance.UsesMicrophone)
+            {
+                //Record Audio Permission
+                WriteUsesPermission(_xmlWriter: _xmlWriter,
+                                _name: "android.permission.RECORD_AUDIO",
+                                _comment: "Required for recording audio");
+            }
 
-            if (ReplayKitSettings.Instance.Android.AllowExternalStoragePermission)
+            if (ReplayKitSettings.Instance.Android.UsesSavePreview)
             {
                 WriteUsesPermission(_xmlWriter: _xmlWriter,
                                     _name: "android.permission.READ_EXTERNAL_STORAGE",

@@ -88,7 +88,6 @@ namespace VoxelBusters.ReplayKit
             m_service.StopRecording();
         }
 
-
         public bool Preview()
         {
             return m_service.Preview();
@@ -103,7 +102,6 @@ namespace VoxelBusters.ReplayKit
         {
             return m_service.Discard();
         }
-
 
 #endregion
 

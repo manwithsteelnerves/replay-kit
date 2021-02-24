@@ -10,15 +10,18 @@ Cross Platform Replay Kit allows to record your screen easily with unified API o
 ## Online Links
 
 [Tutorials](https://assetstore.replaykit.voxelbusters.com)
-[Support](https://join.skype.com/clpZc4CY2cCI)
+[Support](https://discord.gg/jegTXvqPKQ)
 
 
 ## Settings (Window -> Voxel Busters -> Cross Platform Replay Kit -> Settings)
 >#### Android  (For a more granular control on Android Platform)
-**Video Max Quality** - Set max quality you want to allow for recording the video on Android
+**Video  Quality** - Set max quality you want to allow for recording the video on Android
+```
+QUALITY_MATCH_SCREEN_SIZE - Video will consider recording at screen resolution if the device supports
 QUALITY_1080P		- Video will be recorded at 1080p max resolution if the device supports.
 QUALITY_720P			- Video will be recorded at 720p max resolution if the device supports.
 QUALITY_480P			- Video will be recorded at 480p max resolution if the device supports.
+```
 
 **Custom Video Bitrate** - Enable this if you want to setup custom video bitrates.
 Usually default bitrates on Android for video recording uses higher bitrates leading to good quality but bigger file sizes.
@@ -122,11 +125,12 @@ public void IsPreviewAvailable()
 ### Start Recording
 This starts recording and have an option to pass if microphone needs to be enabled.
 
-> On Android, microphone is always enabled internally as Google won't support recording internal/game audio on Android platform. So the game music will be recorded only through microphone. In upcoming updates we will come up with an option to add custom music incase if audio through microphone recording is not yielding better results.
+> On Android, the game music can only be recorded only through microphone.
 ```
-public void StartRecording(bool enableMicrophone)
+public void StartRecording()
 {
-	ReplayKitManager.StartRecording(enableMicrophone);
+	ReplayKitManager.SetMicrophoneStatus(enable: true);
+	ReplayKitManager.StartRecording();
 }
 ```
 ### Stop Recording
@@ -134,7 +138,9 @@ This call stops the current recording and do the required steps for making the r
 ```
 public void StopRecording()
 {
-	ReplayKitManager.StopRecording();
+	ReplayKitManager.StopRecording((filePath, error) => {
+		Debug.Log("File path available : " + ReplayKitManager.GetPreviewFilePath());
+	});
 }
 ```
 
@@ -223,7 +229,7 @@ bool Discard()
 ```
 
 ### Get Recorded File
-Once you recording state changes to **ReplayKitRecordingState.Available** the file can be accessed. This is a file internal to the app and if you want it to use it later, make sure you copy it your own folders. Else, on next start of recording, the file will get deleted by default.
+Once your recording state changes to **ReplayKitRecordingState.Available** the file can be accessed. This is a file internal to the app and if you want it to use it later, make sure you copy it to your own folders. Else, on next start of recording, the file will get deleted by default.
 
 The file can be used to play it in your own custom video player or upload to your server if needed.
 

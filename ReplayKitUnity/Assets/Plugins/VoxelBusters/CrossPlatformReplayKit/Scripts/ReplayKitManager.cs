@@ -6,8 +6,15 @@ using System.Collections;
 namespace VoxelBusters.ReplayKit
 {
 	using Internal;
+
     public class ReplayKitManager
     {
+        #region Fields
+
+        private static ReplayKitDelegates.OnRecordingPreviewAvailable m_onRecordingPreviewAvailable;
+
+
+        #endregion
 
         #region Events
 
@@ -62,22 +69,12 @@ namespace VoxelBusters.ReplayKit
             return ReplayKitInternal.Instance.IsPreviewAvailable();
         }
 
-        public static void SetMicrophoneStatus(bool enabled)
+        public static void SetMicrophoneStatus(bool enable)
         {
-            ReplayKitInternal.Instance.SetMicrophoneStatus(enabled);
+            ReplayKitInternal.Instance.SetMicrophoneStatus(enable);
         }
 
-        public static void ShowRecordingUI()
-        {
-            ReplayKitInternal.Instance.SetRecordingUIVisibility(true);
-        }
-
-        public static void HideRecordingUI()
-        {
-            ReplayKitInternal.Instance.SetRecordingUIVisibility(false);
-        }
-
-        [Obsolete("StartRecording(bool enableMicrophone) is deprecated. Please use SetMicrophoneStatus(bool enabled) for controlling microphone for recording and StartRecording() instead.")]
+        [Obsolete("StartRecording(bool enableMicrophone) is deprecated. Please use SetMicrophoneStatus(bool enabled) for controlling microphone for recording and call StartRecording() instead.")]
         public static void StartRecording(bool enableMicrophone)
         {
             SetMicrophoneStatus(enableMicrophone);
@@ -86,12 +83,18 @@ namespace VoxelBusters.ReplayKit
 
         public static void StartRecording()
         {
+            if (!ReplayKitInternal.Instance.IsInitialised())
+            {
+                Initialise();
+            }
+
             ReplayKitInternal.Instance.StartRecording();
         }
 
 
-        public static void StopRecording()
+        public static void StopRecording(ReplayKitDelegates.OnRecordingPreviewAvailable callback = null)
         {
+            m_onRecordingPreviewAvailable = callback;
             ReplayKitInternal.Instance.StopRecording();
         }
 
@@ -124,6 +127,16 @@ namespace VoxelBusters.ReplayKit
 
         #region Private Methods
 
+        private static void ShowRecordingUI()
+        {
+            ReplayKitInternal.Instance.SetRecordingUIVisibility(true);
+        }
+
+        private static void HideRecordingUI()
+        {
+            ReplayKitInternal.Instance.SetRecordingUIVisibility(false);
+        }
+
         private static bool IsCameraEnabled()
         {
             return ReplayKitInternal.Instance.IsCameraEnabled();
@@ -140,7 +153,22 @@ namespace VoxelBusters.ReplayKit
 
         private static void OnDidRecordingStateChange(ReplayKitRecordingState state, string message)
         {
-            DidRecordingStateChange?.Invoke(state, message);          
+            DidRecordingStateChange?.Invoke(state, message);
+
+            if (state == ReplayKitRecordingState.Available)
+            {
+                if(m_onRecordingPreviewAvailable != null)
+                    m_onRecordingPreviewAvailable(GetPreviewFilePath(), message);
+
+                m_onRecordingPreviewAvailable = null;
+            }
+            else if (state == ReplayKitRecordingState.Failed)
+            {
+                if (m_onRecordingPreviewAvailable != null)
+                    m_onRecordingPreviewAvailable(null, "Failed while stopping video");
+
+                m_onRecordingPreviewAvailable = null;
+            }
         }
 
         private static void OnDidRecordingUIActionChange(RecordingUIAction action)

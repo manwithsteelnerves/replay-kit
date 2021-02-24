@@ -167,12 +167,7 @@ namespace VoxelBusters.ReplayKit.Common.Utility
             {
                 WriteAttributeString(_xmlWriter, "android", "name", null, _name);
                 WriteAttributeString(_xmlWriter, "android", "enabled", null, _enabled ? "true" : "false");
-
-                if (ReplayKitSettings.Instance.Android.AndroidQSupport) //i.e from 29 - Android Q
-                {
-                    WriteAttributeString(_xmlWriter, "android", "foregroundServiceType", null, _foregroundServiceType);
-                }
-
+                WriteAttributeString(_xmlWriter, "android", "foregroundServiceType", null, _foregroundServiceType);
             }
             _xmlWriter.WriteEndElement();
         }

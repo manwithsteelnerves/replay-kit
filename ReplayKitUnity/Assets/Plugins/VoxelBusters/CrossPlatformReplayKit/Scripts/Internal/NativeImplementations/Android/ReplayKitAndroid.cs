@@ -93,7 +93,7 @@ namespace VoxelBusters.ReplayKit.Internal
             yield return new WaitForEndOfFrame();
 
             ReplayKitSettings.AndroidSettings androidSettings = ReplayKitSettings.Instance.Android;
-            Plugin.Call(Native.Methods.START_RECORDING, (int)androidSettings.VideoMaxQuality, androidSettings.CustomBitrateSetting.AllowCustomBitrates ? androidSettings.CustomBitrateSetting.BitrateFactor : -1f);
+            Plugin.Call(Native.Methods.START_RECORDING, (int)GetNativeVideoQualityType(androidSettings.VideoQuality), androidSettings.CustomBitrateSetting.AllowCustomBitrates ? androidSettings.CustomBitrateSetting.BitrateFactor : -1f);
         }
 
         public void StopRecording()
@@ -132,9 +132,9 @@ namespace VoxelBusters.ReplayKit.Internal
 
         public void SavePreview(string filename = null)
         {
-            if(!ReplayKitSettings.Instance.Android.AllowExternalStoragePermission)
+            if(!ReplayKitSettings.Instance.Android.UsesSavePreview)
             {
-                string message = "Please enable AllowExternalStoragePermission in ReplayKit Settings and click on save to use this feature!";
+                string message = "Please enable UsesSavePreview in ReplayKit Settings and click on save to use this feature!";
                 Debug.LogError("[ReplayKit] " + message);
                 Plugin.Call(Native.Methods.SHOW_MESSAGE, message);
             }
@@ -183,7 +183,33 @@ namespace VoxelBusters.ReplayKit.Internal
             collection.Clear();
         }
 
+        private NativeVideoQualityType GetNativeVideoQualityType(VideoQuality videoQuality)
+        {
+            switch(videoQuality)
+            {
+                case VideoQuality.QUALITY_MATCH_SCREEN_SIZE:
+                    return NativeVideoQualityType.QUALITY_MATCH_SCREEN_SIZE;
+                case VideoQuality.QUALITY_1080P:
+                    return NativeVideoQualityType.QUALITY_1080P;
+                case VideoQuality.QUALITY_720P:
+                    return NativeVideoQualityType.QUALITY_720P;
+                case VideoQuality.QUALITY_480P:
+                    return NativeVideoQualityType.QUALITY_480P;
+                default:
+                    throw new System.Exception("Not implemented on native : " + videoQuality);
+
+            }
+        }
+
         #endregion
+
+        void OnApplicationPause(bool pauseStatus)
+        {
+            if (pauseStatus && IsRecording())
+            {
+                Plugin.Call(Native.Methods.STOP_RECORDING);
+            }
+        }
     }
 }
 #endif

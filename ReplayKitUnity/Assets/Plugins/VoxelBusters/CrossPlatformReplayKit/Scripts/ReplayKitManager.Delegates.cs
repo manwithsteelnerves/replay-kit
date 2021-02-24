@@ -42,6 +42,8 @@ namespace VoxelBusters.ReplayKit
 
         public delegate void RecordingUIActionChangedCallback(RecordingUIAction action);
 
+        public delegate void OnRecordingPreviewAvailable(string path, string error);
+
         #endregion
     }
 }

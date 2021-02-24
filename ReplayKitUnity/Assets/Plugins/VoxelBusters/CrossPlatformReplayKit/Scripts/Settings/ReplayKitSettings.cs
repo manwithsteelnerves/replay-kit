@@ -43,6 +43,10 @@ namespace VoxelBusters.ReplayKit.Internal
         [SerializeField]
         private AndroidSettings m_android = new AndroidSettings();
 
+        [SerializeField]
+        [Header("Common Settings")]
+        private bool m_usesMicrophone = true;
+
         #endregion
 
         #region Properties
@@ -68,6 +72,14 @@ namespace VoxelBusters.ReplayKit.Internal
             get
             {
                 return m_android;
+            }
+        }
+
+        internal bool UsesMicrophone
+        {
+            get
+            {
+                return m_usesMicrophone;
             }
         }
 
@@ -127,8 +139,8 @@ namespace VoxelBusters.ReplayKit.Internal
             if (AssetDatabaseUtils.FolderExists(_manifestFolderPath))
             {
                 ReplayKitAndroidManifestGenerator _generator = new ReplayKitAndroidManifestGenerator();
-#if UNITY_2017_4_OR_NEWER
-                _generator.SaveManifest("com.voxelbusters.replaykitplugin", _manifestFolderPath + "/AndroidManifest.xml", "16", "28");
+#if UNITY_2018_4_OR_NEWER
+                _generator.SaveManifest("com.voxelbusters.replaykitplugin", _manifestFolderPath + "/AndroidManifest.xml", "16", "29");
 #else
 				_generator.SaveManifest("com.voxelbusters.replaykitplugin", _manifestFolderPath + "/AndroidManifest.xml", "16", "26");
 #endif
@@ -149,28 +161,6 @@ namespace VoxelBusters.ReplayKit.Internal
 
 #endif
 
-
-        #region Helpers
-
-        private void GetEstimatedVideoFileSize()
-        {
-#if UNITY_ANDROID
-            switch(Android.VideoMaxQuality)
-            {
-                case VideoQuality.QUALITY_1080P:
-                    break;
-
-                case VideoQuality.QUALITY_720P:
-                    break;
-
-                case VideoQuality.QUALITY_480P:
-                    break;
-
-            }
-#endif
-        }
-
-        #endregion
 
         #endregion
     }

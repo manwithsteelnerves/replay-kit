@@ -99,25 +99,21 @@ namespace VoxelBusters.Demos.ReplayKit
 
         #region Recording
 
-        public void ShowRecordingUI()
+        public void SetMicrophoneStatus()
         {
-            ReplayKitManager.ShowRecordingUI();
-        }
-
-        public void HideRecordingUI()
-        {
-            ReplayKitManager.HideRecordingUI();
+            ReplayKitManager.SetMicrophoneStatus(true);
         }
 
         public void StartRecording()
         {
-            ReplayKitManager.SetMicrophoneStatus(true);
             ReplayKitManager.StartRecording();
         }
 
         public void StopRecording()
         {
-            ReplayKitManager.StopRecording();
+            ReplayKitManager.StopRecording((filePath, error) => {
+                Debug.Log("File path available : " + ReplayKitManager.GetPreviewFilePath());
+            });
         }
 
         public void Preview()

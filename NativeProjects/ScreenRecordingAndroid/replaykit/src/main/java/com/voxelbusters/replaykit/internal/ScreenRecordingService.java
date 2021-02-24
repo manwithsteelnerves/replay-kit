@@ -35,6 +35,8 @@ import com.voxelbusters.replaykit.utils.Helper;
 
 import androidx.annotation.RequiresApi;
 
+import java.io.IOException;
+
 public class ScreenRecordingService extends Service
 {
     private final String         TAG                       = "ScreenRecordingService";
@@ -55,6 +57,7 @@ public class ScreenRecordingService extends Service
     private MediaProjectionCallback mMediaProjectionCallback;
 
     private ScreenRecordingServiceBinder mBinder = new ScreenRecordingServiceBinder();
+    boolean recordingStarted = false;
 
     public class ScreenRecordingServiceBinder extends Binder
     {
@@ -99,23 +102,30 @@ public class ScreenRecordingService extends Service
     {
         final Context context = this;
         this.mRecordingNotificationMessage = recordingNotificationMessage;
-
+        recordingStarted = false;
         Runnable runnable = new Runnable()
         {
             @Override
-            public void run()
-            {
-                RecorderProfile recorderProfile = RecorderProfile.getRecorderProfile(context, quality, bitrateFactor);
-
-                setupMediaProjection(resultCode, captureIntent);
-                setupMediaRecorder(recorderProfile, filePath, isMicEnabled, prioritiseAppAudio);
-                setupVirtualDisplay(recorderProfile.width, recorderProfile.height, Helper.getDensityDpi(context));
-
-                startRecording();
-
-                if (mServiceTaskStatusListener != null)
+            public void run() {
+                try
                 {
-                    mServiceTaskStatusListener.onServiceTaskStarted();
+                    RecorderProfile recorderProfile = RecorderProfile.getRecorderProfile(context, VideoQualityType.values()[quality], bitrateFactor);
+
+                    setupMediaProjection(resultCode, captureIntent);
+                    setupMediaRecorder(recorderProfile, filePath, isMicEnabled, prioritiseAppAudio);
+                    setupVirtualDisplay(recorderProfile.width, recorderProfile.height, Helper.getDensityDpi(context));
+
+                    startRecording();
+
+                    if (mServiceTaskStatusListener != null) {
+                        mServiceTaskStatusListener.onServiceTaskStarted();
+                    }
+                }
+                catch (Exception e)
+                {
+                    Log.e(TAG, "Exception : " + e);
+                    e.printStackTrace();
+                    //onRecordingFailed(ErrorCodes.START_RECORDING_FAILED);
                 }
             }
         };
@@ -132,84 +142,72 @@ public class ScreenRecordingService extends Service
         mMediaProjection.registerCallback(mMediaProjectionCallback, new Handler(Looper.getMainLooper()));
     }
 
-    private void setupMediaRecorder(RecorderProfile profile, String filePath, boolean isMicEnabled, boolean prioritiseAppAudio)
-    {
+    private void setupMediaRecorder(RecorderProfile profile, String filePath, boolean isMicEnabled, boolean prioritiseAppAudio) throws IOException {
         Log.d(TAG, "Setup media recorder");
         mMediaRecorder = new MediaRecorder();
 
+        mMediaRecorder.setOnInfoListener(new OnInfoListener()
+        {
+            @Override
+            public void onInfo(MediaRecorder mr, int what, int extra)
+            {
+                Log.e("ScreenRecorderFragment", "onInfo - what : " + what + " extra : " + extra);
+
+                if (what == MediaRecorder.MEDIA_RECORDER_INFO_MAX_DURATION_REACHED)
+                {
+                    stopRecording();
+                }
+            }
+        });
+
+        mMediaRecorder.setOnErrorListener(new OnErrorListener()
+        {
+            @Override
+            public void onError(MediaRecorder mr, int what, int extra)
+            {
+
+                Log.e("ScreenRecorderFragment", "onError - what : " + what + " extra : " + extra);
+                onRecordingFailed(ErrorCodes.UNKNOWN);
+            }
+        });
+
+        // This creates required directories
+        Helper.makePathValid(filePath);
+        mRecordingPath = filePath;
+
+        mMediaRecorder.setOutputFile(filePath);
+        if (isMicEnabled)
+        {
+            mMediaRecorder.setAudioSource(prioritiseAppAudio ? AudioSource.CAMCORDER : AudioSource.VOICE_RECOGNITION); //CAMCORDER Good if you want to capture with out mic as priority
+        }
+
+        mMediaRecorder.setVideoSource(VideoSource.SURFACE);
+        mMediaRecorder.setOutputFormat(OutputFormat.MPEG_4);
         try
         {
-            mMediaRecorder.setOnInfoListener(new OnInfoListener()
-            {
-                @Override
-                public void onInfo(MediaRecorder mr, int what, int extra)
-                {
-                    Log.e("ScreenRecorderFragment", "onInfo - what : " + what + " extra : " + extra);
-
-                    if (what == MediaRecorder.MEDIA_RECORDER_INFO_MAX_DURATION_REACHED)
-                    {
-                        stopRecording();
-                    }
-                }
-            });
-
-            mMediaRecorder.setOnErrorListener(new OnErrorListener()
-            {
-                @Override
-                public void onError(MediaRecorder mr, int what, int extra)
-                {
-
-                    Log.e("ScreenRecorderFragment", "onError - what : " + what + " extra : " + extra);
-                    onRecordingFailed(ErrorCodes.UNKNOWN);
-                }
-            });
-
-            // This creates required directories
-            Helper.makePathValid(filePath);
-            mRecordingPath = filePath;
-
-            mMediaRecorder.setOutputFile(filePath);
-            if (isMicEnabled)
-            {
-                mMediaRecorder.setAudioSource(prioritiseAppAudio ? AudioSource.CAMCORDER : AudioSource.MIC); //CAMCORDER Good if you want to capture with out mic as priority
-            }
-
-            mMediaRecorder.setVideoSource(VideoSource.SURFACE);
-            mMediaRecorder.setOutputFormat(OutputFormat.MPEG_4);
-            try
-            {
-                mMediaRecorder.setVideoFrameRate(30);
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-                System.out.println("Exception while setting framerate : " + e);
-            }
-
-            mMediaRecorder.setVideoSize(profile.width, profile.height);
-            mMediaRecorder.setVideoEncoder(VideoEncoder.H264);
-            mMediaRecorder.setAudioChannels(2);
-
-            if (isMicEnabled)
-            {
-                //mMediaRecorder.setAudioEncodingBitRate(64 * 1024);
-                mMediaRecorder.setAudioEncoder(AudioEncoder.AAC);
-            }
-
-            mMediaRecorder.setVideoEncodingBitRate(profile.videoBitRate);
-            mMediaRecorder.setVideoFrameRate(profile.videoFrameRate);
-
-            mMediaRecorder.prepare();
+            mMediaRecorder.setVideoFrameRate(30);
         }
         catch (Exception e)
         {
-            Log.e(TAG, "Exception : " + e);
-
             e.printStackTrace();
-
-            onRecordingFailed(ErrorCodes.START_RECORDING_FAILED);
-            return;
+            System.out.println("Exception while setting framerate : " + e);
         }
+
+        mMediaRecorder.setVideoSize(profile.width, profile.height);
+        mMediaRecorder.setVideoEncoder(VideoEncoder.H264);
+        mMediaRecorder.setAudioChannels(2);
+
+        if (isMicEnabled)
+        {
+            mMediaRecorder.setAudioEncodingBitRate(128000);
+            mMediaRecorder.setAudioSamplingRate(96000);
+            mMediaRecorder.setAudioEncoder(AudioEncoder.AAC);
+        }
+
+        mMediaRecorder.setVideoEncodingBitRate(profile.videoBitRate);
+        mMediaRecorder.setVideoFrameRate(profile.videoFrameRate);
+
+        mMediaRecorder.prepare();
     }
 
     private void setupVirtualDisplay(int width, int height, int dpi)
@@ -223,6 +221,7 @@ public class ScreenRecordingService extends Service
     {
         Log.d(TAG, "Start recording");
         mMediaRecorder.start();
+        recordingStarted = true;
 
         if (mRecordingListener != null)
         {
@@ -276,7 +275,8 @@ public class ScreenRecordingService extends Service
     private void onRecordingFailed(String message)
     {
         //Stop recording
-        stopRecordingInternal();
+        if(recordingStarted)
+            stopRecordingInternal();
 
         //Report
         if (mRecordingListener != null)

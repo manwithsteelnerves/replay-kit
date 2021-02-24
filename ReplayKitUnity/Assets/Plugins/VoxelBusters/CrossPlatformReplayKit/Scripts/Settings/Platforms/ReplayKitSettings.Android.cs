@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.Serialization;
 using System.Collections;
 using VoxelBusters.ReplayKit.Common.Utility;
 using VoxelBusters.ReplayKit.Common.UASUtils;
@@ -19,18 +20,20 @@ namespace VoxelBusters.ReplayKit.Internal
 		[System.Serializable]
 		public class AndroidSettings : BasePlatformSettings
 		{
+            [FormerlySerializedAs("m_videoMaxQuality")]
             [SerializeField]
-            [Tooltip("Set the max resolution at which you want to record. Setting higher resolution will have larger final video sizes.")]
-            private VideoQuality m_videoMaxQuality = VideoQuality.QUALITY_720P;
+            [Tooltip("Set the resolution at which you want to record. Setting higher resolution will have larger final video sizes.")]
+            private VideoQuality m_videoQuality = VideoQuality.QUALITY_720P;
 
             [SerializeField]
             [Tooltip("Enabling custom bitrates lets you set recommended bitrates compared to default values which give very big file sizes")]
-            private CustomBitRateSetting m_customVideoBitrate;           
+            private CustomBitRateSetting m_customVideoBitrate;
 
+            [FormerlySerializedAs("m_allowExternalStoragePermission")]
             [SerializeField]
             [Space(30)]
             [Tooltip("Enable this if you want to use SavePreview feature. This adds external storage permission to the manifest. Default is true.")]
-            private bool m_allowExternalStoragePermission = true;
+            private bool m_usesSavePreview = true;
 
 
             [SerializeField]
@@ -43,15 +46,12 @@ namespace VoxelBusters.ReplayKit.Internal
             [Tooltip("This captures app audio better when enabled")]
             private bool m_prioritiseAppAudioWhenUsingMicrophone = false;
 
-            [SerializeField]
-            private bool m_androidQSupport = false;
 
-
-            public VideoQuality VideoMaxQuality
+            public VideoQuality VideoQuality
 			{
 				get 
 				{
-					return m_videoMaxQuality;
+					return m_videoQuality;
 				}
 			}
 
@@ -71,11 +71,11 @@ namespace VoxelBusters.ReplayKit.Internal
                 }
             }
 
-            public bool AllowExternalStoragePermission
+            public bool UsesSavePreview
             {
                 get
                 {
-                    return m_allowExternalStoragePermission;
+                    return m_usesSavePreview;
                 }
             }
 
@@ -84,14 +84,6 @@ namespace VoxelBusters.ReplayKit.Internal
                 get
                 {
                     return m_allowControllingAudio;
-                }
-            }
-
-            public bool AndroidQSupport
-            {
-                get
-                {
-                    return m_androidQSupport;
                 }
             }
         }

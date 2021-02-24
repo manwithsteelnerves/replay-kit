@@ -18,7 +18,7 @@ namespace VoxelBusters.ReplayKit.Internal
 		private		const 	string			kActiveView						= "replaykit-active-view";
 
 		// URL
-		private 	const	string			kSupportURL						= "https://join.skype.com/clpZc4CY2cCI";
+		private 	const	string			kSupportURL						= "https://discord.gg/jegTXvqPKQ";
 		private		const 	string			kTutorialURL					= "https://assetstore.replaykit.voxelbusters.com";		
 		private		const	string			kSubscribePageURL			    = "http://bit.ly/2ESQfAg";
 

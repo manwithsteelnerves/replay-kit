@@ -31,7 +31,7 @@ namespace VoxelBusters.ReplayKit.Internal
 
             string[] targetProjectPaths =
             {
-                "/replay_kit_lib"
+                "/" + Constants.kAndroidPluginsReplayKitFolderName
             };
 
             // First read the main build.gradle file

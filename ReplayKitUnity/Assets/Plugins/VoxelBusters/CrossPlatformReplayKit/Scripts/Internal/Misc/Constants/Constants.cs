@@ -37,7 +37,8 @@ namespace VoxelBusters.ReplayKit.Internal
 
 		#region Plugin Paths
         public const string kPluginsAndroidLibraryRootPath      = kRootAssetsPath + "/Plugins/Android";
-        public const string kAndroidPluginsReplayKitPath		= kPluginsAndroidLibraryRootPath + "/replay_kit_lib";
+		public const string kAndroidPluginsReplayKitFolderName	= "com.voxelbusters.replaykit.androidlib";
+		public const string kAndroidPluginsReplayKitPath		= kPluginsAndroidLibraryRootPath + "/" + kAndroidPluginsReplayKitFolderName;
 
 		#endregion
 
