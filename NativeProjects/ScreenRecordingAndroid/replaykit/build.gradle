@@ -1,7 +1,6 @@
 apply plugin: 'com.android.application'
 android {
     compileSdkVersion 29
-    buildToolsVersion '29.0.1'
     defaultConfig {
         applicationId "com.voxelbusters.replaykitplugin"
         minSdkVersion 21
@@ -33,7 +32,7 @@ task createFreshJarTask(type: Jar, dependsOn: 'assembleRelease') {
 
 task moveJarToTargetFolder(type: Copy, dependsOn: createFreshJarTask) {
     from file("$buildDir/libs/replaykit.jar")
-    into file("/Volumes/Work/Projects/Products/AssetStore/Cross Platform Replay Kit/ReplayKitUnity/Assets/Plugins/Android/replay_kit_lib/libs")
+    into file("/Volumes/Work/Projects/Products/AssetStore/Cross Platform Replay Kit/ReplayKitUnity/Assets/Plugins/Android/com.voxelbusters.replaykit.androidlib/libs")
     eachFile { println it.path }
 }
 

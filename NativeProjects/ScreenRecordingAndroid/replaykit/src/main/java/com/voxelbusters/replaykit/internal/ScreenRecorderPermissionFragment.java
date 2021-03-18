@@ -9,6 +9,7 @@ import android.media.projection.MediaProjectionManager;
 import android.widget.Toast;
 
 import com.voxelbusters.replaykit.interfaces.IScreenRecorderPermissionRequestCallback;
+import com.voxelbusters.replaykitplugin.BuildConfig;
 
 import static android.app.Activity.RESULT_OK;
 
@@ -67,7 +68,9 @@ public class ScreenRecorderPermissionFragment extends Fragment
                 if (mListener != null)
                 {
                     String message = Constants.ErrorCodes.SCREEN_RECORDING_PERMISSION_DENIED;
-                    Toast.makeText(this.getActivity(), message, Toast.LENGTH_LONG).show();
+                    if(BuildConfig.DEBUG)
+                        Toast.makeText(this.getActivity(), message, Toast.LENGTH_LONG).show();
+
                     mListener.onScreenRecordingPermissionDenied(message);
                 }
             }
