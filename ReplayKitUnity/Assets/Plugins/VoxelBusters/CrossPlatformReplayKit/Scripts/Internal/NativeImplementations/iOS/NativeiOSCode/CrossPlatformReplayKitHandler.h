@@ -10,13 +10,33 @@
 #import <AVKit/AVKit.h>
 #import "CrossPlatformReplayKitUIOverlayWindow.h"
 
-@interface CrossPlatformReplayKitHandler : NSObject<AVCaptureAudioDataOutputSampleBufferDelegate>
+@protocol IReplayKitListener <NSObject>
+
+-(void) onReplayKitRecordingStarted:(BOOL) status;
+-(void) onReplayKitRecordingStopped:(BOOL) status;
+-(void) onReplayKitRecordingVideoAvailable:(BOOL) status;
+-(void) onReplayKitRecordingVideoFailed:(const char*) error;
+-(void) onReplayKitRecordingUiStartAction:(const char*) error;
+-(void) onReplayKitRecordingUiStopAction:(const char*) error;
+-(void) onReplayKitSaveToGalleryFinished: (const char*) error;
+
+@end
+
+typedef NS_ENUM(NSInteger, RecordingState)
+{
+    None,
+    ReadyForRecording,
+    StartedRecording
+};
+
+@interface CrossPlatformReplayKitHandler : NSObject<AVCaptureAudioDataOutputSampleBufferDelegate, IReplayKitListener>
 
 + (id)sharedInstance;
 - (BOOL) isAPIAvailable;
 - (NSString*) getPreviewFilePath;
 - (BOOL) isPreviewAvailable;
 - (BOOL) isCurrentlyRecording;
+- (void) prepareRecording;
 - (void) startRecording;
 - (void) stopRecording;
 - (BOOL) previewRecording;
@@ -27,13 +47,13 @@
 -(void) savePreview:(NSString*) path;
 -(void) sharePreview;
 
-@property BOOL isRecording;
 @property BOOL microphoneEnabled;
 @property BOOL initialisedWriter;
 
 @property BOOL videoDataStarted;
 @property BOOL audioDataStarted;
 @property BOOL micDataStarted;
+@property(nonatomic) RecordingState recordingState;
 
 @property (atomic, retain) AVAssetWriter         *writer;
 @property (atomic, retain) AVAssetWriterInput    *video;
@@ -52,6 +72,7 @@
 @property (nonatomic, retain) CrossPlatformReplayKitUIOverlayWindow *overlayWindow;
 @property (nonatomic, retain) UIButton* uiButton;
 
+@property (nonatomic, weak) UIWindow *cachedMainWindow;
 
-
+@property (nonatomic, weak) id<IReplayKitListener> listener;
 @end

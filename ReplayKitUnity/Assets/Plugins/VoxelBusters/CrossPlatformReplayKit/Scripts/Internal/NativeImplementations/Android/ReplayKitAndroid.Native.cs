@@ -24,7 +24,8 @@ namespace VoxelBusters.ReplayKit.Internal
                 internal const string IS_CAMERA_ENABLED             = "isCameraEnabled";
                 internal const string INITIALISE                    = "initialise";
                 internal const string SET_APP_AUDIO_PRIORITY        = "setIsAppAudioPriorityOverMicrophone";
-                internal const string START_RECORDING               = "startRecording";
+				internal const string PREPARE_RECORDING			= "prepareRecording";
+				internal const string START_RECORDING               = "startRecording";
                 internal const string STOP_RECORDING                = "stopRecording";
                 internal const string PREVIEW_RECORDING             = "previewRecording";
                 internal const string DISCARD_RECORDING             = "discardRecording";
@@ -33,8 +34,8 @@ namespace VoxelBusters.ReplayKit.Internal
 				internal const string SHARE_PREVIEW             	= "sharePreviewRecording";
                 internal const string SET_MICROPHONE_STATUS         = "setMicrophoneStatus";
                 internal const string SET_RECORDING_UI_VISIBILITY   = "setRecordingUIVisibility";
-
-                internal const string SHOW_MESSAGE					= "showMessage";
+				
+				internal const string SHOW_MESSAGE					= "showMessage";
             }
 		}
 

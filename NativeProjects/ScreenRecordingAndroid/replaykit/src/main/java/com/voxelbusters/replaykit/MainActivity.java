@@ -178,6 +178,11 @@ public class MainActivity extends Activity implements IReplayKitListener
     }
 
     @Override
+    public void onPrepareRecordingSuccess() {
+        Log.d("MainActivity", "onPrepareRecordingSuccess");
+    }
+
+    @Override
     public void onRecordingStarted()
     {
         Log.d("MainActivity", "onRecordingStarted");

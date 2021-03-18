@@ -19,6 +19,7 @@ import android.widget.Toast;
 
 import com.unity3d.player.UnityPlayer;
 import com.voxelbusters.replaykit.interfaces.IPermissionRequestCallback;
+import com.voxelbusters.replaykit.interfaces.IPrepareRecordingListener;
 import com.voxelbusters.replaykit.interfaces.IRecordingListener;
 import com.voxelbusters.replaykit.interfaces.IReplayKitListener;
 import com.voxelbusters.replaykit.interfaces.IScreenRecorderPermissionRequestCallback;
@@ -28,6 +29,7 @@ import com.voxelbusters.replaykit.internal.PermissionRequestFragment;
 import com.voxelbusters.replaykit.internal.ScreenRecorderController;
 import com.voxelbusters.replaykit.internal.ScreenRecorderPermissionFragment;
 import com.voxelbusters.replaykit.utils.Helper;
+import com.voxelbusters.replaykitplugin.BuildConfig;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -54,6 +56,8 @@ public class ReplayKitHandler implements IRecordingListener
 
     private boolean mPrioritiseAppAudioWhenUsingMicrophone;
     private String  mRecordingServiceMessage;
+    private ArrayList<IPrepareRecordingListener> prepareListeners = new ArrayList();
+    private boolean startRecordingRequestProcessing;
 
     public static ReplayKitHandler getInstance()
     {
@@ -104,6 +108,61 @@ public class ReplayKitHandler implements IRecordingListener
         Log.e(TAG, "Not yet implemented on Android");
     }
 
+    public void prepareRecording()
+    {
+        prepareRecordingInternal(new IPrepareRecordingListener() {
+            @Override
+            public void onPrepareSuccess() {
+                Log.d(TAG, "Prepare recording successful");
+                onPrepareRecordingSuccess();
+            }
+
+            @Override
+            public void onPrepareFailed(String error) {
+                Log.e(TAG, "Prepare recording failed with error : " + error);
+                onRecordingFailed(error);
+            }
+        });
+    }
+
+    private void prepareRecordingInternal(final IPrepareRecordingListener listener)
+    {
+        if(prepareListeners.size() == 0)
+        {
+
+            final boolean isMicEnabled = mMicrophoneEnabled;
+            ArrayList<String> permissions = getRequiredPermissions(isMicEnabled);
+
+            discardRecordingAsync();
+
+            PermissionRequestFragment.requestPermissions(mContext, permissions, new IPermissionRequestCallback() {
+                @Override
+                public void onPermissionGrant() {
+                    requestScreenRecordingPermissionFragment(new IScreenRecorderPermissionRequestCallback() {
+                        @Override
+                        public void onScreenRecordingPermissionGranted(Intent result) {
+                            screenRecordingPermissionIntentData = result;
+                            notifyPrepareRecordingListeners(null);
+                        }
+
+                        @Override
+                        public void onScreenRecordingPermissionDenied(String message) {
+                            notifyPrepareRecordingListeners(message);
+                        }
+                    });
+                }
+
+                @Override
+                public void onPermissionDeny() {
+                    String message = getPermissionDeniedForRecordingMessage(isMicEnabled);
+                    notifyPrepareRecordingListeners(message);
+                }
+            });
+        }
+
+        prepareListeners.add(listener);
+    }
+
     public void startRecording(final int preferredQuality, final float bitRateFactor)
     {
         startRecording(mMicrophoneEnabled, preferredQuality, bitRateFactor, "Recording is in progress");
@@ -117,36 +176,58 @@ public class ReplayKitHandler implements IRecordingListener
 
     public void startRecording(final boolean isMicEnabled, final int preferredQuality, final float bitRateFactor, final String recordingServiceMessage)
     {
-        if (isRecording())
+        if (isRecording() || startRecordingRequestProcessing)
         {
             Log.d(TAG, "Already recording in progress!");
             return;
         }
 
+        if(!startRecordingRequestProcessing)
+            startRecordingRequestProcessing = true;
+
+        prepareRecordingInternal(new IPrepareRecordingListener() {
+            @Override
+            public void onPrepareSuccess() {
+                startRecordingRequestProcessing = false;
+                startRecordingInternal(isMicEnabled, preferredQuality, bitRateFactor, recordingServiceMessage);
+            }
+
+            @Override
+            public void onPrepareFailed(String error) {
+                Log.e(TAG, "Failed while preparing for recording : " + error);
+                startRecordingRequestProcessing = false;
+                onRecordingFailed(error);
+            }
+        });
+    }
+
+    private void notifyPrepareRecordingListeners(String error)
+    {
+        if(prepareListeners.size() > 0)
+        {
+            for (IPrepareRecordingListener each : prepareListeners)
+            {
+                if(error == null || error == "")
+                {
+                    each.onPrepareSuccess();
+                }
+                else
+                {
+                    each.onPrepareFailed(error);
+                }
+            }
+        }
+        prepareListeners.clear();
+    }
+    private void startRecordingInternal(final boolean isMicEnabled, final int preferredQuality, final float bitRateFactor, final String recordingServiceMessage)
+    {
         Log.d(TAG, "Start Recording");
         if (isRecordingApiAvailable())
         {
             mRecordingServiceMessage = recordingServiceMessage;
-            discardRecordingAsync();
 
-            ArrayList<String> permissions = getRequiredPermissions(isMicEnabled);
-
-            PermissionRequestFragment.requestPermissions(mContext, permissions, new IPermissionRequestCallback()
-            {
-                @Override
-                public void onPermissionGrant()
-                {
-                    onPermissionGrantForRecording(isMicEnabled, preferredQuality, bitRateFactor);
-                }
-
-                @Override
-                public void onPermissionDeny()
-                {
-                    String message = getPermissionDeniedForRecordingMessage(isMicEnabled);
-                    onRecordingFailed(message);
-                }
-            });
-
+            //CamcorderProfile.QUALITY_1080P - preferredQuality -> for converting from 0,1,2 levels to  QUALITY_1080P, QUALITY_720P, QUALITY_480P
+            screenRecorderController.startRecording(isMicEnabled, preferredQuality, bitRateFactor, (Intent) screenRecordingPermissionIntentData, mPrioritiseAppAudioWhenUsingMicrophone, mRecordingServiceMessage);
         }
         else
         {
@@ -372,7 +453,7 @@ public class ReplayKitHandler implements IRecordingListener
     @Override
     public void onPreviewSaveSuccess()
     {
-        Log.d("ReplayKitHandler", "On preview save success : ");
+        Log.d("ReplayKitHandler", "On preview save success");
 
         if (mListener != null)
         {
@@ -383,11 +464,21 @@ public class ReplayKitHandler implements IRecordingListener
     @Override
     public void onPreviewSaveFailed(String error)
     {
-        Log.d("ReplayKitHandler", "On preview save failed : ");
+        Log.d("ReplayKitHandler", "On preview save failed : " + error);
 
         if (mListener != null)
         {
             mListener.onPreviewSaveFailed(error);
+        }
+    }
+
+    @Override
+    public void onPrepareRecordingSuccess() {
+        Log.d("ReplayKitHandler", "On prepare recording success");
+
+        if (mListener != null)
+        {
+            mListener.onPrepareRecordingSuccess();
         }
     }
 
@@ -502,14 +593,14 @@ public class ReplayKitHandler implements IRecordingListener
         final Activity activity = (Activity) mContext;
         if (activity != null)
         {
-            activity.runOnUiThread(new Runnable()
-            {
-                @Override
-                public void run()
-                {
-                    Toast.makeText(activity, message, Toast.LENGTH_LONG);
-                }
-            });
+            if(BuildConfig.DEBUG) {
+                activity.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        Toast.makeText(activity, message, Toast.LENGTH_LONG);
+                    }
+                });
+            }
         }
     }
 
@@ -533,8 +624,7 @@ public class ReplayKitHandler implements IRecordingListener
             public void onScreenRecordingPermissionGranted(Intent result)
             {
                 screenRecordingPermissionIntentData = result;
-                //CamcorderProfile.QUALITY_1080P - preferredQuality -> for converting from 0,1,2 levels to  QUALITY_1080P, QUALITY_720P, QUALITY_480P
-                screenRecorderController.startRecording(isMicEnabled, CamcorderProfile.QUALITY_1080P - preferredQuality, bitRateFactor, (Intent) screenRecordingPermissionIntentData, mPrioritiseAppAudioWhenUsingMicrophone, mRecordingServiceMessage);
+
             }
 
             @Override
@@ -549,7 +639,7 @@ public class ReplayKitHandler implements IRecordingListener
     {
         String message;
 
-        if (isMicEnabled)
+        if (isMicEnabled && !Helper.hasPermissions(mContext, permission.RECORD_AUDIO))
         {
             message = Constants.ErrorCodes.MICROPHONE_PERMISSION_DENIED;
         }

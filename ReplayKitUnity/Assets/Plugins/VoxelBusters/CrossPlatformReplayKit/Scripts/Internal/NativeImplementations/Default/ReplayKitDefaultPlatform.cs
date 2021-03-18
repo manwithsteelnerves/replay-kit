@@ -56,6 +56,12 @@ namespace VoxelBusters.ReplayKit.Internal
             Debug.LogWarning("Not implemented on editor. Please check on device for the UI");
         }
 
+
+        public void PrepareRecording()
+        {
+            Debug.Log("Preparing for recording...");
+        }
+
         public void StartRecording()
         {
             m_isRecording = true;

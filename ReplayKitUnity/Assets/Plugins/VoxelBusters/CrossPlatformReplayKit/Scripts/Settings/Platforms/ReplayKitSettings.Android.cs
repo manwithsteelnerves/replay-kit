@@ -27,7 +27,7 @@ namespace VoxelBusters.ReplayKit.Internal
 
             [SerializeField]
             [Tooltip("Enabling custom bitrates lets you set recommended bitrates compared to default values which give very big file sizes")]
-            private CustomBitRateSetting m_customVideoBitrate;
+            private CustomBitRateSetting m_customVideoBitrate = null;
 
             [FormerlySerializedAs("m_allowExternalStoragePermission")]
             [SerializeField]

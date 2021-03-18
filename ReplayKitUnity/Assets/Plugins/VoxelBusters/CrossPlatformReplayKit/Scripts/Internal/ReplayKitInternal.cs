@@ -78,6 +78,11 @@ namespace VoxelBusters.ReplayKit
             m_service.SetRecordingUIVisibility(visible);
         }
 
+        public void PrepareRecording()
+        {
+            m_service.PrepareRecording();
+        }
+
         public void StartRecording()
         {
             m_service.StartRecording();

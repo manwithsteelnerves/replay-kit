@@ -17,16 +17,22 @@
 #import "UnityInterface.h"
 
 #define kReplayKitNativeGameObject              "ReplayKitInternal"
-#define kSavingToGalleryFinished                "OnReplayKitSaveToGalleryFinished"
+#define kSavingToGalleryFinished                "OnReplayKitSaveToGalleryFinished"//Done
 #define kVideoRecordingStarted                  "OnReplayKitRecordingStarted"
 #define kVideoRecordingStopped                  "OnReplayKitRecordingStopped"
 #define kRecordingVideoAvailable                "OnReplayKitRecordingAvailable"
-#define kRecordingVideoFailed                   "OnReplayKitRecordingFailed"
-#define kRecordingUIStartAction                  "OnReplayKitRecordingUIStartAction"
-#define kRecordingUIStopAction                   "OnReplayKitRecordingUIStopAction"
+#define kRecordingVideoFailed                   "OnReplayKitRecordingFailed"//Done
+#define kRecordingUIStartAction                 "OnReplayKitRecordingUIStartAction"
+#define kRecordingUIStopAction                  "OnReplayKitRecordingUIStopAction"
+#define kRequestPermissionsSuccess              "OnReplayKitRequestPermissionsSuccess"
+#define kRequestPermissionsFailed               "OnReplayKitRequestPermissionsFailed"
 
 
 @implementation CrossPlatformReplayKitHandler
+
+typedef void(^CaptureHandler)(CMSampleBufferRef  _Nonnull sampleBuffer, RPSampleBufferType bufferType, NSError * _Nullable error);
+CaptureHandler captureHandler;
+NSMutableArray *prepareRecordingListeners = [NSMutableArray new];
 
 #pragma mark - Singleton Instance
 + (id)sharedInstance
@@ -45,9 +51,10 @@
 {
     self = [super init];
     self.sessionQueue = dispatch_queue_create("Replay Kit Session Queue", DISPATCH_QUEUE_SERIAL);
-    
+    [self setListener:self];
     return self;
 }
+
 
 #pragma mark - Query Methods
 
@@ -61,13 +68,13 @@
 
 - (BOOL) isCurrentlyRecording
 {
-    return _isRecording;
+    return (_recordingState == StartedRecording);
 }
 
 
 - (BOOL) isPreviewAvailable
 {
-    return (!_isRecording) && (_recordingPath != NULL);
+    return (_recordingState == None) && (_recordingPath != NULL);
 }
 
 - (NSString*) getPreviewFilePath
@@ -89,8 +96,6 @@
         }
     }
 }
-
-
 
 
 #pragma mark - Microphone Capture Setup
@@ -130,7 +135,6 @@
     AVCaptureDeviceDiscoverySession *discoverySession = [AVCaptureDeviceDiscoverySession discoverySessionWithDeviceTypes:@[type]
                                                                                                                mediaType:AVMediaTypeAudio
                                                                                                                 position:AVCaptureDevicePositionUnspecified];
-    
     NSArray *devices = discoverySession.devices;
     for (AVCaptureDevice *device in devices)
     {
@@ -197,46 +201,50 @@
     _microphoneEnabled = enable;
 }
 
-- (void) startRecording
+- (void) prepareRecording
 {
-    if(!_isRecording)
+    if(_recordingState == None)
     {
-        // Register for pause events
-        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(applicationDidEnterBackground:) name:UIApplicationDidEnterBackgroundNotification object:nil];
-        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(captureError:) name:AVCaptureSessionRuntimeErrorNotification object:nil];
-        
-        // Delete if any file exists
+        [self prepareRecordingInternal: ^(BOOL success) {
+        NSLog(@"Prepare for recording finished with status %d", success);
+        }];
+    }
+}
+
+- (void) prepareRecordingInternal :(void(^)(BOOL))callback;
+{
+    [prepareRecordingListeners addObject:callback];
+
+    if([prepareRecordingListeners count] == 1) //Only request once
+    {
+        //1. Delete recording if any exists
         [self discardRecording];
         
-        // Request for microphone if microphone is enabled
+        //2. Check if microphone is required. If so request for it.
         if(_microphoneEnabled)
         {
             AVAudioSession *audioSession = [AVAudioSession sharedInstance];
             [audioSession requestRecordPermission:^(BOOL granted) {
                 if(!granted)
                 {
-                    NSLog(@"User denied microphone permission. Recording without microphone input now.");
-                    UnitySendMessage(kReplayKitNativeGameObject, kRecordingVideoFailed, "MICROPHONE_PERMISSION_UNAVAILABLE");
+                    NSLog(@"User denied microphone permission");
+                    [_listener onReplayKitRecordingVideoFailed: "MICROPHONE_PERMISSION_UNAVAILABLE"];
+                    [self notifyPrepareRecordingListeners: FALSE];
                 }
                 else
                 {
-                    [self startRecordingInternal:granted];
+                    [self setupRecordingHandlersInternal:callback];
                 }
             }];
         }
         else
         {
-            [self startRecordingInternal:FALSE];
+            [self setupRecordingHandlersInternal:callback];
         }
-    }
-    else
-    {
-        //UnitySendMessage(kReplayKitNativeGameObject, kRecordingVideoFailed, "MICROPHONE_PERMISSION_UNAVAILABLE");
-        NSLog(@"Already started recording!");
     }
 }
 
-- (void) startRecordingInternal :(BOOL) isMicrophoneEnabled
+- (void) setupRecordingHandlersInternal :(void(^)(BOOL))callback
 {
     RPScreenRecorder *recorder = [RPScreenRecorder sharedRecorder];
     
@@ -245,88 +253,97 @@
     
     // Set flags
     _initialisedWriter  = FALSE;
-    
-    UIInterfaceOrientation orientation;
-    if (@available(iOS 13.0, *))
-    {
-        orientation = [[[[[UIApplication sharedApplication] windows] firstObject] windowScene] interfaceOrientation];
-    }
-    else
-    {
-        orientation = [[UIApplication sharedApplication] statusBarOrientation];
-    }
-    
+        
     dispatch_async(self.sessionQueue, ^{
         
         // Add capture session if microphone is required
-        if(isMicrophoneEnabled)
+        if(_microphoneEnabled)
         {
             [self createCaptureSession];
             [self.session startRunning];
         }
         
         // Create and setup Asset Writer
-        [self setupAssetWriter : orientation];
-        _initialisedWriter = TRUE;
+        [self setupAssetWriter];
+        NSLog(@"Setting up asset writer finished");
     });
         
     if (@available(iOS 11.0, *))
     {
-        [recorder startCaptureWithHandler:^(CMSampleBufferRef  _Nonnull sampleBuffer, RPSampleBufferType bufferType, NSError * _Nullable error)
-         {
-             if (error != nil)
-             {
-                 NSLog(@"Sample Buffer Type : %d", (int)bufferType);
-                 NSLog(@"Writer Status : %d", (int)_writer.status);
-                 NSLog(@"Error  : %@", error);
-                 return;
-             }
-             
-             if (CMSampleBufferDataIsReady(sampleBuffer))
-             {
-                 if (self.writer.status != AVAssetWriterStatusWriting)
-                     return;
-                 
-                 
-                 if (_writer.status == AVAssetWriterStatusFailed)
-                 {
-                     NSLog(@"Error : Writer status =  AVAssetWriterStatusFailed : %@ %@", _writer.error.localizedFailureReason, _writer.error.localizedRecoverySuggestion);
-                     [self cleanup:TRUE];
-                     return;
-                 }
-                 switch (bufferType)
-                 {
-                     case RPSampleBufferTypeVideo:
-                         
-                         if(!_videoDataStarted && _initialisedWriter)
-                         {
-                             _videoDataStarted = TRUE;
-                             [_writer startSessionAtSourceTime:CMSampleBufferGetPresentationTimeStamp(sampleBuffer)];
-                             UnitySendMessage(kReplayKitNativeGameObject, kVideoRecordingStarted, "true");
-                         }
-                         
-                         if(_video.isReadyForMoreMediaData)
-                         {
-                             [_video appendSampleBuffer:sampleBuffer];
-                         }
-                         break;
-                     case RPSampleBufferTypeAudioApp:
-                         
-                         if(_audio.isReadyForMoreMediaData && _videoDataStarted)
-                         {
-                             [_audio appendSampleBuffer:sampleBuffer];
-                         }
-                         break;
-                     default:
-                         break;
-                 }
-             }
-         } completionHandler:^(NSError * _Nullable error)
+        
+        if(captureHandler == nil)
+        {
+            captureHandler = ^(CMSampleBufferRef  _Nonnull sampleBuffer, RPSampleBufferType bufferType, NSError * _Nullable error)
+            {
+                if(self.writer == nil)
+                    return;
+                
+                if(!_initialisedWriter && _recordingState == StartedRecording)
+                {
+                    _initialisedWriter = TRUE;
+                    dispatch_async(self.sessionQueue, ^{
+                        [self.writer startWriting];
+                    });
+                }
+                
+                if (error != nil)
+                {
+                    NSLog(@"Sample Buffer Type : %d", (int)bufferType);
+                    NSLog(@"Writer Status : %d", (int)_writer.status);
+                    NSLog(@"Error  : %@", error);
+                    return;
+                }
+                
+                if (CMSampleBufferDataIsReady(sampleBuffer))
+                {
+                    if (self.writer.status != AVAssetWriterStatusWriting)
+                        return;
+                    
+                    
+                    if (_writer.status == AVAssetWriterStatusFailed)
+                    {
+                        NSLog(@"Error : Writer status =  AVAssetWriterStatusFailed : %@ %@", _writer.error.localizedFailureReason, _writer.error.localizedRecoverySuggestion);
+                        [self cleanup:TRUE];
+                        return;
+                    }
+                    switch (bufferType)
+                    {
+                        case RPSampleBufferTypeVideo:
+                            
+                            if(!_videoDataStarted && _initialisedWriter)
+                            {
+                                _videoDataStarted = TRUE;
+                                [_writer startSessionAtSourceTime:CMSampleBufferGetPresentationTimeStamp(sampleBuffer)];
+                                [_listener onReplayKitRecordingStarted :TRUE];
+                            }
+                            
+                            if(_video.isReadyForMoreMediaData)
+                            {
+                                [_video appendSampleBuffer:sampleBuffer];
+                            }
+                            break;
+                        case RPSampleBufferTypeAudioApp:
+                            
+                            if(_audio.isReadyForMoreMediaData && _videoDataStarted)
+                            {
+                                [_audio appendSampleBuffer:sampleBuffer];
+                            }
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            };
+        }
+        
+        
+        [recorder startCaptureWithHandler:captureHandler completionHandler:^(NSError * _Nullable error)
          {
              if(error == nil)
              {
                  NSLog(@"Screen capturing successfully started!");
-                 _isRecording  = TRUE;
+                  _recordingState = ReadyForRecording;
+                  [self notifyPrepareRecordingListeners: TRUE];
              }
              else
              {
@@ -334,7 +351,9 @@
                  [self cleanup : TRUE];
                  
                  const char* errorInfo = (error.code == RPRecordingErrorUserDeclined) ? "SCREEN_RECORDING_PERMISSION_UNAVAILABLE" : "START_RECORDING_FAILED";
-                 UnitySendMessage(kReplayKitNativeGameObject, kRecordingVideoFailed, errorInfo);
+                 [_listener onReplayKitRecordingVideoFailed: errorInfo];
+                 
+                 [self notifyPrepareRecordingListeners: FALSE];
              }
              
          }];
@@ -343,14 +362,60 @@
     {
         // Fallback on earlier versions
         NSLog(@"[ReplayKit] : This plugin supports only from iOS 11 devices");
-        UnitySendMessage(kReplayKitNativeGameObject, kRecordingVideoFailed, "API_UNAVAILABLE");
+        [_listener onReplayKitRecordingVideoFailed: "API_UNAVAILABLE"];
     }
+}
+
+- (void) notifyPrepareRecordingListeners :(BOOL) status
+{
+    for (void (^ callback)(BOOL status) in prepareRecordingListeners) {
+        if(callback != nil)
+        {
+            callback(status);
+        }
+    }
+    
+    [prepareRecordingListeners removeAllObjects];
+}
+
+
+- (void) startRecording
+{
+    if(_recordingState == None)
+    {
+        [self prepareRecordingInternal: ^(BOOL success) {
+            if(success)
+            {
+                [self startRecordingInternal];
+            }
+            else
+            {
+                NSLog(@"Failed preparing for recording");
+            }
+        }];
+    }
+    else if(_recordingState == StartedRecording)
+    {
+        NSLog(@"Already started recording!");
+    }
+    else
+    {
+        [self startRecordingInternal];
+    }
+}
+- (void) startRecordingInternal
+{
+    [self setMainWindow];
+        // Register for pause events
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(applicationDidEnterBackground:) name:UIApplicationDidEnterBackgroundNotification object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(captureError:) name:AVCaptureSessionRuntimeErrorNotification object:nil];
+    _recordingState = StartedRecording;
 }
 
 
 - (void) stopRecording
 {
-    if(_isRecording)
+    if(_recordingState == StartedRecording)
     {
         __weak NSString* weakRecordingPath = _recordingPath;
 
@@ -361,11 +426,11 @@
                     if(error != NULL)
                     {
                         NSLog(@"Failed to stop capture : %@ ", error);
-                        UnitySendMessage(kReplayKitNativeGameObject, kRecordingVideoFailed, "UNKNOWN");
+                        [_listener onReplayKitRecordingVideoFailed: "UNKNOWN"];
                     }
                     else
                     {
-                        UnitySendMessage(kReplayKitNativeGameObject, kVideoRecordingStopped, "true");
+                        [_listener onReplayKitRecordingStopped :TRUE];
                     }
                     
                     [_video markAsFinished];
@@ -374,7 +439,7 @@
                     if(_microphoneEnabled)
                         [_mic markAsFinished];
                     
-                    if(_writer.status == AVAssetWriterStatusWriting)
+                    if(_writer != nil && (_writer.status == AVAssetWriterStatusWriting))
                     {
                         [_writer finishWritingWithCompletionHandler:^{
                             NSLog(@"Finished stopping recording!");
@@ -386,7 +451,7 @@
                                 
                                 if(error == NULL)
                                 {
-                                    UnitySendMessage(kReplayKitNativeGameObject, kRecordingVideoFailed, "UNKNOWN"); //"Failed stopping recording with status : AVAssetWriterStatusFailed"
+                                     [_listener onReplayKitRecordingVideoFailed: "UNKNOWN"];//"Failed stopping recording with status : AVAssetWriterStatusFailed"
                                 }
                             }
                             else
@@ -394,12 +459,12 @@
                                 long fileSize = [[[NSFileManager defaultManager] attributesOfItemAtPath:weakRecordingPath error:nil] fileSize];
                                 if(fileSize > 0)
                                 {
-                                    UnitySendMessage(kReplayKitNativeGameObject, kRecordingVideoAvailable, "true");
+                                    [_listener onReplayKitRecordingVideoAvailable :TRUE];
                                 }
                                 else
                                 {
                                     NSLog(@"Recorded file size is empty!");
-                                    UnitySendMessage(kReplayKitNativeGameObject, kRecordingVideoFailed, "UNKNOWN");
+                                    [_listener onReplayKitRecordingVideoFailed: "UNKNOWN"];
                                 }
                             }
                             _videoDataStarted   = FALSE;
@@ -410,7 +475,7 @@
         } else {
             // Fallback on earlier versions
             NSLog(@"[ReplayKit] : This plugin supports only from iOS 11 devices");
-            UnitySendMessage(kReplayKitNativeGameObject, kRecordingVideoFailed, "API_UNAVAILABLE");
+            [_listener onReplayKitRecordingVideoFailed: "API_UNAVAILABLE"];
         }
     }
     
@@ -490,12 +555,17 @@
 
 - (void) cleanup :(BOOL) writeFailure
 {
-    _isRecording        = FALSE;
+    _recordingState = None;
+    self.writer = NULL;
     
     if(writeFailure)
     {
         _recordingPath = NULL;
     }
+    
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [self resetMainWindow];
+    });
 }
 
 - (void) checkVideoPlayerStatus
@@ -518,7 +588,7 @@
 }
 
 
-- (void) setupAssetWriter : (UIInterfaceOrientation) orientation
+- (void) setupAssetWriter
 {
     NSError *writerError;
     NSURL *url = [self recordingURL];
@@ -569,8 +639,7 @@
     self.audio.expectsMediaDataInRealTime   = YES;
 
     self.video.transform = CGAffineTransformIdentity;
-    //self.video.transform = [self assetWriterVideoTransform: orientation];
-    NSLog(@"naturalSize %@", NSStringFromCGSize(self.video.naturalSize));  
+    NSLog(@"naturalSize %@", NSStringFromCGSize(self.video.naturalSize));
     
     if(_microphoneEnabled)
         self.mic.expectsMediaDataInRealTime     = YES;
@@ -581,9 +650,6 @@
         [self.writer addInput:self.mic];
     
     [self.writer addInput:self.audio];
-
-    BOOL isWriting = [_writer startWriting];
-    NSLog(@"Is Writing %d",(int)isWriting);
 }
 
 - (CGAffineTransform)assetWriterVideoTransform:(UIInterfaceOrientation) orientation
@@ -634,7 +700,7 @@
 {
     if(path == NULL)
     {
-        UnitySendMessage(kReplayKitNativeGameObject, kSavingToGalleryFinished, "PREVIEW_UNAVAILABLE");
+        [_listener onReplayKitSaveToGalleryFinished :"PREVIEW_UNAVAILABLE"];
         return;
     }
     
@@ -655,19 +721,16 @@
                         }
                         else
                         {
-                            UnitySendMessage(kReplayKitNativeGameObject, kSavingToGalleryFinished, "");
+                            [_listener onReplayKitSaveToGalleryFinished :""];
                         }
                     }];
                     break;
                 }
                 case PHAuthorizationStatusRestricted:
-                {
-                    UnitySendMessage(kReplayKitNativeGameObject, kSavingToGalleryFinished, "STORAGE_PERMISSION_UNAVAILABLE");
-                    break;
-                }
                 case PHAuthorizationStatusDenied:
                 {
-                    UnitySendMessage(kReplayKitNativeGameObject, kSavingToGalleryFinished, "STORAGE_PERMISSION_UNAVAILABLE");
+                    [_listener onReplayKitSaveToGalleryFinished :"STORAGE_PERMISSION_UNAVAILABLE"];
+
                     break;
                 }
                 default:
@@ -688,7 +751,8 @@
         long fileSize = [[[NSFileManager defaultManager] attributesOfItemAtPath:path error:nil] fileSize];
         NSLog(@"Unable to save video to camera roll! : %ld", fileSize);
         
-        UnitySendMessage(kReplayKitNativeGameObject, kSavingToGalleryFinished, "UNKNOWN");
+        [_listener onReplayKitSaveToGalleryFinished :"UNKNOWN"];
+        
     }
 }
 
@@ -739,7 +803,7 @@
 - (void)savePreviewFinished:(NSString *)videoPath didFinishSavingWithError:(NSError *)error contextInfo:(void *)contextInfo
 {
     NSLog(@"Finished Saving to Gallery! [Error : %@]", error);
-    UnitySendMessage(kReplayKitNativeGameObject, kSavingToGalleryFinished, error == NULL ? "" : "UNKNOWN");
+    [_listener onReplayKitSaveToGalleryFinished :error == NULL ? "" : "UNKNOWN"];
 }
 
 #pragma mark - UI Overlay
@@ -817,11 +881,11 @@
 {
     if(sender.selected)
     {
-        UnitySendMessage(kReplayKitNativeGameObject,kRecordingUIStopAction, "");
+        [_listener onReplayKitRecordingUiStopAction: ""];
     }
     else
     {
-        UnitySendMessage(kReplayKitNativeGameObject, kRecordingUIStartAction, "");
+        [_listener onReplayKitRecordingUiStartAction: ""];
     }
     
     sender.selected = !sender.selected;
@@ -837,6 +901,49 @@
 - (void)orientationChanged:(NSNotification *)notification
 {
     [self setViewPosition:_uiButton inParentFrame:[self.overlayWindow frame]];
+}
+
+- (void) setMainWindow
+{
+    UIWindow* window = UnityGetMainWindow();
+    _cachedMainWindow = [UIApplication sharedApplication].delegate.window;
+    [[[UIApplication sharedApplication] delegate] setWindow:window];
+}
+
+- (void) resetMainWindow
+{
+    if(_cachedMainWindow != nil)
+        [[[UIApplication sharedApplication] delegate] setWindow:_cachedMainWindow];
+}
+
+#pragma mark IReplayKitListener Implementation
+
+- (void)onReplayKitRecordingStarted: (BOOL) status {
+    UnitySendMessage(kReplayKitNativeGameObject, kVideoRecordingStarted, status ? "true" : "false");
+}
+
+- (void)onReplayKitRecordingStopped: (BOOL) status {
+    UnitySendMessage(kReplayKitNativeGameObject, kVideoRecordingStopped, status ? "true" : "false");
+}
+
+- (void)onReplayKitRecordingUiStartAction: (const char*) error {
+    UnitySendMessage(kReplayKitNativeGameObject, kRecordingUIStartAction, error);
+}
+
+- (void)onReplayKitRecordingUiStopAction: (const char*) error {
+    UnitySendMessage(kReplayKitNativeGameObject, kRecordingUIStopAction, error);
+}
+
+- (void)onReplayKitRecordingVideoAvailable: (BOOL) status {
+    UnitySendMessage(kReplayKitNativeGameObject, kRecordingVideoAvailable, status ? "true" : "false");
+}
+
+- (void)onReplayKitRecordingVideoFailed: (const char*) error {
+    UnitySendMessage(kReplayKitNativeGameObject, kRecordingVideoFailed, error);
+}
+
+- (void)onReplayKitSaveToGalleryFinished: (const char*) error {
+    UnitySendMessage(kReplayKitNativeGameObject, kSavingToGalleryFinished, error);
 }
 
 @end

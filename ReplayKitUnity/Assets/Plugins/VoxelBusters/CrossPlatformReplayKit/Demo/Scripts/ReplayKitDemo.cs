@@ -10,7 +10,7 @@ namespace VoxelBusters.Demos.ReplayKit
         #region Fields
 
         [SerializeField]
-        private Text m_statusText;
+        private Text m_statusText = null;
 
         #endregion
 
@@ -104,8 +104,14 @@ namespace VoxelBusters.Demos.ReplayKit
             ReplayKitManager.SetMicrophoneStatus(true);
         }
 
+        public void PrepareRecording()
+        {
+            ReplayKitManager.PrepareRecording();
+        }
+
         public void StartRecording()
         {
+            ReplayKitManager.PrepareRecording();
             ReplayKitManager.StartRecording();
         }
 

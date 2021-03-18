@@ -8,10 +8,10 @@ namespace VoxelBusters.ReplayKit.Common.Utility
 		#region Properties
 
 		[SerializeField]
-		private string 			m_URLString;
+		private string 			m_URLString = null;
 
 		[SerializeField]
-		private MeshRenderer 	m_renderer;
+		private MeshRenderer 	m_renderer = null;
 
 		#endregion
 

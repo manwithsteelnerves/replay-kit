@@ -13,7 +13,6 @@ namespace VoxelBusters.ReplayKit
 
         private static ReplayKitDelegates.OnRecordingPreviewAvailable m_onRecordingPreviewAvailable;
 
-
         #endregion
 
         #region Events
@@ -39,7 +38,7 @@ namespace VoxelBusters.ReplayKit
                 ReplayKitInternal.Instance.DidRecordingStateChangeEvent     += OnDidRecordingStateChange;
 				ReplayKitInternal.Instance.DidRecordingUIActionChangeEvent  += OnDidRecordingUIActionChange;
 
-				ReplayKitInternal.Instance.Initialise();
+                ReplayKitInternal.Instance.Initialise();
             }
             else
             {
@@ -79,6 +78,11 @@ namespace VoxelBusters.ReplayKit
         {
             SetMicrophoneStatus(enableMicrophone);
             ReplayKitInternal.Instance.StartRecording();
+        }
+
+        public static void PrepareRecording()
+        {
+            ReplayKitInternal.Instance.PrepareRecording();
         }
 
         public static void StartRecording()
@@ -187,7 +191,7 @@ namespace VoxelBusters.ReplayKit
 			}
 		}
 
-		#endregion
+        #endregion
 
-	}
+    }
 }

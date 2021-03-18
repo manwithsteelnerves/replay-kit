@@ -6,6 +6,8 @@ public interface IRecordingListener
 
     void onInitialiseFailed(String message);
 
+    void onPrepareRecordingSuccess();
+
     void onRecordingStarted();
 
     void onRecordingStopped();

@@ -8,9 +8,9 @@ namespace VoxelBusters.Demos.ReplayKit
     public class ColorChange : MonoBehaviour
     {
         [SerializeField]
-        private Image m_target;
+        private Image m_target = null;
 
-        private float m_currentHue;
+        private float m_currentHue = 0.0f;
 
         private void Update()
         {

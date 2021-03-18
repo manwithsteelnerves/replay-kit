@@ -128,8 +128,6 @@ namespace VoxelBusters.ReplayKit
             });
         }
 
-
-
         #endregion
 
         #region Private methods

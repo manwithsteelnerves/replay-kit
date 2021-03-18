@@ -77,6 +77,11 @@ public class UnityReplayKitListener implements IReplayKitListener
         SendMessage("OnReplayKitPreviewSaveFailed", error);
     }
 
+    @Override
+    public void onPrepareRecordingSuccess() {
+        SendMessage("OnPrepareRecordingSuccess", "");
+    }
+
     private void SendMessage(String method, String message)
     {
         Log.d(TAG, "[Method : " + method + "]" + " [Message : " + message + "]");

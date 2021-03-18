@@ -8,7 +8,7 @@ namespace VoxelBusters.ReplayKit.Internal
 {
     public class ReplayKitIOSCustomRecorder : ReplayKitIOS
     {
-        #region INativeService implementation
+#region INativeService implementation
 
         public override bool IsRecordingAPIAvailable()
         {
@@ -23,6 +23,11 @@ namespace VoxelBusters.ReplayKit.Internal
         public override bool IsPreviewAvailable()
         {
             return replaykit_isPreviewAvailable();
+        }
+
+        public override void PrepareRecording()
+        {
+            replaykit_prepareRecording();
         }
         
         public override void StartRecording()
@@ -63,7 +68,6 @@ namespace VoxelBusters.ReplayKit.Internal
                 Debug.LogError("No preview recording available for saving!");
                 return;
             }
-
         }
 
         public override void SharePreview(string text = null, string subject = null)

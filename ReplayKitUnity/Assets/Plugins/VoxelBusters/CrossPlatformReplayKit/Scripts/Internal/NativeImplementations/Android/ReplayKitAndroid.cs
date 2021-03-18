@@ -77,6 +77,11 @@ namespace VoxelBusters.ReplayKit.Internal
             Plugin.Call(Native.Methods.SET_RECORDING_UI_VISIBILITY, show);
         }
 
+        public void PrepareRecording()
+        {
+            Plugin.Call(Native.Methods.PREPARE_RECORDING);
+        }
+
         public void StartRecording()
         {
             if (!IsRecording())

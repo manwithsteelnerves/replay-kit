@@ -12,7 +12,10 @@ namespace VoxelBusters.ReplayKit.Internal
         protected INativeCallbackListener m_listener = null;
         protected bool m_isMicrophoneEnabeld = false;
 
-        #region Native Methods
+#region Native Methods
+
+        [DllImport("__Internal")]
+        protected static extern void replaykit_prepareRecording();
 
         [DllImport("__Internal")]
         protected static extern void replaykit_startRecording();
@@ -50,8 +53,7 @@ namespace VoxelBusters.ReplayKit.Internal
         [DllImport("__Internal")]
         protected static extern void replaykit_setMicrophoneStatus(bool isEnabled);
 
-
-        #endregion
+#endregion
 
 #region INativeService implementation
 
@@ -65,6 +67,7 @@ namespace VoxelBusters.ReplayKit.Internal
         public abstract bool IsRecordingAPIAvailable();
         public abstract bool IsRecording();
         public abstract bool IsPreviewAvailable();
+        public abstract void PrepareRecording();
         public abstract void StartRecording();
         public abstract void StopRecording();
         public abstract bool Preview();
@@ -73,7 +76,6 @@ namespace VoxelBusters.ReplayKit.Internal
         public abstract void SavePreview(string filename = null);
         public abstract void SharePreview(string text = null, string subject = null);
         public abstract void SetRecordingUIVisibility(bool visible);
-
 
         public virtual void SetMicrophoneStatus(bool enable)
         {
@@ -85,7 +87,7 @@ namespace VoxelBusters.ReplayKit.Internal
             return false;
         }
 
-        #endregion
+#endregion
     }
 }
 #endif

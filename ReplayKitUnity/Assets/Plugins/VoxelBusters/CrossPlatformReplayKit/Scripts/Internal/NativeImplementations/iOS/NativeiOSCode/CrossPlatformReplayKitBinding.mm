@@ -68,6 +68,11 @@ void replaykit_setMicrophoneStatus(bool enable)
 
 }
 
+void replaykit_prepareRecording()
+{
+    [[CrossPlatformReplayKitHandler sharedInstance] prepareRecording];
+}
+
 void replaykit_startRecording ()
 {
  [[CrossPlatformReplayKitHandler sharedInstance] startRecording];
@@ -99,3 +104,5 @@ void replaykit_sharePreview(const char* text, const char* subject)
 {
     [[CrossPlatformReplayKitHandler sharedInstance] sharePreview];		
 }
+
+

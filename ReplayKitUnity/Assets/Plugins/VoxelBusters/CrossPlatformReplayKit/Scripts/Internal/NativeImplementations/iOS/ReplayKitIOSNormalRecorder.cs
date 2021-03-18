@@ -23,6 +23,11 @@ namespace VoxelBusters.ReplayKit.Internal
             return !string.IsNullOrEmpty(m_cachedFilePath);   
         }
 
+        public override void PrepareRecording()
+        {
+            replaykit_prepareRecording();
+        }
+
         public override void StartRecording()
         {
             if (IsPreviewAvailable())
@@ -94,7 +99,6 @@ namespace VoxelBusters.ReplayKit.Internal
         {
             replaykit_setRecordingUIVisibility(visible);
         }
-
 
         private IEnumerator CheckVideoAvailable(bool status)
         {
