@@ -136,9 +136,7 @@ namespace VoxelBusters.ReplayKit
 			if (instance != this)
                 return;
 
-#if (UNITY_ANDROID && !UNITY_EDITOR)
-			m_service = this.gameObject.AddComponent<ReplayKitAndroid>();
-#elif (UNITY_IOS && !UNITY_EDITOR)
+#if (UNITY_IOS && !UNITY_EDITOR)
             /*if(UnityShouldAutorotate() == 1)
             {
                 m_service = this.gameObject.AddComponent<ReplayKitIOSNormalRecorder>();
@@ -148,7 +146,7 @@ namespace VoxelBusters.ReplayKit
                 m_service = this.gameObject.AddComponent<ReplayKitIOSCustomRecorder>();
             }
 #else
-			m_service = this.gameObject.AddComponent<ReplayKitDefaultPlatform>();
+            m_service = this.gameObject.AddComponent<ReplayKitDefaultPlatform>();
 #endif
         }
 

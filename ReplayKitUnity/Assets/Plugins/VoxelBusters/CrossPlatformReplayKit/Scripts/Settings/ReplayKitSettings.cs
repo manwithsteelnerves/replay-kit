@@ -23,7 +23,7 @@ namespace VoxelBusters.ReplayKit.Internal
         #region Constants
 
         // Product info
-        private const string kProductName = "Replay Kit";
+        private const string kProductName = "Replay Kit (Free Version with iOS only)";
         private const string kProductVersion = "1.6";
 
         // Pref key
@@ -40,11 +40,13 @@ namespace VoxelBusters.ReplayKit.Internal
         //[SerializeField]
         [Header("Platform Specific Settings")]
         private iOSSettings m_iOS = new iOSSettings();
-        [SerializeField]
+
+        //[SerializeField]
         private AndroidSettings m_android = new AndroidSettings();
 
         [SerializeField]
         [Header("Common Settings")]
+        [Header("Upgrade to full version for Android platform support")]
         private bool m_usesMicrophone = true;
 
         #endregion

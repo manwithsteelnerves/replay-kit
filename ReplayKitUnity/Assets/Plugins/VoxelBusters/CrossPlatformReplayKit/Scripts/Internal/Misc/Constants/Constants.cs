@@ -45,7 +45,7 @@ namespace VoxelBusters.ReplayKit.Internal
 		#region Asset Store Constants
 
 		public const string	kFullVersionProductURL				= "http://u3d.as/1nN3";
-        public const string kProductURL                         = kFullVersionProductURL;
+		public const string kFreeVersionProductURL				= "http://u3d.as/2rkC";
 
 		#endregion
 	}

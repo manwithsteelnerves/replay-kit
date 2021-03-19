@@ -33,7 +33,8 @@ namespace VoxelBusters.ReplayKit.Internal
 
 		// GUI contents
 #pragma warning disable
-        private 	GUIContent				m_supportContent			= new GUIContent("Support",	"Houston, we have a problem!");
+		private		GUIContent				m_upgradeContent			= new GUIContent("Upgrade", "Upgrade to full version");
+		private 	GUIContent				m_supportContent			= new GUIContent("Support",	"Houston, we have a problem!");
 		private 	GUIContent				m_tutotialsContent			= new GUIContent("Tutorials", 		"Read our blog posts about product features and usage");
 		private		GUIContent				m_writeReviewContent		= new GUIContent("Review", 			"Share your experience with others");
 		private 	GUIContent				m_subscribeContent			= new GUIContent("Subscribe", 		"Stay updated regarding bug fixes and releases");
@@ -109,16 +110,17 @@ namespace VoxelBusters.ReplayKit.Internal
 		{
 			GUILayout.BeginHorizontal();
 			{
+				if (GUILayout.Button(m_upgradeContent, Constants.kButtonLeftStyle))
+					Application.OpenURL(Constants.kFullVersionProductURL);
 
-				if (GUILayout.Button(m_tutotialsContent, Constants.kButtonLeftStyle))
+				if (GUILayout.Button(m_tutotialsContent, Constants.kButtonMidStyle))
 					Application.OpenURL(kTutorialURL);
 
 				if (GUILayout.Button(m_supportContent, Constants.kButtonMidStyle))
 					Application.OpenURL(kSupportURL);
-				
 
 				if (GUILayout.Button(m_writeReviewContent, Constants.kButtonMidStyle))
-					Application.OpenURL(Constants.kProductURL);
+					Application.OpenURL(Constants.kFreeVersionProductURL);
 
 				if (GUILayout.Button(m_subscribeContent, Constants.kButtonMidStyle))
 					Application.OpenURL(kSubscribePageURL);

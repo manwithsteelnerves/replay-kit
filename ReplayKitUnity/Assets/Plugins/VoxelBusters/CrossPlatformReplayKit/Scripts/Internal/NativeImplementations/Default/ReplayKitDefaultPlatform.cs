@@ -78,17 +78,13 @@ namespace VoxelBusters.ReplayKit.Internal
 
         public bool Preview()
         {
-#if UNITY_EDITOR
-            if(m_isPreviewAvailable)
+            if (m_isPreviewAvailable)
             {
                 Application.OpenURL(m_previewVideoFile);
                 return true;
             }
             else
-#endif
-            {
                 return false;
-            }
         }
 
         public bool Discard()
