@@ -127,7 +127,9 @@ public class ReplayKitHandler implements IRecordingListener
 
     private void prepareRecordingInternal(final IPrepareRecordingListener listener)
     {
-        if(prepareListeners.size() == 0)
+        prepareListeners.add(listener);
+
+        if(prepareListeners.size() == 1)
         {
 
             final boolean isMicEnabled = mMicrophoneEnabled;
@@ -159,8 +161,6 @@ public class ReplayKitHandler implements IRecordingListener
                 }
             });
         }
-
-        prepareListeners.add(listener);
     }
 
     public void startRecording(final int preferredQuality, final float bitRateFactor)
@@ -188,6 +188,7 @@ public class ReplayKitHandler implements IRecordingListener
         prepareRecordingInternal(new IPrepareRecordingListener() {
             @Override
             public void onPrepareSuccess() {
+                Log.d(TAG, "[Start Recording] onPrepareSuccess");
                 startRecordingRequestProcessing = false;
                 startRecordingInternal(isMicEnabled, preferredQuality, bitRateFactor, recordingServiceMessage);
             }
@@ -203,6 +204,7 @@ public class ReplayKitHandler implements IRecordingListener
 
     private void notifyPrepareRecordingListeners(String error)
     {
+        Log.d(TAG, "Notifying prepare recording listeners..." + error);
         if(prepareListeners.size() > 0)
         {
             for (IPrepareRecordingListener each : prepareListeners)

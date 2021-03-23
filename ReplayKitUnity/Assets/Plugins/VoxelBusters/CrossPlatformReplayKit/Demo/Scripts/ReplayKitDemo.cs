@@ -111,7 +111,6 @@ namespace VoxelBusters.Demos.ReplayKit
 
         public void StartRecording()
         {
-            ReplayKitManager.PrepareRecording();
             ReplayKitManager.StartRecording();
         }
 
