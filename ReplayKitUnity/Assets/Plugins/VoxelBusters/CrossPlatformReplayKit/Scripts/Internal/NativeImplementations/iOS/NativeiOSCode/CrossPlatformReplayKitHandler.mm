@@ -784,6 +784,9 @@ NSMutableArray *prepareRecordingListeners = [NSMutableArray new];
             if (UI_USER_INTERFACE_IDIOM() != UIUserInterfaceIdiomPhone) {
                 controller.modalPresentationStyle = UIModalPresentationPopover;
                 controller.popoverPresentationController.sourceView = vc.view;
+                CGRect  viewFrame   = [UnityGetGLView() frame];
+                CGPoint position  = CGPointMake(CGRectGetMidX(viewFrame), CGRectGetMidY(viewFrame));
+                controller.popoverPresentationController.sourceRect =  CGRectMake(position.x, position.y, 1, 1);
             }else {
                 controller.modalPresentationStyle = UIModalPresentationFullScreen;
             }

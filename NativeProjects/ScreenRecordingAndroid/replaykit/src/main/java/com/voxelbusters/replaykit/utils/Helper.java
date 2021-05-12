@@ -68,7 +68,19 @@ public class Helper
         WindowManager wm      = (WindowManager) context.getSystemService(Context.WINDOW_SERVICE);
         Display       display = wm.getDefaultDisplay();
         Point         size    = new Point();
-        display.getRealSize(size);
+        /*display.getRealSize(size);
+        return size;*/
+
+        DisplayMetrics realMetrics = new DisplayMetrics();
+        display.getRealMetrics(realMetrics);
+        size.x = realMetrics.widthPixels;
+        size.y = realMetrics.heightPixels;
+
+        Point size1  = new Point();
+        display.getRealSize(size1);
+
+        Log.d("SIZE Real", size1.x + " " + size1.y);
+        Log.d("SIZE Metrics", size.x + " " + size.y);
         return size;
     }
 
