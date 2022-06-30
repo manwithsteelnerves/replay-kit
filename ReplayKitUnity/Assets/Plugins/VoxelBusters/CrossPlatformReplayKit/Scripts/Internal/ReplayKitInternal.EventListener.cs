@@ -10,10 +10,11 @@ namespace VoxelBusters.ReplayKit
     {
         #region Events
 
-        public  event ReplayKitDelegates.InitialiseCallback                 DidInitialiseEvent;
-        public  event ReplayKitDelegates.RecordingStateChangedCallback      DidRecordingStateChangeEvent;
-        public event ReplayKitDelegates.RecordingUIActionChangedCallback    DidRecordingUIActionChangeEvent;
-        private event ReplayKitDelegates.PreviewStateChangedCallback        DidPreviewStateChangeEvent; // For future updates, we provide preview states. So currently making it private
+        public  event ReplayKitDelegates.InitialiseCallback                         DidInitialiseEvent;
+        public  event ReplayKitDelegates.PrepareRecordingStateChangedCallback       DidPrepareRecordingStateChangeEvent;
+        public  event ReplayKitDelegates.RecordingStateChangedCallback              DidRecordingStateChangeEvent;
+        public  event ReplayKitDelegates.RecordingUIActionChangedCallback           DidRecordingUIActionChangeEvent;
+        private event ReplayKitDelegates.PreviewStateChangedCallback                DidPreviewStateChangeEvent; // For future updates, we provide preview states. So currently making it private
 
         #endregion
 
@@ -36,14 +37,41 @@ namespace VoxelBusters.ReplayKit
             });
         }
 
-        public void OnRecordingStarted ()
-		{
+        public void OnRecordingStarted()
+        {
 
             Dispatch(() =>
             {
                 DidRecordingStateChangeEvent?.Invoke(ReplayKitRecordingState.Started, string.Empty);
             });
-		}
+        }
+
+        public void OnPrepareRecordingStarted()
+        {
+
+            Dispatch(() =>
+            {
+                DidPrepareRecordingStateChangeEvent?.Invoke(ReplayKitPrepareRecordingState.Started, string.Empty);
+            });
+        }
+
+        public void OnPrepareRecordingFinished()
+        {
+
+            Dispatch(() =>
+            {
+                DidPrepareRecordingStateChangeEvent?.Invoke(ReplayKitPrepareRecordingState.Finished, string.Empty);
+            });
+        }
+
+        public void OnPrepareRecordingFailed(string message)
+        {
+
+            Dispatch(() =>
+            {
+                DidPrepareRecordingStateChangeEvent?.Invoke(ReplayKitPrepareRecordingState.Failed, message);
+            });
+        }
 
         public void OnRecordingStopped()
         {

@@ -60,6 +60,8 @@ namespace VoxelBusters.ReplayKit.Internal
         public void PrepareRecording()
         {
             Debug.Log("Preparing for recording...");
+            m_listener.OnPrepareRecordingStarted();
+            m_listener.OnPrepareRecordingFinished();
         }
 
         public void StartRecording()

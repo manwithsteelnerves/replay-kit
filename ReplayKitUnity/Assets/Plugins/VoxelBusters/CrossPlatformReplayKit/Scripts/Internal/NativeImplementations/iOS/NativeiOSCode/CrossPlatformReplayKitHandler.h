@@ -14,6 +14,9 @@
 
 -(void) onReplayKitRecordingStarted:(BOOL) status;
 -(void) onReplayKitRecordingStopped:(BOOL) status;
+-(void) onReplayKitPrepareRecordingStarted: (BOOL) status;
+-(void) onReplayKitPrepareRecordingFinished: (BOOL) status;
+-(void) onReplayKitPrepareRecordingFailed:(const char*) error;
 -(void) onReplayKitRecordingVideoAvailable:(BOOL) status;
 -(void) onReplayKitRecordingVideoFailed:(const char*) error;
 -(void) onReplayKitRecordingUiStartAction:(const char*) error;

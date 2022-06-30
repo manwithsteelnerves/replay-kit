@@ -59,11 +59,22 @@ public class ReplayKitHandler implements IRecordingListener
     private ArrayList<IPrepareRecordingListener> prepareListeners = new ArrayList();
     private boolean startRecordingRequestProcessing;
 
+    public static ReplayKitHandler getInstance(Context context)
+    {
+        if (INSTANCE == null)
+        {
+            INSTANCE = new ReplayKitHandler(context);
+        }
+
+        return INSTANCE;
+    }
+
+    //Optional - Remove this
     public static ReplayKitHandler getInstance()
     {
         if (INSTANCE == null)
         {
-            INSTANCE = new ReplayKitHandler();
+            INSTANCE = new ReplayKitHandler(UnityPlayer.currentActivity);
         }
 
         return INSTANCE;
@@ -75,10 +86,9 @@ public class ReplayKitHandler implements IRecordingListener
     }
 
     // Make constructor private for making singleton interface
-    private ReplayKitHandler()
+    private ReplayKitHandler(Context context)
     {
-        mContext = UnityPlayer.currentActivity;
-        //mContext = MainActivity.INSTANCE;
+        mContext = context;
         setListener(new UnityReplayKitListener());//Setting unity listener by default
         screenRecorderController = new ScreenRecorderController(mContext, this);
     }
@@ -481,6 +491,16 @@ public class ReplayKitHandler implements IRecordingListener
         if (mListener != null)
         {
             mListener.onPrepareRecordingSuccess();
+        }
+    }
+
+    @Override
+    public void onPrepareRecordingFailed(String error) {
+        Log.d("ReplayKitHandler", "On prepare recording failed : " + error);
+
+        if (mListener != null)
+        {
+            mListener.onPrepareRecordingFailed(error);
         }
     }
 

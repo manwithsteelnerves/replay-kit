@@ -79,7 +79,12 @@ public class UnityReplayKitListener implements IReplayKitListener
 
     @Override
     public void onPrepareRecordingSuccess() {
-        SendMessage("OnPrepareRecordingSuccess", "");
+        SendMessage("OnReplayKitPrepareRecordingFinished", "");
+    }
+
+    @Override
+    public void onPrepareRecordingFailed(String error) {
+        SendMessage("OnReplayKitPrepareRecordingFailed", error);
     }
 
     private void SendMessage(String method, String message)

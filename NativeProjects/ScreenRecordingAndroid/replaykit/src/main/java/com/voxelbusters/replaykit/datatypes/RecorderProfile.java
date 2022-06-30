@@ -38,13 +38,22 @@ public class RecorderProfile
     public int videoFrameRate;
     public int videoBitRate;
 
-    static
+    /*static
     {
         bitRateMapping.put(CamcorderProfile.QUALITY_HIGH, new Range<Integer>(4 * 1000 * 1000, 8 * 1000 * 1000));
         bitRateMapping.put(CamcorderProfile.QUALITY_1080P, new Range<Integer>(4 * 1000 * 1000, 8 * 1000 * 1000));
         bitRateMapping.put(CamcorderProfile.QUALITY_720P, new Range<Integer>(1500 * 1000, 4 * 1000 * 1000));
         bitRateMapping.put(CamcorderProfile.QUALITY_480P, new Range<Integer>(1200 * 1000, 1500 * 1000));
         bitRateMapping.put(CamcorderProfile.QUALITY_LOW, new Range<Integer>(400 * 1000, 1000 * 1000));
+    }*/
+
+    static
+    {
+        bitRateMapping.put(CamcorderProfile.QUALITY_HIGH, new Range<Integer>(4000 * 1000, 8000 * 1000));
+        bitRateMapping.put(CamcorderProfile.QUALITY_1080P, new Range<Integer>(4000 * 1000, 8000 * 1000));
+        bitRateMapping.put(CamcorderProfile.QUALITY_720P, new Range<Integer>(1000 * 1000, 4000 * 1000));
+        bitRateMapping.put(CamcorderProfile.QUALITY_480P, new Range<Integer>(400 * 1000, 1200 * 1000));
+        bitRateMapping.put(CamcorderProfile.QUALITY_LOW, new Range<Integer>(100 * 1000, 400 * 1000));
     }
 
     public static RecorderProfile getRecorderProfile(Context context, VideoQualityType preferredQuality, float bitRateFactor)
@@ -73,7 +82,6 @@ public class RecorderProfile
 
         CamcorderProfile camcorderProfile = getCamCorderProfile(preferredQuality);
         Log.d("Recorder Profile", "Preferred Type : " + preferredQuality);
-        Log.d("Recorder Profile", "Camcorder profile : " + camcorderProfile.quality);
 
         RecorderProfile recorderProfile = new RecorderProfile();
         Point           size            = Helper.getRawScreenSize(context);
@@ -81,6 +89,7 @@ public class RecorderProfile
 
         if (camcorderProfile != null)
         {
+            Log.d("Recorder Profile", "Camcorder profile : " + camcorderProfile.quality);
             if (preferredQuality == VideoQualityType.QUALITY_MATCH_SCREEN_SIZE)
             {
                 recorderProfile.width = size.x;
@@ -170,7 +179,7 @@ public class RecorderProfile
 
             int requiredBitRate = (int) (range.getLower() + (range.getUpper() - range.getLower()) * bitRateFactor);
 
-            return Math.min(requiredBitRate, defaultBitRate);
+            return requiredBitRate;//Math.min(requiredBitRate, defaultBitRate);
         }
     }
 

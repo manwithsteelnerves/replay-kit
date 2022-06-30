@@ -44,6 +44,9 @@ namespace VoxelBusters.ReplayKit
 
         public delegate void OnRecordingPreviewAvailable(string path, string error);
 
+        public delegate void PrepareRecordingStateChangedCallback(ReplayKitPrepareRecordingState state, string error);
+        public delegate void OnPrepareRecordingFinished(string error);
+
         #endregion
     }
 }

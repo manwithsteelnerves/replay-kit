@@ -24,7 +24,7 @@ namespace VoxelBusters.ReplayKit.Internal
 
         // Product info
         private const string kProductName = "Replay Kit";
-        private const string kProductVersion = "1.6.1";
+        private const string kProductVersion = "1.6.2";
 
         // Pref key
         internal const string kPrefsKeyPropertyModified = "replaykit-property-modified";
@@ -140,9 +140,9 @@ namespace VoxelBusters.ReplayKit.Internal
             {
                 ReplayKitAndroidManifestGenerator _generator = new ReplayKitAndroidManifestGenerator();
 #if UNITY_2018_4_OR_NEWER
-                _generator.SaveManifest("com.voxelbusters.replaykitplugin", _manifestFolderPath + "/AndroidManifest.xml", "16", "29");
+                _generator.SaveManifest("com.voxelbusters.replaykitplugin", _manifestFolderPath + "/AndroidManifest.xml");
 #else
-				_generator.SaveManifest("com.voxelbusters.replaykitplugin", _manifestFolderPath + "/AndroidManifest.xml", "16", "26");
+				_generator.SaveManifest("com.voxelbusters.replaykitplugin", _manifestFolderPath + "/AndroidManifest.xml");
 #endif
             }
         }

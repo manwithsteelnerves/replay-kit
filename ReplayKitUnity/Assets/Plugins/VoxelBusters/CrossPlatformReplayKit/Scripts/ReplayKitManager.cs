@@ -10,8 +10,9 @@ namespace VoxelBusters.ReplayKit
     public class ReplayKitManager
     {
         #region Fields
+        private static ReplayKitDelegates.OnRecordingPreviewAvailable   m_onRecordingPreviewAvailable;
+        private static ReplayKitDelegates.OnPrepareRecordingFinished m_onPrepareRecordingFinished;
 
-        private static ReplayKitDelegates.OnRecordingPreviewAvailable m_onRecordingPreviewAvailable;
 
         #endregion
 
@@ -19,22 +20,25 @@ namespace VoxelBusters.ReplayKit
 
         public static event ReplayKitDelegates.InitialiseCallback                   DidInitialise;
         public static event ReplayKitDelegates.RecordingStateChangedCallback        DidRecordingStateChange;
+        private static event ReplayKitDelegates.PrepareRecordingStateChangedCallback DidPrepareRecordingStateChange;
 
-		#endregion
+        #endregion
 
-		#region Public Methods
-		/// <summary>
-		/// Initialise Replay Kit
-		/// </summary>
-		public static void Initialise()
+        #region Public Methods
+        /// <summary>
+        /// Initialise Replay Kit
+        /// </summary>
+        public static void Initialise()
         {
             if (!ReplayKitInternal.Instance.IsInitialised())
             {
                 ReplayKitInternal.Instance.DidInitialiseEvent               -= OnDidInitialise;
+                ReplayKitInternal.Instance.DidPrepareRecordingStateChangeEvent -= OnDidPrepareRecordingStateChange;
                 ReplayKitInternal.Instance.DidRecordingStateChangeEvent     -= OnDidRecordingStateChange;
                 ReplayKitInternal.Instance.DidRecordingUIActionChangeEvent  -= OnDidRecordingUIActionChange;
 
                 ReplayKitInternal.Instance.DidInitialiseEvent               += OnDidInitialise;
+                ReplayKitInternal.Instance.DidPrepareRecordingStateChangeEvent += OnDidPrepareRecordingStateChange;
                 ReplayKitInternal.Instance.DidRecordingStateChangeEvent     += OnDidRecordingStateChange;
 				ReplayKitInternal.Instance.DidRecordingUIActionChangeEvent  += OnDidRecordingUIActionChange;
 
@@ -80,8 +84,9 @@ namespace VoxelBusters.ReplayKit
             ReplayKitInternal.Instance.StartRecording();
         }
 
-        public static void PrepareRecording()
+        public static void PrepareRecording(ReplayKitDelegates.OnPrepareRecordingFinished callback = null)
         {
+            m_onPrepareRecordingFinished = callback;
             ReplayKitInternal.Instance.PrepareRecording();
         }
 
@@ -174,6 +179,28 @@ namespace VoxelBusters.ReplayKit
                 m_onRecordingPreviewAvailable = null;
             }
         }
+
+        private static void OnDidPrepareRecordingStateChange(ReplayKitPrepareRecordingState state, string message)
+        {
+            DidPrepareRecordingStateChange?.Invoke(state, message);
+
+            if (state == ReplayKitPrepareRecordingState.Failed)
+            {
+                if (m_onPrepareRecordingFinished != null)
+                    m_onPrepareRecordingFinished(message);
+
+                m_onPrepareRecordingFinished = null;
+            }
+            else if (state == ReplayKitPrepareRecordingState.Finished)
+            {
+                if (m_onPrepareRecordingFinished != null)
+                    m_onPrepareRecordingFinished(null);
+
+                m_onPrepareRecordingFinished = null;
+            }
+        }
+
+        
 
         private static void OnDidRecordingUIActionChange(RecordingUIAction action)
 		{

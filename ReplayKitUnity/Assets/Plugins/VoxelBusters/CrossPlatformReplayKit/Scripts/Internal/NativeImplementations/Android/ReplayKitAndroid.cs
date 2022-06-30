@@ -7,7 +7,7 @@ namespace VoxelBusters.ReplayKit.Internal
 {
 	public partial class ReplayKitAndroid : MonoBehaviour, INativeService
 	{
-        #region Fields
+#region Fields
 
         private INativeCallbackListener 		m_listener;
         private bool                            m_allowControllingAudio;
@@ -15,19 +15,19 @@ namespace VoxelBusters.ReplayKit.Internal
         private Dictionary<AudioSource, float> collection = new Dictionary<AudioSource, float>();
         
 
-        #endregion
+#endregion
 
-        #region Constructors
+#region Constructors
 
         public ReplayKitAndroid()
 		{
 			AndroidJavaClass _class = new AndroidJavaClass(Native.Class.NAME);
-			Plugin = _class.CallStatic<AndroidJavaObject>("getInstance");
+			Plugin = _class.CallStatic<AndroidJavaObject>("getInstance", GetUnityActivity());
 		}
 
-        #endregion
+#endregion
 
-        #region INativeService implementation
+#region INativeService implementation
 
         public void Initialise(INativeCallbackListener listener)
 		{
@@ -151,9 +151,9 @@ namespace VoxelBusters.ReplayKit.Internal
             Plugin.Call(Native.Methods.SHARE_PREVIEW, text, subject);
         }
 
-        #endregion
+#endregion
 
-        #region Helpers
+#region Helpers
 
         private void PauseAudio()
         {
@@ -206,7 +206,13 @@ namespace VoxelBusters.ReplayKit.Internal
             }
         }
 
-        #endregion
+        private static AndroidJavaObject GetUnityActivity()
+        {
+            AndroidJavaClass jc = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+            return jc.GetStatic<AndroidJavaObject>("currentActivity");
+        }
+
+#endregion
 
         void OnApplicationPause(bool pauseStatus)
         {

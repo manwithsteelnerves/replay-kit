@@ -18,6 +18,11 @@
 
 #define kReplayKitNativeGameObject              "ReplayKitInternal"
 #define kSavingToGalleryFinished                "OnReplayKitSaveToGalleryFinished"//Done
+
+#define kVideoPrepareRecordingStarted           "OnReplayKitPrepareRecordingStarted"
+#define kVideoPrepareRecordingFinished          "OnReplayKitPrepareRecordingFinished"
+#define kVideoPrepareRecordingFailed            "OnReplayKitPrepareRecordingFailed"
+
 #define kVideoRecordingStarted                  "OnReplayKitRecordingStarted"
 #define kVideoRecordingStopped                  "OnReplayKitRecordingStopped"
 #define kRecordingVideoAvailable                "OnReplayKitRecordingAvailable"
@@ -207,6 +212,8 @@ NSMutableArray *prepareRecordingListeners = [NSMutableArray new];
     {
         [self prepareRecordingInternal: ^(BOOL success) {
         NSLog(@"Prepare for recording finished with status %d", success);
+            if(success)
+                [_listener onReplayKitPrepareRecordingFinished:success];
         }];
     }
 }
@@ -217,6 +224,7 @@ NSMutableArray *prepareRecordingListeners = [NSMutableArray new];
 
     if([prepareRecordingListeners count] == 1) //Only request once
     {
+        [_listener onReplayKitPrepareRecordingStarted: TRUE];
         //1. Delete recording if any exists
         [self discardRecording];
         
@@ -228,7 +236,7 @@ NSMutableArray *prepareRecordingListeners = [NSMutableArray new];
                 if(!granted)
                 {
                     NSLog(@"User denied microphone permission");
-                    [_listener onReplayKitRecordingVideoFailed: "MICROPHONE_PERMISSION_UNAVAILABLE"];
+                    [_listener onReplayKitPrepareRecordingFailed: "MICROPHONE_PERMISSION_UNAVAILABLE"];
                     [self notifyPrepareRecordingListeners: FALSE];
                 }
                 else
@@ -351,7 +359,7 @@ NSMutableArray *prepareRecordingListeners = [NSMutableArray new];
                  [self cleanup : TRUE];
                  
                  const char* errorInfo = (error.code == RPRecordingErrorUserDeclined) ? "SCREEN_RECORDING_PERMISSION_UNAVAILABLE" : "START_RECORDING_FAILED";
-                 [_listener onReplayKitRecordingVideoFailed: errorInfo];
+                 [_listener onReplayKitPrepareRecordingFailed: errorInfo];
                  
                  [self notifyPrepareRecordingListeners: FALSE];
              }
@@ -947,6 +955,18 @@ NSMutableArray *prepareRecordingListeners = [NSMutableArray new];
 
 - (void)onReplayKitSaveToGalleryFinished: (const char*) error {
     UnitySendMessage(kReplayKitNativeGameObject, kSavingToGalleryFinished, error);
+}
+
+
+-(void) onReplayKitPrepareRecordingStarted: (BOOL) status {
+    UnitySendMessage(kReplayKitNativeGameObject, kVideoPrepareRecordingStarted, status ? "true" : "false");
+}
+-(void) onReplayKitPrepareRecordingFinished: (BOOL) status {
+    UnitySendMessage(kReplayKitNativeGameObject, kVideoPrepareRecordingFinished, status ? "true" : "false");
+}
+
+-(void) onReplayKitPrepareRecordingFailed:(const char*) error {
+    UnitySendMessage(kReplayKitNativeGameObject, kVideoPrepareRecordingFailed, error);
 }
 
 @end

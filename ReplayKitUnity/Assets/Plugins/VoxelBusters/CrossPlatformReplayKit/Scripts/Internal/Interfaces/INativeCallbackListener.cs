@@ -6,6 +6,11 @@
         void OnInitialiseSuccess();
         void OnInitialiseFailed(string message);
 
+        // Prepare Recording Callbacks
+        void OnPrepareRecordingStarted();
+        void OnPrepareRecordingFinished();
+        void OnPrepareRecordingFailed(string message);
+
         // Recording Callbacks
         void OnRecordingStarted();
         void OnRecordingStopped();

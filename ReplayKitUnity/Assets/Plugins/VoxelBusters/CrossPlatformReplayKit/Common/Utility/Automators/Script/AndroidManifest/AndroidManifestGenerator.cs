@@ -12,12 +12,12 @@ namespace VoxelBusters.ReplayKit.Common.Utility
     {
         #region Methods
 
-        public void SaveManifest(string _packageName, string _path, string _minSDKVersion, string _targetSDKVersion)
+        public void SaveManifest(string _packageName, string _path)
         {
-            SaveManifest(_packageName, _path, "1", "1.0", _minSDKVersion, _targetSDKVersion);
+            SaveManifest(_packageName, _path, "1", "1.0");
         }
 
-        public void SaveManifest(string _packageName, string _path, string _versionCode, string _versionName, string _minSDKVersion, string _targetSDKVersion)
+        public void SaveManifest(string _packageName, string _path, string _versionCode, string _versionName)
         {
             // Settings
             XmlWriterSettings _settings = new XmlWriterSettings();
@@ -43,15 +43,6 @@ namespace VoxelBusters.ReplayKit.Common.Utility
                     WriteAttributeString(_xmlWriter, "android", "versionName", null, _versionName);
 
                     {
-                        //Specify min and target versions
-
-                        /*_xmlWriter.WriteStartElement("uses-sdk");
-                        {
-                            WriteAttributeString(_xmlWriter, "android", "minSdkVersion", null, _minSDKVersion);
-                            WriteAttributeString(_xmlWriter, "android", "targetSdkVersion", null, _targetSDKVersion);
-                        }
-                        _xmlWriter.WriteEndElement();*/
-
                         //********************
                         // Application
                         //********************

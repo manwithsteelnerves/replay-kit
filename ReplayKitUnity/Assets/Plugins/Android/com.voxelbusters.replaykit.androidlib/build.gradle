@@ -5,7 +5,7 @@ buildscript {
     }
  
     dependencies {
-        classpath 'com.android.tools.build:gradle:3.2.0'
+        classpath 'com.android.tools.build:gradle:3.4.0'
     }
 }
  
@@ -27,9 +27,9 @@ android {
         }
     }
  
-    compileSdkVersion 29
+    compileSdkVersion 31
     defaultConfig {
-        targetSdkVersion 29
+        targetSdkVersion 31
         consumerProguardFiles 'proguard.txt'
     }
  

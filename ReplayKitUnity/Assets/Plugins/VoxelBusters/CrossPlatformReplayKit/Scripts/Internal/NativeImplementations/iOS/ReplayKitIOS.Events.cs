@@ -7,6 +7,23 @@ namespace VoxelBusters.ReplayKit.Internal
 {
 	public partial class ReplayKitIOS : MonoBehaviour, INativeService
 	{
+
+        public void OnReplayKitPrepareRecordingStarted(string message)
+        {
+            m_listener.OnPrepareRecordingStarted();
+        }
+
+        public void OnReplayKitPrepareRecordingFinished(string message)
+        {
+            m_listener.OnPrepareRecordingFinished();
+        }
+
+        public void OnReplayKitPrepareRecordingFailed(string message)
+        {
+            m_listener.OnPrepareRecordingFailed(message);
+        }
+
+
         public void OnReplayKitRecordingStopped(string message)
         {
             m_listener.OnRecordingStopped();

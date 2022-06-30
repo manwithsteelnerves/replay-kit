@@ -15,6 +15,22 @@ namespace VoxelBusters.ReplayKit
         Failed,
     }
 
+    public enum ReplayKitPrepareRecordingState
+    {
+        /// <summary>
+        /// State when prepare recording starts
+        /// </summary>
+        Started = 0,
+        /// <summary>
+        /// State when prepare recording ends
+        /// </summary>
+        Finished,
+        /// <summary>
+        /// State when prepare recording fails
+        /// </summary>
+        Failed
+    }
+
 
     public enum ReplayKitRecordingState
     {
@@ -35,6 +51,7 @@ namespace VoxelBusters.ReplayKit
         /// </summary>
         Available
     }
+
 
     public enum ReplayKitPreviewState
     {

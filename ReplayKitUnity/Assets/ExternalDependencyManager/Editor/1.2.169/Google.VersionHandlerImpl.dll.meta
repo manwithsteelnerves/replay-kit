@@ -1,9 +1,9 @@
 fileFormatVersion: 2
-guid: 647b93e17f6d492e8848ff790487006c
+guid: 14338063180a4626be53643cb2ab5d69
 labels:
 - gvh
-- gvh_version-1.2.164
-- gvhp_exportpath-ExternalDependencyManager/Editor/Google.IOSResolver_v1.2.164.dll
+- gvh_version-1.2.169
+- gvhp_exportpath-ExternalDependencyManager/Editor/1.2.169/Google.VersionHandlerImpl.dll
 - gvhp_targets-editor
 PluginImporter:
   externalObjects: {}

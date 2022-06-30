@@ -106,7 +106,17 @@ namespace VoxelBusters.Demos.ReplayKit
 
         public void PrepareRecording()
         {
-            ReplayKitManager.PrepareRecording();
+            ReplayKitManager.PrepareRecording((error) =>
+            {
+                if(string.IsNullOrEmpty(error))
+                {
+                    SetStatus("Prepare recording successful");
+                }
+                else
+                {
+                    SetStatus("Prepare recording failed with error : " + error);
+                }
+            });
         }
 
         public void StartRecording()
