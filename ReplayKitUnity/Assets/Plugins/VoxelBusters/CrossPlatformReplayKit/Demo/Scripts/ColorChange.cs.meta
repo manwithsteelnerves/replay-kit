@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: ef07d2f2126714630bd51688c416bd79
+guid: f488890babfec488193011e24901c616
 labels:
 - Android
 - Capture
@@ -15,9 +15,8 @@ labels:
 - Screenrecording
 - Social
 - Video
-timeCreated: 1544799091
-licenseType: Free
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
