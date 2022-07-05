@@ -1,9 +1,9 @@
 fileFormatVersion: 2
-guid: b8ea83d55ef241c9af0ba12a1c7901ad
+guid: bcfc1a2afab84b64b4808eb4124282e3
 labels:
 - gvh
-- gvh_version-1.2.170
-- gvhp_exportpath-ExternalDependencyManager/Editor/1.2.170/Google.PackageManagerResolver.dll
+- gvh_version-1.2.172
+- gvhp_exportpath-ExternalDependencyManager/Editor/1.2.172/Google.JarResolver.dll
 - gvhp_targets-editor
 PluginImporter:
   externalObjects: {}

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 453ede19d7f7433c8383c0916487879a
+guid: 3f32921a754740798ca9063c2c91669a
 labels:
 - gvh
 - gvh_rename_to_disable
-- gvh_version-1.2.170
-- gvhp_exportpath-ExternalDependencyManager/Editor/1.2.170/Google.VersionHandlerImpl.dll.mdb
+- gvh_version-1.2.172
+- gvhp_exportpath-ExternalDependencyManager/Editor/1.2.172/Google.IOSResolver.dll.mdb
 - gvhp_targets-editor
 DefaultImporter:
   externalObjects: {}

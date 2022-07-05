@@ -14,14 +14,13 @@ namespace VoxelBusters.ReplayKit.Internal
 
         #region Assets Path	
 
-        public const string kPluginFolderName                   = "CrossPlatformReplayKit";
+        public const string kPluginFolderName                   = "ReplayKit";
 		public const string	kRootAssetsPath						= "Assets";
 		public const string	kVBCodebasePath						= "Assets/Plugins/VoxelBusters";
 
         public const string kPluginAssetsPath                   = kVBCodebasePath + "/" + kPluginFolderName;
 		public const string kEditorAssetsPath					= kPluginAssetsPath + "/EditorResources";
 		public const string kLogoPath							= kEditorAssetsPath + "/Logo/ReplayKit.png";
-        public const string kPluginResourcesPath                = kVBCodebasePath + "/PluginResources/" + kPluginFolderName;
 
         #endregion
 
