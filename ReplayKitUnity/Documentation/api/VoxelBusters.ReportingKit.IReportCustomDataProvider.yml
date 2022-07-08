@@ -1,0 +1,180 @@
+### YamlMime:ManagedReference
+items:
+- uid: VoxelBusters.ReportingKit.IReportCustomDataProvider
+  commentId: T:VoxelBusters.ReportingKit.IReportCustomDataProvider
+  id: IReportCustomDataProvider
+  parent: VoxelBusters.ReportingKit
+  children:
+  - VoxelBusters.ReportingKit.IReportCustomDataProvider.GetAdditionalInfo
+  langs:
+  - csharp
+  - vb
+  name: IReportCustomDataProvider
+  nameWithType: IReportCustomDataProvider
+  fullName: VoxelBusters.ReportingKit.IReportCustomDataProvider
+  type: Interface
+  source:
+    id: IReportCustomDataProvider
+    path: ''
+    startLine: 6563
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nInterface provides api&apos;s to access app-specific custom information.\n"
+  example: []
+  syntax:
+    content: public interface IReportCustomDataProvider
+    content.vb: Public Interface IReportCustomDataProvider
+  modifiers.csharp:
+  - public
+  - interface
+  modifiers.vb:
+  - Public
+  - Interface
+- uid: VoxelBusters.ReportingKit.IReportCustomDataProvider.GetAdditionalInfo
+  commentId: M:VoxelBusters.ReportingKit.IReportCustomDataProvider.GetAdditionalInfo
+  id: GetAdditionalInfo
+  parent: VoxelBusters.ReportingKit.IReportCustomDataProvider
+  langs:
+  - csharp
+  - vb
+  name: GetAdditionalInfo()
+  nameWithType: IReportCustomDataProvider.GetAdditionalInfo()
+  fullName: VoxelBusters.ReportingKit.IReportCustomDataProvider.GetAdditionalInfo()
+  type: Method
+  source:
+    id: GetAdditionalInfo
+    path: ''
+    startLine: 6572
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nReturns the application specific custom information.\n"
+  example: []
+  syntax:
+    content: Dictionary<string, string> GetAdditionalInfo()
+    return:
+      type: Dictionary{System.String,System.String}
+      description: Collection of custom information.
+    content.vb: Function GetAdditionalInfo As Dictionary(Of String, String)
+  overload: VoxelBusters.ReportingKit.IReportCustomDataProvider.GetAdditionalInfo*
+references:
+- uid: VoxelBusters.ReportingKit
+  commentId: N:VoxelBusters.ReportingKit
+  name: VoxelBusters.ReportingKit
+  nameWithType: VoxelBusters.ReportingKit
+  fullName: VoxelBusters.ReportingKit
+- uid: VoxelBusters.ReportingKit.IReportCustomDataProvider.GetAdditionalInfo*
+  commentId: Overload:VoxelBusters.ReportingKit.IReportCustomDataProvider.GetAdditionalInfo
+  name: GetAdditionalInfo
+  nameWithType: IReportCustomDataProvider.GetAdditionalInfo
+  fullName: VoxelBusters.ReportingKit.IReportCustomDataProvider.GetAdditionalInfo
+- uid: Dictionary{System.String,System.String}
+  commentId: '!:Dictionary{System.String,System.String}'
+  definition: Dictionary`2
+  name: Dictionary<String, String>
+  nameWithType: Dictionary<String, String>
+  fullName: Dictionary<System.String, System.String>
+  nameWithType.vb: Dictionary(Of String, String)
+  fullName.vb: Dictionary(Of System.String, System.String)
+  name.vb: Dictionary(Of String, String)
+  spec.csharp:
+  - uid: Dictionary`2
+    name: Dictionary
+    nameWithType: Dictionary
+    fullName: Dictionary
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: Dictionary`2
+    name: Dictionary
+    nameWithType: Dictionary
+    fullName: Dictionary
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: Dictionary`2
+  isExternal: true
+  name: Dictionary<, >
+  nameWithType: Dictionary<, >
+  fullName: Dictionary<, >
+  nameWithType.vb: Dictionary(Of , )
+  fullName.vb: Dictionary(Of , )
+  name.vb: Dictionary(Of , )
+  spec.csharp:
+  - uid: Dictionary`2
+    name: Dictionary
+    nameWithType: Dictionary
+    fullName: Dictionary
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: Dictionary`2
+    name: Dictionary
+    nameWithType: Dictionary
+    fullName: Dictionary
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: )
+    nameWithType: )
+    fullName: )

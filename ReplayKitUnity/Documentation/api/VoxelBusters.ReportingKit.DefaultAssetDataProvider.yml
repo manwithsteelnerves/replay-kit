@@ -1,0 +1,671 @@
+### YamlMime:ManagedReference
+items:
+- uid: VoxelBusters.ReportingKit.DefaultAssetDataProvider
+  commentId: T:VoxelBusters.ReportingKit.DefaultAssetDataProvider
+  id: DefaultAssetDataProvider
+  parent: VoxelBusters.ReportingKit
+  children:
+  - VoxelBusters.ReportingKit.DefaultAssetDataProvider.CaptureScreenshot(EventCallback{Asset})
+  - VoxelBusters.ReportingKit.DefaultAssetDataProvider.GetUnityLogs
+  - VoxelBusters.ReportingKit.DefaultAssetDataProvider.LoadAssetAtPath(System.String,System.String,EventCallback{Asset})
+  - VoxelBusters.ReportingKit.DefaultAssetDataProvider.OpenFile(System.String,EventCallback{Asset})
+  - VoxelBusters.ReportingKit.DefaultAssetDataProvider.RecordScreen(EventCallback{Asset})
+  langs:
+  - csharp
+  - vb
+  name: DefaultAssetDataProvider
+  nameWithType: DefaultAssetDataProvider
+  fullName: VoxelBusters.ReportingKit.DefaultAssetDataProvider
+  type: Class
+  source:
+    id: DefaultAssetDataProvider
+    path: ''
+    startLine: 96
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nThis class contains default implementation of <xref href=\"VoxelBusters.ReportingKit.IAssetDataProvider\" data-throw-if-not-resolved=\"false\"></xref> interface.\n"
+  example: []
+  syntax:
+    content: 'public class DefaultAssetDataProvider : IAssetDataProvider'
+    content.vb: >-
+      Public Class DefaultAssetDataProvider
+          Implements IAssetDataProvider
+  inheritance:
+  - System.Object
+  implements:
+  - VoxelBusters.ReportingKit.IAssetDataProvider
+  modifiers.csharp:
+  - public
+  - class
+  modifiers.vb:
+  - Public
+  - Class
+- uid: VoxelBusters.ReportingKit.DefaultAssetDataProvider.CaptureScreenshot(EventCallback{Asset})
+  commentId: M:VoxelBusters.ReportingKit.DefaultAssetDataProvider.CaptureScreenshot(EventCallback{Asset})
+  id: CaptureScreenshot(EventCallback{Asset})
+  parent: VoxelBusters.ReportingKit.DefaultAssetDataProvider
+  langs:
+  - csharp
+  - vb
+  name: CaptureScreenshot(EventCallback<Asset>)
+  nameWithType: DefaultAssetDataProvider.CaptureScreenshot(EventCallback<Asset>)
+  fullName: VoxelBusters.ReportingKit.DefaultAssetDataProvider.CaptureScreenshot(EventCallback<Asset>)
+  type: Method
+  source:
+    id: CaptureScreenshot
+    path: ''
+    startLine: 101
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  syntax:
+    content: public virtual void CaptureScreenshot(EventCallback<Asset> completionCallback)
+    parameters:
+    - id: completionCallback
+      type: EventCallback{Asset}
+    content.vb: Public Overridable Sub CaptureScreenshot(completionCallback As EventCallback(Of Asset))
+  overload: VoxelBusters.ReportingKit.DefaultAssetDataProvider.CaptureScreenshot*
+  implements:
+  - VoxelBusters.ReportingKit.IAssetDataProvider.CaptureScreenshot(EventCallback{Asset})
+  nameWithType.vb: DefaultAssetDataProvider.CaptureScreenshot(EventCallback(Of Asset))
+  modifiers.csharp:
+  - public
+  - virtual
+  modifiers.vb:
+  - Public
+  - Overridable
+  fullName.vb: VoxelBusters.ReportingKit.DefaultAssetDataProvider.CaptureScreenshot(EventCallback(Of Asset))
+  name.vb: CaptureScreenshot(EventCallback(Of Asset))
+- uid: VoxelBusters.ReportingKit.DefaultAssetDataProvider.RecordScreen(EventCallback{Asset})
+  commentId: M:VoxelBusters.ReportingKit.DefaultAssetDataProvider.RecordScreen(EventCallback{Asset})
+  id: RecordScreen(EventCallback{Asset})
+  parent: VoxelBusters.ReportingKit.DefaultAssetDataProvider
+  langs:
+  - csharp
+  - vb
+  name: RecordScreen(EventCallback<Asset>)
+  nameWithType: DefaultAssetDataProvider.RecordScreen(EventCallback<Asset>)
+  fullName: VoxelBusters.ReportingKit.DefaultAssetDataProvider.RecordScreen(EventCallback<Asset>)
+  type: Method
+  source:
+    id: RecordScreen
+    path: ''
+    startLine: 115
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  syntax:
+    content: public virtual void RecordScreen(EventCallback<Asset> completionCallback)
+    parameters:
+    - id: completionCallback
+      type: EventCallback{Asset}
+    content.vb: Public Overridable Sub RecordScreen(completionCallback As EventCallback(Of Asset))
+  overload: VoxelBusters.ReportingKit.DefaultAssetDataProvider.RecordScreen*
+  implements:
+  - VoxelBusters.ReportingKit.IAssetDataProvider.RecordScreen(EventCallback{Asset})
+  nameWithType.vb: DefaultAssetDataProvider.RecordScreen(EventCallback(Of Asset))
+  modifiers.csharp:
+  - public
+  - virtual
+  modifiers.vb:
+  - Public
+  - Overridable
+  fullName.vb: VoxelBusters.ReportingKit.DefaultAssetDataProvider.RecordScreen(EventCallback(Of Asset))
+  name.vb: RecordScreen(EventCallback(Of Asset))
+- uid: VoxelBusters.ReportingKit.DefaultAssetDataProvider.LoadAssetAtPath(System.String,System.String,EventCallback{Asset})
+  commentId: M:VoxelBusters.ReportingKit.DefaultAssetDataProvider.LoadAssetAtPath(System.String,System.String,EventCallback{Asset})
+  id: LoadAssetAtPath(System.String,System.String,EventCallback{Asset})
+  parent: VoxelBusters.ReportingKit.DefaultAssetDataProvider
+  langs:
+  - csharp
+  - vb
+  name: LoadAssetAtPath(String, String, EventCallback<Asset>)
+  nameWithType: DefaultAssetDataProvider.LoadAssetAtPath(String, String, EventCallback<Asset>)
+  fullName: VoxelBusters.ReportingKit.DefaultAssetDataProvider.LoadAssetAtPath(System.String, System.String, EventCallback<Asset>)
+  type: Method
+  source:
+    id: LoadAssetAtPath
+    path: ''
+    startLine: 122
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  syntax:
+    content: public virtual void LoadAssetAtPath(string path, string mimeType, EventCallback<Asset> completionCallback)
+    parameters:
+    - id: path
+      type: System.String
+    - id: mimeType
+      type: System.String
+    - id: completionCallback
+      type: EventCallback{Asset}
+    content.vb: Public Overridable Sub LoadAssetAtPath(path As String, mimeType As String, completionCallback As EventCallback(Of Asset))
+  overload: VoxelBusters.ReportingKit.DefaultAssetDataProvider.LoadAssetAtPath*
+  implements:
+  - VoxelBusters.ReportingKit.IAssetDataProvider.LoadAssetAtPath(System.String,System.String,EventCallback{Asset})
+  nameWithType.vb: DefaultAssetDataProvider.LoadAssetAtPath(String, String, EventCallback(Of Asset))
+  modifiers.csharp:
+  - public
+  - virtual
+  modifiers.vb:
+  - Public
+  - Overridable
+  fullName.vb: VoxelBusters.ReportingKit.DefaultAssetDataProvider.LoadAssetAtPath(System.String, System.String, EventCallback(Of Asset))
+  name.vb: LoadAssetAtPath(String, String, EventCallback(Of Asset))
+- uid: VoxelBusters.ReportingKit.DefaultAssetDataProvider.OpenFile(System.String,EventCallback{Asset})
+  commentId: M:VoxelBusters.ReportingKit.DefaultAssetDataProvider.OpenFile(System.String,EventCallback{Asset})
+  id: OpenFile(System.String,EventCallback{Asset})
+  parent: VoxelBusters.ReportingKit.DefaultAssetDataProvider
+  langs:
+  - csharp
+  - vb
+  name: OpenFile(String, EventCallback<Asset>)
+  nameWithType: DefaultAssetDataProvider.OpenFile(String, EventCallback<Asset>)
+  fullName: VoxelBusters.ReportingKit.DefaultAssetDataProvider.OpenFile(System.String, EventCallback<Asset>)
+  type: Method
+  source:
+    id: OpenFile
+    path: ''
+    startLine: 140
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  syntax:
+    content: public virtual void OpenFile(string path, EventCallback<Asset> completionCallback)
+    parameters:
+    - id: path
+      type: System.String
+    - id: completionCallback
+      type: EventCallback{Asset}
+    content.vb: Public Overridable Sub OpenFile(path As String, completionCallback As EventCallback(Of Asset))
+  overload: VoxelBusters.ReportingKit.DefaultAssetDataProvider.OpenFile*
+  implements:
+  - VoxelBusters.ReportingKit.IAssetDataProvider.OpenFile(System.String,EventCallback{Asset})
+  nameWithType.vb: DefaultAssetDataProvider.OpenFile(String, EventCallback(Of Asset))
+  modifiers.csharp:
+  - public
+  - virtual
+  modifiers.vb:
+  - Public
+  - Overridable
+  fullName.vb: VoxelBusters.ReportingKit.DefaultAssetDataProvider.OpenFile(System.String, EventCallback(Of Asset))
+  name.vb: OpenFile(String, EventCallback(Of Asset))
+- uid: VoxelBusters.ReportingKit.DefaultAssetDataProvider.GetUnityLogs
+  commentId: M:VoxelBusters.ReportingKit.DefaultAssetDataProvider.GetUnityLogs
+  id: GetUnityLogs
+  parent: VoxelBusters.ReportingKit.DefaultAssetDataProvider
+  langs:
+  - csharp
+  - vb
+  name: GetUnityLogs()
+  nameWithType: DefaultAssetDataProvider.GetUnityLogs()
+  fullName: VoxelBusters.ReportingKit.DefaultAssetDataProvider.GetUnityLogs()
+  type: Method
+  source:
+    id: GetUnityLogs
+    path: ''
+    startLine: 147
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  syntax:
+    content: public virtual Asset GetUnityLogs()
+    return:
+      type: Asset
+    content.vb: Public Overridable Function GetUnityLogs As Asset
+  overload: VoxelBusters.ReportingKit.DefaultAssetDataProvider.GetUnityLogs*
+  modifiers.csharp:
+  - public
+  - virtual
+  modifiers.vb:
+  - Public
+  - Overridable
+references:
+- uid: VoxelBusters.ReportingKit.IAssetDataProvider
+  commentId: T:VoxelBusters.ReportingKit.IAssetDataProvider
+  parent: VoxelBusters.ReportingKit
+  name: IAssetDataProvider
+  nameWithType: IAssetDataProvider
+  fullName: VoxelBusters.ReportingKit.IAssetDataProvider
+- uid: VoxelBusters.ReportingKit
+  commentId: N:VoxelBusters.ReportingKit
+  name: VoxelBusters.ReportingKit
+  nameWithType: VoxelBusters.ReportingKit
+  fullName: VoxelBusters.ReportingKit
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  name: Object
+  nameWithType: Object
+  fullName: System.Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: VoxelBusters.ReportingKit.DefaultAssetDataProvider.CaptureScreenshot*
+  commentId: Overload:VoxelBusters.ReportingKit.DefaultAssetDataProvider.CaptureScreenshot
+  name: CaptureScreenshot
+  nameWithType: DefaultAssetDataProvider.CaptureScreenshot
+  fullName: VoxelBusters.ReportingKit.DefaultAssetDataProvider.CaptureScreenshot
+- uid: VoxelBusters.ReportingKit.IAssetDataProvider.CaptureScreenshot(EventCallback{Asset})
+  commentId: M:VoxelBusters.ReportingKit.IAssetDataProvider.CaptureScreenshot(EventCallback{Asset})
+  parent: VoxelBusters.ReportingKit.IAssetDataProvider
+  isExternal: true
+  name: CaptureScreenshot(EventCallback<Asset>)
+  nameWithType: IAssetDataProvider.CaptureScreenshot(EventCallback<Asset>)
+  fullName: VoxelBusters.ReportingKit.IAssetDataProvider.CaptureScreenshot(EventCallback<Asset>)
+  nameWithType.vb: IAssetDataProvider.CaptureScreenshot(EventCallback(Of Asset))
+  fullName.vb: VoxelBusters.ReportingKit.IAssetDataProvider.CaptureScreenshot(EventCallback(Of Asset))
+  name.vb: CaptureScreenshot(EventCallback(Of Asset))
+  spec.csharp:
+  - uid: VoxelBusters.ReportingKit.IAssetDataProvider.CaptureScreenshot(EventCallback{Asset})
+    name: CaptureScreenshot
+    nameWithType: IAssetDataProvider.CaptureScreenshot
+    fullName: VoxelBusters.ReportingKit.IAssetDataProvider.CaptureScreenshot
+  - name: (
+    nameWithType: (
+    fullName: (
+  - uid: EventCallback`1
+    name: EventCallback
+    nameWithType: EventCallback
+    fullName: EventCallback
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - uid: Asset
+    name: Asset
+    nameWithType: Asset
+    fullName: Asset
+    isExternal: true
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  - name: )
+    nameWithType: )
+    fullName: )
+  spec.vb:
+  - uid: VoxelBusters.ReportingKit.IAssetDataProvider.CaptureScreenshot(EventCallback{Asset})
+    name: CaptureScreenshot
+    nameWithType: IAssetDataProvider.CaptureScreenshot
+    fullName: VoxelBusters.ReportingKit.IAssetDataProvider.CaptureScreenshot
+  - name: (
+    nameWithType: (
+    fullName: (
+  - uid: EventCallback`1
+    name: EventCallback
+    nameWithType: EventCallback
+    fullName: EventCallback
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - uid: Asset
+    name: Asset
+    nameWithType: Asset
+    fullName: Asset
+    isExternal: true
+  - name: )
+    nameWithType: )
+    fullName: )
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: EventCallback{Asset}
+  commentId: '!:EventCallback{Asset}'
+  definition: EventCallback`1
+  name: EventCallback<Asset>
+  nameWithType: EventCallback<Asset>
+  fullName: EventCallback<Asset>
+  nameWithType.vb: EventCallback(Of Asset)
+  fullName.vb: EventCallback(Of Asset)
+  name.vb: EventCallback(Of Asset)
+  spec.csharp:
+  - uid: EventCallback`1
+    name: EventCallback
+    nameWithType: EventCallback
+    fullName: EventCallback
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - uid: Asset
+    name: Asset
+    nameWithType: Asset
+    fullName: Asset
+    isExternal: true
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: EventCallback`1
+    name: EventCallback
+    nameWithType: EventCallback
+    fullName: EventCallback
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - uid: Asset
+    name: Asset
+    nameWithType: Asset
+    fullName: Asset
+    isExternal: true
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: EventCallback`1
+  isExternal: true
+  name: EventCallback<>
+  nameWithType: EventCallback<>
+  fullName: EventCallback<>
+  nameWithType.vb: EventCallback(Of )
+  fullName.vb: EventCallback(Of )
+  name.vb: EventCallback(Of )
+  spec.csharp:
+  - uid: EventCallback`1
+    name: EventCallback
+    nameWithType: EventCallback
+    fullName: EventCallback
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: EventCallback`1
+    name: EventCallback
+    nameWithType: EventCallback
+    fullName: EventCallback
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: VoxelBusters.ReportingKit.DefaultAssetDataProvider.RecordScreen*
+  commentId: Overload:VoxelBusters.ReportingKit.DefaultAssetDataProvider.RecordScreen
+  name: RecordScreen
+  nameWithType: DefaultAssetDataProvider.RecordScreen
+  fullName: VoxelBusters.ReportingKit.DefaultAssetDataProvider.RecordScreen
+- uid: VoxelBusters.ReportingKit.IAssetDataProvider.RecordScreen(EventCallback{Asset})
+  commentId: M:VoxelBusters.ReportingKit.IAssetDataProvider.RecordScreen(EventCallback{Asset})
+  parent: VoxelBusters.ReportingKit.IAssetDataProvider
+  isExternal: true
+  name: RecordScreen(EventCallback<Asset>)
+  nameWithType: IAssetDataProvider.RecordScreen(EventCallback<Asset>)
+  fullName: VoxelBusters.ReportingKit.IAssetDataProvider.RecordScreen(EventCallback<Asset>)
+  nameWithType.vb: IAssetDataProvider.RecordScreen(EventCallback(Of Asset))
+  fullName.vb: VoxelBusters.ReportingKit.IAssetDataProvider.RecordScreen(EventCallback(Of Asset))
+  name.vb: RecordScreen(EventCallback(Of Asset))
+  spec.csharp:
+  - uid: VoxelBusters.ReportingKit.IAssetDataProvider.RecordScreen(EventCallback{Asset})
+    name: RecordScreen
+    nameWithType: IAssetDataProvider.RecordScreen
+    fullName: VoxelBusters.ReportingKit.IAssetDataProvider.RecordScreen
+  - name: (
+    nameWithType: (
+    fullName: (
+  - uid: EventCallback`1
+    name: EventCallback
+    nameWithType: EventCallback
+    fullName: EventCallback
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - uid: Asset
+    name: Asset
+    nameWithType: Asset
+    fullName: Asset
+    isExternal: true
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  - name: )
+    nameWithType: )
+    fullName: )
+  spec.vb:
+  - uid: VoxelBusters.ReportingKit.IAssetDataProvider.RecordScreen(EventCallback{Asset})
+    name: RecordScreen
+    nameWithType: IAssetDataProvider.RecordScreen
+    fullName: VoxelBusters.ReportingKit.IAssetDataProvider.RecordScreen
+  - name: (
+    nameWithType: (
+    fullName: (
+  - uid: EventCallback`1
+    name: EventCallback
+    nameWithType: EventCallback
+    fullName: EventCallback
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - uid: Asset
+    name: Asset
+    nameWithType: Asset
+    fullName: Asset
+    isExternal: true
+  - name: )
+    nameWithType: )
+    fullName: )
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: VoxelBusters.ReportingKit.DefaultAssetDataProvider.LoadAssetAtPath*
+  commentId: Overload:VoxelBusters.ReportingKit.DefaultAssetDataProvider.LoadAssetAtPath
+  name: LoadAssetAtPath
+  nameWithType: DefaultAssetDataProvider.LoadAssetAtPath
+  fullName: VoxelBusters.ReportingKit.DefaultAssetDataProvider.LoadAssetAtPath
+- uid: VoxelBusters.ReportingKit.IAssetDataProvider.LoadAssetAtPath(System.String,System.String,EventCallback{Asset})
+  commentId: M:VoxelBusters.ReportingKit.IAssetDataProvider.LoadAssetAtPath(System.String,System.String,EventCallback{Asset})
+  parent: VoxelBusters.ReportingKit.IAssetDataProvider
+  isExternal: true
+  name: LoadAssetAtPath(String, String, EventCallback<Asset>)
+  nameWithType: IAssetDataProvider.LoadAssetAtPath(String, String, EventCallback<Asset>)
+  fullName: VoxelBusters.ReportingKit.IAssetDataProvider.LoadAssetAtPath(System.String, System.String, EventCallback<Asset>)
+  nameWithType.vb: IAssetDataProvider.LoadAssetAtPath(String, String, EventCallback(Of Asset))
+  fullName.vb: VoxelBusters.ReportingKit.IAssetDataProvider.LoadAssetAtPath(System.String, System.String, EventCallback(Of Asset))
+  name.vb: LoadAssetAtPath(String, String, EventCallback(Of Asset))
+  spec.csharp:
+  - uid: VoxelBusters.ReportingKit.IAssetDataProvider.LoadAssetAtPath(System.String,System.String,EventCallback{Asset})
+    name: LoadAssetAtPath
+    nameWithType: IAssetDataProvider.LoadAssetAtPath
+    fullName: VoxelBusters.ReportingKit.IAssetDataProvider.LoadAssetAtPath
+  - name: (
+    nameWithType: (
+    fullName: (
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - uid: EventCallback`1
+    name: EventCallback
+    nameWithType: EventCallback
+    fullName: EventCallback
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - uid: Asset
+    name: Asset
+    nameWithType: Asset
+    fullName: Asset
+    isExternal: true
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  - name: )
+    nameWithType: )
+    fullName: )
+  spec.vb:
+  - uid: VoxelBusters.ReportingKit.IAssetDataProvider.LoadAssetAtPath(System.String,System.String,EventCallback{Asset})
+    name: LoadAssetAtPath
+    nameWithType: IAssetDataProvider.LoadAssetAtPath
+    fullName: VoxelBusters.ReportingKit.IAssetDataProvider.LoadAssetAtPath
+  - name: (
+    nameWithType: (
+    fullName: (
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - uid: EventCallback`1
+    name: EventCallback
+    nameWithType: EventCallback
+    fullName: EventCallback
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - uid: Asset
+    name: Asset
+    nameWithType: Asset
+    fullName: Asset
+    isExternal: true
+  - name: )
+    nameWithType: )
+    fullName: )
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  name: String
+  nameWithType: String
+  fullName: System.String
+- uid: VoxelBusters.ReportingKit.DefaultAssetDataProvider.OpenFile*
+  commentId: Overload:VoxelBusters.ReportingKit.DefaultAssetDataProvider.OpenFile
+  name: OpenFile
+  nameWithType: DefaultAssetDataProvider.OpenFile
+  fullName: VoxelBusters.ReportingKit.DefaultAssetDataProvider.OpenFile
+- uid: VoxelBusters.ReportingKit.IAssetDataProvider.OpenFile(System.String,EventCallback{Asset})
+  commentId: M:VoxelBusters.ReportingKit.IAssetDataProvider.OpenFile(System.String,EventCallback{Asset})
+  parent: VoxelBusters.ReportingKit.IAssetDataProvider
+  isExternal: true
+  name: OpenFile(String, EventCallback<Asset>)
+  nameWithType: IAssetDataProvider.OpenFile(String, EventCallback<Asset>)
+  fullName: VoxelBusters.ReportingKit.IAssetDataProvider.OpenFile(System.String, EventCallback<Asset>)
+  nameWithType.vb: IAssetDataProvider.OpenFile(String, EventCallback(Of Asset))
+  fullName.vb: VoxelBusters.ReportingKit.IAssetDataProvider.OpenFile(System.String, EventCallback(Of Asset))
+  name.vb: OpenFile(String, EventCallback(Of Asset))
+  spec.csharp:
+  - uid: VoxelBusters.ReportingKit.IAssetDataProvider.OpenFile(System.String,EventCallback{Asset})
+    name: OpenFile
+    nameWithType: IAssetDataProvider.OpenFile
+    fullName: VoxelBusters.ReportingKit.IAssetDataProvider.OpenFile
+  - name: (
+    nameWithType: (
+    fullName: (
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - uid: EventCallback`1
+    name: EventCallback
+    nameWithType: EventCallback
+    fullName: EventCallback
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - uid: Asset
+    name: Asset
+    nameWithType: Asset
+    fullName: Asset
+    isExternal: true
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  - name: )
+    nameWithType: )
+    fullName: )
+  spec.vb:
+  - uid: VoxelBusters.ReportingKit.IAssetDataProvider.OpenFile(System.String,EventCallback{Asset})
+    name: OpenFile
+    nameWithType: IAssetDataProvider.OpenFile
+    fullName: VoxelBusters.ReportingKit.IAssetDataProvider.OpenFile
+  - name: (
+    nameWithType: (
+    fullName: (
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - uid: EventCallback`1
+    name: EventCallback
+    nameWithType: EventCallback
+    fullName: EventCallback
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - uid: Asset
+    name: Asset
+    nameWithType: Asset
+    fullName: Asset
+    isExternal: true
+  - name: )
+    nameWithType: )
+    fullName: )
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: VoxelBusters.ReportingKit.DefaultAssetDataProvider.GetUnityLogs*
+  commentId: Overload:VoxelBusters.ReportingKit.DefaultAssetDataProvider.GetUnityLogs
+  name: GetUnityLogs
+  nameWithType: DefaultAssetDataProvider.GetUnityLogs
+  fullName: VoxelBusters.ReportingKit.DefaultAssetDataProvider.GetUnityLogs
+- uid: Asset
+  commentId: '!:Asset'
+  isExternal: true
+  name: Asset
+  nameWithType: Asset
+  fullName: Asset

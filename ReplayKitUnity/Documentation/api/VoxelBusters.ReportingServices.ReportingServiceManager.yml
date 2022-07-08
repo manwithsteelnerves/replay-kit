@@ -1,0 +1,522 @@
+### YamlMime:ManagedReference
+items:
+- uid: VoxelBusters.ReportingServices.ReportingServiceManager
+  commentId: T:VoxelBusters.ReportingServices.ReportingServiceManager
+  id: ReportingServiceManager
+  parent: VoxelBusters.ReportingServices
+  children:
+  - VoxelBusters.ReportingServices.ReportingServiceManager.CreateReport(Asset[],EventCallback{VoxelBusters.ReportingServices.Report})
+  - VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithFile(System.String,System.String,EventCallback{VoxelBusters.ReportingServices.Report})
+  - VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithScreenRecording(EventCallback{VoxelBusters.ReportingServices.Report})
+  - VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithScreenShot(EventCallback{VoxelBusters.ReportingServices.Report})
+  - VoxelBusters.ReportingServices.ReportingServiceManager.CustomAssetDataProvider
+  - VoxelBusters.ReportingServices.ReportingServiceManager.CustomReportDataProvider
+  - VoxelBusters.ReportingServices.ReportingServiceManager.OnSingletonAwake
+  - VoxelBusters.ReportingServices.ReportingServiceManager.SetCustomService(VoxelBusters.ReportingServices.IReportingService)
+  langs:
+  - csharp
+  - vb
+  name: ReportingServiceManager
+  nameWithType: ReportingServiceManager
+  fullName: VoxelBusters.ReportingServices.ReportingServiceManager
+  type: Class
+  source:
+    id: ReportingServiceManager
+    path: ''
+    startLine: 1225
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nProvides an unified interface to interact with reporting service operations.\n"
+  example: []
+  syntax:
+    content: 'public class ReportingServiceManager : PrivateSingletonBehaviour<ReportingServiceManager>'
+    content.vb: >-
+      Public Class ReportingServiceManager
+          Inherits PrivateSingletonBehaviour(Of ReportingServiceManager)
+  inheritance:
+  - System.Object
+  modifiers.csharp:
+  - public
+  - class
+  modifiers.vb:
+  - Public
+  - Class
+- uid: VoxelBusters.ReportingServices.ReportingServiceManager.CustomAssetDataProvider
+  commentId: P:VoxelBusters.ReportingServices.ReportingServiceManager.CustomAssetDataProvider
+  id: CustomAssetDataProvider
+  parent: VoxelBusters.ReportingServices.ReportingServiceManager
+  langs:
+  - csharp
+  - vb
+  name: CustomAssetDataProvider
+  nameWithType: ReportingServiceManager.CustomAssetDataProvider
+  fullName: VoxelBusters.ReportingServices.ReportingServiceManager.CustomAssetDataProvider
+  type: Property
+  source:
+    id: CustomAssetDataProvider
+    path: ''
+    startLine: 1247
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nCustom <xref href=\"VoxelBusters.ReportingServices.IAssetDataProvider\" data-throw-if-not-resolved=\"false\"></xref> reference.\n"
+  example: []
+  syntax:
+    content: public static IAssetDataProvider CustomAssetDataProvider { get; set; }
+    parameters: []
+    return:
+      type: VoxelBusters.ReportingServices.IAssetDataProvider
+    content.vb: Public Shared Property CustomAssetDataProvider As IAssetDataProvider
+  overload: VoxelBusters.ReportingServices.ReportingServiceManager.CustomAssetDataProvider*
+  modifiers.csharp:
+  - public
+  - static
+  - get
+  - set
+  modifiers.vb:
+  - Public
+  - Shared
+- uid: VoxelBusters.ReportingServices.ReportingServiceManager.CustomReportDataProvider
+  commentId: P:VoxelBusters.ReportingServices.ReportingServiceManager.CustomReportDataProvider
+  id: CustomReportDataProvider
+  parent: VoxelBusters.ReportingServices.ReportingServiceManager
+  langs:
+  - csharp
+  - vb
+  name: CustomReportDataProvider
+  nameWithType: ReportingServiceManager.CustomReportDataProvider
+  fullName: VoxelBusters.ReportingServices.ReportingServiceManager.CustomReportDataProvider
+  type: Property
+  source:
+    id: CustomReportDataProvider
+    path: ''
+    startLine: 1256
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nCustom <xref href=\"VoxelBusters.ReportingServices.IReportDataProvider\" data-throw-if-not-resolved=\"false\"></xref> reference.\n"
+  example: []
+  syntax:
+    content: public static IReportDataProvider CustomReportDataProvider { get; set; }
+    parameters: []
+    return:
+      type: VoxelBusters.ReportingServices.IReportDataProvider
+    content.vb: Public Shared Property CustomReportDataProvider As IReportDataProvider
+  overload: VoxelBusters.ReportingServices.ReportingServiceManager.CustomReportDataProvider*
+  modifiers.csharp:
+  - public
+  - static
+  - get
+  - set
+  modifiers.vb:
+  - Public
+  - Shared
+- uid: VoxelBusters.ReportingServices.ReportingServiceManager.SetCustomService(VoxelBusters.ReportingServices.IReportingService)
+  commentId: M:VoxelBusters.ReportingServices.ReportingServiceManager.SetCustomService(VoxelBusters.ReportingServices.IReportingService)
+  id: SetCustomService(VoxelBusters.ReportingServices.IReportingService)
+  parent: VoxelBusters.ReportingServices.ReportingServiceManager
+  langs:
+  - csharp
+  - vb
+  name: SetCustomService(IReportingService)
+  nameWithType: ReportingServiceManager.SetCustomService(IReportingService)
+  fullName: VoxelBusters.ReportingServices.ReportingServiceManager.SetCustomService(VoxelBusters.ReportingServices.IReportingService)
+  type: Method
+  source:
+    id: SetCustomService
+    path: ''
+    startLine: 1282
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nSets the reference of the custom reporting service.\n"
+  example: []
+  syntax:
+    content: public static void SetCustomService(IReportingService service)
+    parameters:
+    - id: service
+      type: VoxelBusters.ReportingServices.IReportingService
+      description: The custom service.
+    content.vb: Public Shared Sub SetCustomService(service As IReportingService)
+  overload: VoxelBusters.ReportingServices.ReportingServiceManager.SetCustomService*
+  modifiers.csharp:
+  - public
+  - static
+  modifiers.vb:
+  - Public
+  - Shared
+- uid: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithScreenShot(EventCallback{VoxelBusters.ReportingServices.Report})
+  commentId: M:VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithScreenShot(EventCallback{VoxelBusters.ReportingServices.Report})
+  id: CreateReportWithScreenShot(EventCallback{VoxelBusters.ReportingServices.Report})
+  parent: VoxelBusters.ReportingServices.ReportingServiceManager
+  langs:
+  - csharp
+  - vb
+  name: CreateReportWithScreenShot(EventCallback<Report>)
+  nameWithType: ReportingServiceManager.CreateReportWithScreenShot(EventCallback<Report>)
+  fullName: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithScreenShot(EventCallback<VoxelBusters.ReportingServices.Report>)
+  type: Method
+  source:
+    id: CreateReportWithScreenShot
+    path: ''
+    startLine: 1293
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nCreates a new report.\n"
+  example: []
+  syntax:
+    content: public static void CreateReportWithScreenShot(EventCallback<Report> callback = null)
+    parameters:
+    - id: callback
+      type: EventCallback{VoxelBusters.ReportingServices.Report}
+      description: The callback handler function.
+    content.vb: Public Shared Sub CreateReportWithScreenShot(callback As EventCallback(Of Report) = Nothing)
+  overload: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithScreenShot*
+  nameWithType.vb: ReportingServiceManager.CreateReportWithScreenShot(EventCallback(Of Report))
+  modifiers.csharp:
+  - public
+  - static
+  modifiers.vb:
+  - Public
+  - Shared
+  fullName.vb: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithScreenShot(EventCallback(Of VoxelBusters.ReportingServices.Report))
+  name.vb: CreateReportWithScreenShot(EventCallback(Of Report))
+- uid: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithScreenRecording(EventCallback{VoxelBusters.ReportingServices.Report})
+  commentId: M:VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithScreenRecording(EventCallback{VoxelBusters.ReportingServices.Report})
+  id: CreateReportWithScreenRecording(EventCallback{VoxelBusters.ReportingServices.Report})
+  parent: VoxelBusters.ReportingServices.ReportingServiceManager
+  langs:
+  - csharp
+  - vb
+  name: CreateReportWithScreenRecording(EventCallback<Report>)
+  nameWithType: ReportingServiceManager.CreateReportWithScreenRecording(EventCallback<Report>)
+  fullName: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithScreenRecording(EventCallback<VoxelBusters.ReportingServices.Report>)
+  type: Method
+  source:
+    id: CreateReportWithScreenRecording
+    path: ''
+    startLine: 1320
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nCreates a new report.\n"
+  example: []
+  syntax:
+    content: public static void CreateReportWithScreenRecording(EventCallback<Report> callback = null)
+    parameters:
+    - id: callback
+      type: EventCallback{VoxelBusters.ReportingServices.Report}
+      description: The callback handler function.
+    content.vb: Public Shared Sub CreateReportWithScreenRecording(callback As EventCallback(Of Report) = Nothing)
+  overload: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithScreenRecording*
+  nameWithType.vb: ReportingServiceManager.CreateReportWithScreenRecording(EventCallback(Of Report))
+  modifiers.csharp:
+  - public
+  - static
+  modifiers.vb:
+  - Public
+  - Shared
+  fullName.vb: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithScreenRecording(EventCallback(Of VoxelBusters.ReportingServices.Report))
+  name.vb: CreateReportWithScreenRecording(EventCallback(Of Report))
+- uid: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithFile(System.String,System.String,EventCallback{VoxelBusters.ReportingServices.Report})
+  commentId: M:VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithFile(System.String,System.String,EventCallback{VoxelBusters.ReportingServices.Report})
+  id: CreateReportWithFile(System.String,System.String,EventCallback{VoxelBusters.ReportingServices.Report})
+  parent: VoxelBusters.ReportingServices.ReportingServiceManager
+  langs:
+  - csharp
+  - vb
+  name: CreateReportWithFile(String, String, EventCallback<Report>)
+  nameWithType: ReportingServiceManager.CreateReportWithFile(String, String, EventCallback<Report>)
+  fullName: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithFile(System.String, System.String, EventCallback<VoxelBusters.ReportingServices.Report>)
+  type: Method
+  source:
+    id: CreateReportWithFile
+    path: ''
+    startLine: 1349
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nCreates a new report.\n"
+  example: []
+  syntax:
+    content: public static void CreateReportWithFile(string path, string mimeType, EventCallback<Report> callback = null)
+    parameters:
+    - id: path
+      type: System.String
+      description: The path to the attachment.
+    - id: mimeType
+      type: System.String
+      description: The MIME type of the specified attachment.
+    - id: callback
+      type: EventCallback{VoxelBusters.ReportingServices.Report}
+      description: The callback handler function.
+    content.vb: Public Shared Sub CreateReportWithFile(path As String, mimeType As String, callback As EventCallback(Of Report) = Nothing)
+  overload: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithFile*
+  nameWithType.vb: ReportingServiceManager.CreateReportWithFile(String, String, EventCallback(Of Report))
+  modifiers.csharp:
+  - public
+  - static
+  modifiers.vb:
+  - Public
+  - Shared
+  fullName.vb: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithFile(System.String, System.String, EventCallback(Of VoxelBusters.ReportingServices.Report))
+  name.vb: CreateReportWithFile(String, String, EventCallback(Of Report))
+- uid: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReport(Asset[],EventCallback{VoxelBusters.ReportingServices.Report})
+  commentId: M:VoxelBusters.ReportingServices.ReportingServiceManager.CreateReport(Asset[],EventCallback{VoxelBusters.ReportingServices.Report})
+  id: CreateReport(Asset[],EventCallback{VoxelBusters.ReportingServices.Report})
+  parent: VoxelBusters.ReportingServices.ReportingServiceManager
+  langs:
+  - csharp
+  - vb
+  name: CreateReport(Asset[], EventCallback<Report>)
+  nameWithType: ReportingServiceManager.CreateReport(Asset[], EventCallback<Report>)
+  fullName: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReport(Asset[], EventCallback<VoxelBusters.ReportingServices.Report>)
+  type: Method
+  source:
+    id: CreateReport
+    path: ''
+    startLine: 1379
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nCreates a new report.\n"
+  example: []
+  syntax:
+    content: public static void CreateReport(Asset[] attachments, EventCallback<Report> callback = null)
+    parameters:
+    - id: attachments
+      type: Asset[]
+      description: Adds the specified data as an attachment.
+    - id: callback
+      type: EventCallback{VoxelBusters.ReportingServices.Report}
+      description: The callback handler function.
+    content.vb: Public Shared Sub CreateReport(attachments As Asset(), callback As EventCallback(Of Report) = Nothing)
+  overload: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReport*
+  nameWithType.vb: ReportingServiceManager.CreateReport(Asset(), EventCallback(Of Report))
+  modifiers.csharp:
+  - public
+  - static
+  modifiers.vb:
+  - Public
+  - Shared
+  fullName.vb: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReport(Asset(), EventCallback(Of VoxelBusters.ReportingServices.Report))
+  name.vb: CreateReport(Asset(), EventCallback(Of Report))
+- uid: VoxelBusters.ReportingServices.ReportingServiceManager.OnSingletonAwake
+  commentId: M:VoxelBusters.ReportingServices.ReportingServiceManager.OnSingletonAwake
+  id: OnSingletonAwake
+  parent: VoxelBusters.ReportingServices.ReportingServiceManager
+  langs:
+  - csharp
+  - vb
+  name: OnSingletonAwake()
+  nameWithType: ReportingServiceManager.OnSingletonAwake()
+  fullName: VoxelBusters.ReportingServices.ReportingServiceManager.OnSingletonAwake()
+  type: Method
+  source:
+    id: OnSingletonAwake
+    path: ''
+    startLine: 1455
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  syntax:
+    content: protected override void OnSingletonAwake()
+    content.vb: Protected Overrides Sub OnSingletonAwake
+  overload: VoxelBusters.ReportingServices.ReportingServiceManager.OnSingletonAwake*
+  modifiers.csharp:
+  - protected
+  - override
+  modifiers.vb:
+  - Protected
+  - Overrides
+references:
+- uid: VoxelBusters.ReportingServices
+  commentId: N:VoxelBusters.ReportingServices
+  name: VoxelBusters.ReportingServices
+  nameWithType: VoxelBusters.ReportingServices
+  fullName: VoxelBusters.ReportingServices
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  name: Object
+  nameWithType: Object
+  fullName: System.Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: VoxelBusters.ReportingServices.IAssetDataProvider
+  commentId: T:VoxelBusters.ReportingServices.IAssetDataProvider
+  parent: VoxelBusters.ReportingServices
+  name: IAssetDataProvider
+  nameWithType: IAssetDataProvider
+  fullName: VoxelBusters.ReportingServices.IAssetDataProvider
+- uid: VoxelBusters.ReportingServices.ReportingServiceManager.CustomAssetDataProvider*
+  commentId: Overload:VoxelBusters.ReportingServices.ReportingServiceManager.CustomAssetDataProvider
+  name: CustomAssetDataProvider
+  nameWithType: ReportingServiceManager.CustomAssetDataProvider
+  fullName: VoxelBusters.ReportingServices.ReportingServiceManager.CustomAssetDataProvider
+- uid: VoxelBusters.ReportingServices.IReportDataProvider
+  commentId: T:VoxelBusters.ReportingServices.IReportDataProvider
+  parent: VoxelBusters.ReportingServices
+  name: IReportDataProvider
+  nameWithType: IReportDataProvider
+  fullName: VoxelBusters.ReportingServices.IReportDataProvider
+- uid: VoxelBusters.ReportingServices.ReportingServiceManager.CustomReportDataProvider*
+  commentId: Overload:VoxelBusters.ReportingServices.ReportingServiceManager.CustomReportDataProvider
+  name: CustomReportDataProvider
+  nameWithType: ReportingServiceManager.CustomReportDataProvider
+  fullName: VoxelBusters.ReportingServices.ReportingServiceManager.CustomReportDataProvider
+- uid: VoxelBusters.ReportingServices.ReportingServiceManager.SetCustomService*
+  commentId: Overload:VoxelBusters.ReportingServices.ReportingServiceManager.SetCustomService
+  name: SetCustomService
+  nameWithType: ReportingServiceManager.SetCustomService
+  fullName: VoxelBusters.ReportingServices.ReportingServiceManager.SetCustomService
+- uid: VoxelBusters.ReportingServices.IReportingService
+  commentId: T:VoxelBusters.ReportingServices.IReportingService
+  parent: VoxelBusters.ReportingServices
+  name: IReportingService
+  nameWithType: IReportingService
+  fullName: VoxelBusters.ReportingServices.IReportingService
+- uid: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithScreenShot*
+  commentId: Overload:VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithScreenShot
+  name: CreateReportWithScreenShot
+  nameWithType: ReportingServiceManager.CreateReportWithScreenShot
+  fullName: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithScreenShot
+- uid: EventCallback{VoxelBusters.ReportingServices.Report}
+  commentId: '!:EventCallback{VoxelBusters.ReportingServices.Report}'
+  definition: EventCallback`1
+  name: EventCallback<Report>
+  nameWithType: EventCallback<Report>
+  fullName: EventCallback<VoxelBusters.ReportingServices.Report>
+  nameWithType.vb: EventCallback(Of Report)
+  fullName.vb: EventCallback(Of VoxelBusters.ReportingServices.Report)
+  name.vb: EventCallback(Of Report)
+  spec.csharp:
+  - uid: EventCallback`1
+    name: EventCallback
+    nameWithType: EventCallback
+    fullName: EventCallback
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - uid: VoxelBusters.ReportingServices.Report
+    name: Report
+    nameWithType: Report
+    fullName: VoxelBusters.ReportingServices.Report
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: EventCallback`1
+    name: EventCallback
+    nameWithType: EventCallback
+    fullName: EventCallback
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - uid: VoxelBusters.ReportingServices.Report
+    name: Report
+    nameWithType: Report
+    fullName: VoxelBusters.ReportingServices.Report
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: EventCallback`1
+  isExternal: true
+  name: EventCallback<>
+  nameWithType: EventCallback<>
+  fullName: EventCallback<>
+  nameWithType.vb: EventCallback(Of )
+  fullName.vb: EventCallback(Of )
+  name.vb: EventCallback(Of )
+  spec.csharp:
+  - uid: EventCallback`1
+    name: EventCallback
+    nameWithType: EventCallback
+    fullName: EventCallback
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: EventCallback`1
+    name: EventCallback
+    nameWithType: EventCallback
+    fullName: EventCallback
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithScreenRecording*
+  commentId: Overload:VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithScreenRecording
+  name: CreateReportWithScreenRecording
+  nameWithType: ReportingServiceManager.CreateReportWithScreenRecording
+  fullName: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithScreenRecording
+- uid: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithFile*
+  commentId: Overload:VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithFile
+  name: CreateReportWithFile
+  nameWithType: ReportingServiceManager.CreateReportWithFile
+  fullName: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReportWithFile
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  name: String
+  nameWithType: String
+  fullName: System.String
+- uid: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReport*
+  commentId: Overload:VoxelBusters.ReportingServices.ReportingServiceManager.CreateReport
+  name: CreateReport
+  nameWithType: ReportingServiceManager.CreateReport
+  fullName: VoxelBusters.ReportingServices.ReportingServiceManager.CreateReport
+- uid: Asset[]
+  isExternal: true
+  name: Asset[]
+  nameWithType: Asset[]
+  fullName: Asset[]
+  nameWithType.vb: Asset()
+  fullName.vb: Asset()
+  name.vb: Asset()
+  spec.csharp:
+  - uid: Asset
+    name: Asset
+    nameWithType: Asset
+    fullName: Asset
+    isExternal: true
+  - name: '[]'
+    nameWithType: '[]'
+    fullName: '[]'
+  spec.vb:
+  - uid: Asset
+    name: Asset
+    nameWithType: Asset
+    fullName: Asset
+    isExternal: true
+  - name: ()
+    nameWithType: ()
+    fullName: ()
+- uid: VoxelBusters.ReportingServices.ReportingServiceManager.OnSingletonAwake*
+  commentId: Overload:VoxelBusters.ReportingServices.ReportingServiceManager.OnSingletonAwake
+  name: OnSingletonAwake
+  nameWithType: ReportingServiceManager.OnSingletonAwake
+  fullName: VoxelBusters.ReportingServices.ReportingServiceManager.OnSingletonAwake

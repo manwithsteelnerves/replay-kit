@@ -1,0 +1,1633 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 688406a3a96e8a143b9baa6dc52ef9ac, type: 3}
+  m_Name: BuildAssetBundles.rock.job
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: Id
+      Entry: 2
+      Data: 915711cd220a48a19604c7927fd401ca
+    - Name: Steps
+      Entry: 7
+      Data: 0|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: 1|HardCodeLab.RockTomate.Steps.GroupStep, RockTomate.Steps
+    - Name: _id
+      Entry: 2
+      Data: 75612c1be3b74fdfbb55d32c9b296a42
+    - Name: BreakHere
+      Entry: 5
+      Data: false
+    - Name: Enabled
+      Entry: 5
+      Data: true
+    - Name: Notes
+      Entry: 1
+      Data: Build asset bundles for all platforms
+    - Name: IsSuppressed
+      Entry: 5
+      Data: false
+    - Name: Formulas
+      Entry: 7
+      Data: 2|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
+        RockTomate.Core]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 3|System.Collections.Generic.GenericEqualityComparer`1[[System.String,
+        mscorlib]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: OutputFieldData
+      Entry: 7
+      Data: 4|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
+        RockTomate.Core]], mscorlib
+    - Name: comparer
+      Entry: 9
+      Data: 3
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: IsSuccess
+    - Name: $v
+      Entry: 7
+      Data: 5|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: InnerScope
+      Entry: 7
+      Data: 6|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
+    - Name: _currentIndex
+      Entry: 3
+      Data: -1
+    - Name: _breakpointHit
+      Entry: 5
+      Data: false
+    - Name: Steps
+      Entry: 7
+      Data: 7|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 8|HardCodeLab.RockTomate.Steps.LoopStep, RockTomate.Steps
+    - Name: _id
+      Entry: 2
+      Data: b59d708fe01449a48916c64c5116159a
+    - Name: BreakHere
+      Entry: 5
+      Data: false
+    - Name: Enabled
+      Entry: 5
+      Data: true
+    - Name: Notes
+      Entry: 1
+      Data: Iterate through all possible platforms
+    - Name: IsSuppressed
+      Entry: 5
+      Data: false
+    - Name: Formulas
+      Entry: 7
+      Data: 9|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
+        RockTomate.Core]], mscorlib
+    - Name: comparer
+      Entry: 9
+      Data: 3
+    - Name: 
+      Entry: 12
+      Data: 3
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: ItemList
+    - Name: $v
+      Entry: 7
+      Data: 10|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+    - Name: MainFormula
+      Entry: 7
+      Data: 11|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: System.Collections.IEnumerable
+    - Name: _targetType
+      Entry: 7
+      Data: 12|System.MonoType, mscorlib
+    - Name: 
+      Entry: 1
+      Data: System.Collections.IEnumerable, mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Enabled
+      Entry: 5
+      Data: true
+    - Name: Content
+      Entry: 1
+      Data: '%TargetPlatforms%'
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ChildFormulas
+      Entry: 7
+      Data: 13|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: IteratorName
+    - Name: $v
+      Entry: 7
+      Data: 14|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+    - Name: MainFormula
+      Entry: 7
+      Data: 15|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: System.String
+    - Name: _targetType
+      Entry: 7
+      Data: 16|System.MonoType, mscorlib
+    - Name: 
+      Entry: 1
+      Data: System.String, mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Enabled
+      Entry: 5
+      Data: false
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ChildFormulas
+      Entry: 7
+      Data: 17|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: IndexCountName
+    - Name: $v
+      Entry: 7
+      Data: 18|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+    - Name: MainFormula
+      Entry: 7
+      Data: 19|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: System.String
+    - Name: _targetType
+      Entry: 9
+      Data: 16
+    - Name: Enabled
+      Entry: 5
+      Data: false
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ChildFormulas
+      Entry: 7
+      Data: 20|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: OutputFieldData
+      Entry: 7
+      Data: 21|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
+        RockTomate.Core]], mscorlib
+    - Name: comparer
+      Entry: 9
+      Data: 3
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: IsSuccess
+    - Name: $v
+      Entry: 7
+      Data: 22|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: InnerScope
+      Entry: 7
+      Data: 23|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
+    - Name: _currentIndex
+      Entry: 3
+      Data: -1
+    - Name: _breakpointHit
+      Entry: 5
+      Data: false
+    - Name: Steps
+      Entry: 7
+      Data: 24|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 25|HardCodeLab.RockTomate.Steps.BuildAssetBundleStep, RockTomate.Steps
+    - Name: _id
+      Entry: 2
+      Data: 0acfe10b7325407d989717c4d865ae2d
+    - Name: BreakHere
+      Entry: 5
+      Data: false
+    - Name: Enabled
+      Entry: 5
+      Data: true
+    - Name: Notes
+      Entry: 1
+      Data: Build an asset bundle
+    - Name: IsSuppressed
+      Entry: 5
+      Data: false
+    - Name: Formulas
+      Entry: 7
+      Data: 26|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
+        RockTomate.Core]], mscorlib
+    - Name: comparer
+      Entry: 9
+      Data: 3
+    - Name: 
+      Entry: 12
+      Data: 12
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: OutputPath
+    - Name: $v
+      Entry: 7
+      Data: 27|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+    - Name: MainFormula
+      Entry: 7
+      Data: 28|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: System.String
+    - Name: _targetType
+      Entry: 9
+      Data: 16
+    - Name: Enabled
+      Entry: 5
+      Data: true
+    - Name: Content
+      Entry: 1
+      Data: '%output_dir%/%platform%/asset_bundle/'
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ChildFormulas
+      Entry: 7
+      Data: 29|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: BuildTarget
+    - Name: $v
+      Entry: 7
+      Data: 30|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+    - Name: MainFormula
+      Entry: 7
+      Data: 31|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: UnityEditor.BuildTarget
+    - Name: _targetType
+      Entry: 7
+      Data: 32|System.MonoType, mscorlib
+    - Name: 
+      Entry: 1
+      Data: UnityEditor.BuildTarget, UnityEditor
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Enabled
+      Entry: 5
+      Data: true
+    - Name: Content
+      Entry: 1
+      Data: '%platform%'
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ChildFormulas
+      Entry: 7
+      Data: 33|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: Compression
+    - Name: $v
+      Entry: 7
+      Data: 34|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+    - Name: MainFormula
+      Entry: 7
+      Data: 35|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: HardCodeLab.RockTomate.Steps.BuildAssetBundleStep+CompressionType
+    - Name: _targetType
+      Entry: 7
+      Data: 36|System.MonoType, mscorlib
+    - Name: 
+      Entry: 1
+      Data: HardCodeLab.RockTomate.Steps.BuildAssetBundleStep+CompressionType, RockTomate.Steps
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Enabled
+      Entry: 5
+      Data: false
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ChildFormulas
+      Entry: 7
+      Data: 37|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: AppendHash
+    - Name: $v
+      Entry: 7
+      Data: 38|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+    - Name: MainFormula
+      Entry: 7
+      Data: 39|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: System.Boolean
+    - Name: _targetType
+      Entry: 7
+      Data: 40|System.MonoType, mscorlib
+    - Name: 
+      Entry: 1
+      Data: System.Boolean, mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Enabled
+      Entry: 5
+      Data: false
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ChildFormulas
+      Entry: 7
+      Data: 41|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: ForceRebuild
+    - Name: $v
+      Entry: 7
+      Data: 42|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+    - Name: MainFormula
+      Entry: 7
+      Data: 43|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: System.Boolean
+    - Name: _targetType
+      Entry: 9
+      Data: 40
+    - Name: Enabled
+      Entry: 5
+      Data: false
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ChildFormulas
+      Entry: 7
+      Data: 44|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: DeterministicAssetBundle
+    - Name: $v
+      Entry: 7
+      Data: 45|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+    - Name: MainFormula
+      Entry: 7
+      Data: 46|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: System.Boolean
+    - Name: _targetType
+      Entry: 9
+      Data: 40
+    - Name: Enabled
+      Entry: 5
+      Data: false
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ChildFormulas
+      Entry: 7
+      Data: 47|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: DryRunBuild
+    - Name: $v
+      Entry: 7
+      Data: 48|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+    - Name: MainFormula
+      Entry: 7
+      Data: 49|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: System.Boolean
+    - Name: _targetType
+      Entry: 9
+      Data: 40
+    - Name: Enabled
+      Entry: 5
+      Data: false
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ChildFormulas
+      Entry: 7
+      Data: 50|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: StrictMode
+    - Name: $v
+      Entry: 7
+      Data: 51|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+    - Name: MainFormula
+      Entry: 7
+      Data: 52|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: System.Boolean
+    - Name: _targetType
+      Entry: 9
+      Data: 40
+    - Name: Enabled
+      Entry: 5
+      Data: false
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ChildFormulas
+      Entry: 7
+      Data: 53|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: LoadAssetByFileName
+    - Name: $v
+      Entry: 7
+      Data: 54|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+    - Name: MainFormula
+      Entry: 7
+      Data: 55|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: System.Boolean
+    - Name: _targetType
+      Entry: 9
+      Data: 40
+    - Name: Enabled
+      Entry: 5
+      Data: false
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ChildFormulas
+      Entry: 7
+      Data: 56|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: LoadAssetByFileNameWithExtension
+    - Name: $v
+      Entry: 7
+      Data: 57|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+    - Name: MainFormula
+      Entry: 7
+      Data: 58|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: System.Boolean
+    - Name: _targetType
+      Entry: 9
+      Data: 40
+    - Name: Enabled
+      Entry: 5
+      Data: false
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ChildFormulas
+      Entry: 7
+      Data: 59|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: EnableWriteTypeTree
+    - Name: $v
+      Entry: 7
+      Data: 60|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+    - Name: MainFormula
+      Entry: 7
+      Data: 61|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: System.Boolean
+    - Name: _targetType
+      Entry: 9
+      Data: 40
+    - Name: Enabled
+      Entry: 5
+      Data: false
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ChildFormulas
+      Entry: 7
+      Data: 62|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: IgnoreTypeTreeChanges
+    - Name: $v
+      Entry: 7
+      Data: 63|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+    - Name: MainFormula
+      Entry: 7
+      Data: 64|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: System.Boolean
+    - Name: _targetType
+      Entry: 9
+      Data: 40
+    - Name: Enabled
+      Entry: 5
+      Data: false
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ChildFormulas
+      Entry: 7
+      Data: 65|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: OutputFieldData
+      Entry: 7
+      Data: 66|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
+        RockTomate.Core]], mscorlib
+    - Name: comparer
+      Entry: 9
+      Data: 3
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: IsSuccess
+    - Name: $v
+      Entry: 7
+      Data: 67|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: InnerScope
+      Entry: 7
+      Data: 68|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
+    - Name: _currentIndex
+      Entry: 3
+      Data: -1
+    - Name: _breakpointHit
+      Entry: 5
+      Data: false
+    - Name: Steps
+      Entry: 7
+      Data: 69|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Request
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: OutputPath
+      Entry: 1
+      Data: 
+    - Name: BuildTarget
+      Entry: 3
+      Data: 18446744073709551614
+    - Name: Compression
+      Entry: 3
+      Data: 0
+    - Name: AppendHash
+      Entry: 5
+      Data: false
+    - Name: ForceRebuild
+      Entry: 5
+      Data: false
+    - Name: DeterministicAssetBundle
+      Entry: 5
+      Data: false
+    - Name: DryRunBuild
+      Entry: 5
+      Data: false
+    - Name: StrictMode
+      Entry: 5
+      Data: false
+    - Name: LoadAssetByFileName
+      Entry: 5
+      Data: true
+    - Name: LoadAssetByFileNameWithExtension
+      Entry: 5
+      Data: true
+    - Name: EnableWriteTypeTree
+      Entry: 5
+      Data: true
+    - Name: IgnoreTypeTreeChanges
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Request
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: IteratorName
+      Entry: 1
+      Data: platform
+    - Name: IndexCountName
+      Entry: 1
+      Data: index
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Request
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 70|HardCodeLab.RockTomate.Steps.IfStatementStep, RockTomate.Steps
+    - Name: _id
+      Entry: 2
+      Data: 140f75413595437ca57ba83dbe3e0b38
+    - Name: BreakHere
+      Entry: 5
+      Data: false
+    - Name: Enabled
+      Entry: 5
+      Data: true
+    - Name: Notes
+      Entry: 6
+      Data: 
+    - Name: IsSuppressed
+      Entry: 5
+      Data: false
+    - Name: Formulas
+      Entry: 7
+      Data: 71|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
+        RockTomate.Core]], mscorlib
+    - Name: comparer
+      Entry: 9
+      Data: 3
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: ConditionCollection
+    - Name: $v
+      Entry: 7
+      Data: 72|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+    - Name: MainFormula
+      Entry: 7
+      Data: 73|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: HardCodeLab.RockTomate.Core.Data.ConditionCollection
+    - Name: _targetType
+      Entry: 7
+      Data: 74|System.MonoType, mscorlib
+    - Name: 
+      Entry: 1
+      Data: HardCodeLab.RockTomate.Core.Data.ConditionCollection, RockTomate.Core
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Enabled
+      Entry: 5
+      Data: false
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ChildFormulas
+      Entry: 7
+      Data: 75|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: OutputFieldData
+      Entry: 7
+      Data: 76|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
+        RockTomate.Core]], mscorlib
+    - Name: comparer
+      Entry: 9
+      Data: 3
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: IsSuccess
+    - Name: $v
+      Entry: 7
+      Data: 77|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: InnerScope
+      Entry: 7
+      Data: 78|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
+    - Name: _currentIndex
+      Entry: 3
+      Data: -1
+    - Name: _breakpointHit
+      Entry: 5
+      Data: false
+    - Name: Steps
+      Entry: 7
+      Data: 79|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 80|HardCodeLab.RockTomate.Steps.OpenFileFolderStep, RockTomate.Steps
+    - Name: _id
+      Entry: 2
+      Data: e3e1b0b58a234363b3d785ae55824204
+    - Name: BreakHere
+      Entry: 5
+      Data: false
+    - Name: Enabled
+      Entry: 5
+      Data: true
+    - Name: Notes
+      Entry: 1
+      Data: Opens a folder
+    - Name: IsSuppressed
+      Entry: 5
+      Data: false
+    - Name: Formulas
+      Entry: 7
+      Data: 81|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
+        RockTomate.Core]], mscorlib
+    - Name: comparer
+      Entry: 9
+      Data: 3
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: Path
+    - Name: $v
+      Entry: 7
+      Data: 82|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+    - Name: MainFormula
+      Entry: 7
+      Data: 83|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: System.String
+    - Name: _targetType
+      Entry: 9
+      Data: 16
+    - Name: Enabled
+      Entry: 5
+      Data: true
+    - Name: Content
+      Entry: 1
+      Data: '%output_dir%'
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ChildFormulas
+      Entry: 7
+      Data: 84|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: OutputFieldData
+      Entry: 7
+      Data: 85|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
+        RockTomate.Core]], mscorlib
+    - Name: comparer
+      Entry: 9
+      Data: 3
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: IsSuccess
+    - Name: $v
+      Entry: 7
+      Data: 86|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: InnerScope
+      Entry: 7
+      Data: 87|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
+    - Name: _currentIndex
+      Entry: 3
+      Data: -1
+    - Name: _breakpointHit
+      Entry: 5
+      Data: false
+    - Name: Steps
+      Entry: 7
+      Data: 88|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Request
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Path
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Request
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ConditionCollection
+      Entry: 7
+      Data: 89|HardCodeLab.RockTomate.Core.Data.ConditionCollection, RockTomate.Core
+    - Name: Conditions
+      Entry: 7
+      Data: 90|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Condition,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 91|HardCodeLab.RockTomate.Core.Data.BoolCondition, RockTomate.Core
+    - Name: OperatorType
+      Entry: 3
+      Data: 0
+    - Name: ValueField1
+      Entry: 7
+      Data: 92|HardCodeLab.RockTomate.Core.Data.Field`1[[System.Boolean, mscorlib]],
+        RockTomate.Core
+    - Name: _returnTypeName
+      Entry: 6
+      Data: 
+    - Name: _returnType
+      Entry: 9
+      Data: 40
+    - Name: Id
+      Entry: 2
+      Data: 00000000000000000000000000000000
+    - Name: Name
+      Entry: 1
+      Data: ValueField1
+    - Name: IsReadOnly
+      Entry: 5
+      Data: false
+    - Name: Formula
+      Entry: 7
+      Data: 93|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: System.Boolean
+    - Name: _targetType
+      Entry: 9
+      Data: 40
+    - Name: Enabled
+      Entry: 5
+      Data: true
+    - Name: Content
+      Entry: 1
+      Data: '%open_when_done%'
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: _value
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ValueField2
+      Entry: 7
+      Data: 94|HardCodeLab.RockTomate.Core.Data.Field`1[[System.Boolean, mscorlib]],
+        RockTomate.Core
+    - Name: _returnTypeName
+      Entry: 6
+      Data: 
+    - Name: _returnType
+      Entry: 9
+      Data: 40
+    - Name: Id
+      Entry: 2
+      Data: 00000000000000000000000000000000
+    - Name: Name
+      Entry: 1
+      Data: ValueField2
+    - Name: IsReadOnly
+      Entry: 5
+      Data: false
+    - Name: Formula
+      Entry: 7
+      Data: 95|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: System.Boolean
+    - Name: _targetType
+      Entry: 9
+      Data: 40
+    - Name: Enabled
+      Entry: 5
+      Data: false
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: _value
+      Entry: 5
+      Data: true
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: FieldsMode
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: JoiningOperatorType
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Variables
+      Entry: 7
+      Data: 96|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.BaseField,
+        RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: 97|HardCodeLab.RockTomate.Core.Data.Field`1[[System.String, mscorlib]],
+        RockTomate.Core
+    - Name: _returnTypeName
+      Entry: 6
+      Data: 
+    - Name: _returnType
+      Entry: 9
+      Data: 16
+    - Name: Id
+      Entry: 2
+      Data: 00000000000000000000000000000000
+    - Name: Name
+      Entry: 1
+      Data: output_dir
+    - Name: IsReadOnly
+      Entry: 5
+      Data: false
+    - Name: Formula
+      Entry: 7
+      Data: 98|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: System.String
+    - Name: _targetType
+      Entry: 9
+      Data: 16
+    - Name: Enabled
+      Entry: 5
+      Data: true
+    - Name: Content
+      Entry: 1
+      Data: '%DesktopDir%/%ProductName%_Builds'
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: _value
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 99|HardCodeLab.RockTomate.Core.Data.Field`1[[System.Boolean, mscorlib]],
+        RockTomate.Core
+    - Name: _returnTypeName
+      Entry: 6
+      Data: 
+    - Name: _returnType
+      Entry: 9
+      Data: 40
+    - Name: Id
+      Entry: 2
+      Data: 00000000000000000000000000000000
+    - Name: Name
+      Entry: 1
+      Data: open_when_done
+    - Name: IsReadOnly
+      Entry: 5
+      Data: false
+    - Name: Formula
+      Entry: 7
+      Data: 100|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: System.Boolean
+    - Name: _targetType
+      Entry: 9
+      Data: 40
+    - Name: Enabled
+      Entry: 5
+      Data: false
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: _value
+      Entry: 5
+      Data: true
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ExternalVariableBanks
+      Entry: 7
+      Data: 101|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Field`1[[HardCodeLab.RockTomate.Core.Data.VariableBank,
+        RockTomate.Core]], RockTomate.Core]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 

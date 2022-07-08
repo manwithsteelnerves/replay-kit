@@ -1,0 +1,106 @@
+### YamlMime:ManagedReference
+items:
+- uid: VoxelBusters.ReportingServices.ReportingServiceType
+  commentId: T:VoxelBusters.ReportingServices.ReportingServiceType
+  id: ReportingServiceType
+  parent: VoxelBusters.ReportingServices
+  children:
+  - VoxelBusters.ReportingServices.ReportingServiceType.Custom
+  - VoxelBusters.ReportingServices.ReportingServiceType.Trello
+  langs:
+  - csharp
+  - vb
+  name: ReportingServiceType
+  nameWithType: ReportingServiceType
+  fullName: VoxelBusters.ReportingServices.ReportingServiceType
+  type: Enum
+  source:
+    id: ReportingServiceType
+    path: ''
+    startLine: 1011
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nDefines all the supported reporting service types.\n"
+  example: []
+  syntax:
+    content: public enum ReportingServiceType
+    content.vb: Public Enum ReportingServiceType
+  modifiers.csharp:
+  - public
+  - enum
+  modifiers.vb:
+  - Public
+  - Enum
+- uid: VoxelBusters.ReportingServices.ReportingServiceType.Trello
+  commentId: F:VoxelBusters.ReportingServices.ReportingServiceType.Trello
+  id: Trello
+  parent: VoxelBusters.ReportingServices.ReportingServiceType
+  langs:
+  - csharp
+  - vb
+  name: Trello
+  nameWithType: ReportingServiceType.Trello
+  fullName: VoxelBusters.ReportingServices.ReportingServiceType.Trello
+  type: Field
+  source:
+    id: Trello
+    path: ''
+    startLine: 1015
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: 'Indicates that system will use Trello service. '
+  example: []
+  syntax:
+    content: Trello = 1
+    return:
+      type: VoxelBusters.ReportingServices.ReportingServiceType
+  modifiers.csharp:
+  - public
+  - const
+  modifiers.vb:
+  - Public
+  - Const
+- uid: VoxelBusters.ReportingServices.ReportingServiceType.Custom
+  commentId: F:VoxelBusters.ReportingServices.ReportingServiceType.Custom
+  id: Custom
+  parent: VoxelBusters.ReportingServices.ReportingServiceType
+  langs:
+  - csharp
+  - vb
+  name: Custom
+  nameWithType: ReportingServiceType.Custom
+  fullName: VoxelBusters.ReportingServices.ReportingServiceType.Custom
+  type: Field
+  source:
+    id: Custom
+    path: ''
+    startLine: 1018
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: Indicates that system will use custom reporting.
+  example: []
+  syntax:
+    content: Custom = 2
+    return:
+      type: VoxelBusters.ReportingServices.ReportingServiceType
+  modifiers.csharp:
+  - public
+  - const
+  modifiers.vb:
+  - Public
+  - Const
+references:
+- uid: VoxelBusters.ReportingServices
+  commentId: N:VoxelBusters.ReportingServices
+  name: VoxelBusters.ReportingServices
+  nameWithType: VoxelBusters.ReportingServices
+  fullName: VoxelBusters.ReportingServices
+- uid: VoxelBusters.ReportingServices.ReportingServiceType
+  commentId: T:VoxelBusters.ReportingServices.ReportingServiceType
+  parent: VoxelBusters.ReportingServices
+  name: ReportingServiceType
+  nameWithType: ReportingServiceType
+  fullName: VoxelBusters.ReportingServices.ReportingServiceType

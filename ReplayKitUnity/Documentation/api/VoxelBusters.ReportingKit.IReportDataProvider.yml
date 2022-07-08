@@ -1,0 +1,264 @@
+### YamlMime:ManagedReference
+items:
+- uid: VoxelBusters.ReportingKit.IReportDataProvider
+  commentId: T:VoxelBusters.ReportingKit.IReportDataProvider
+  id: IReportDataProvider
+  parent: VoxelBusters.ReportingKit
+  children:
+  - VoxelBusters.ReportingKit.IReportDataProvider.GetAdditionalInfo
+  - VoxelBusters.ReportingKit.IReportDataProvider.GetApplicationInfo
+  - VoxelBusters.ReportingKit.IReportDataProvider.GetSystemInfo
+  langs:
+  - csharp
+  - vb
+  name: IReportDataProvider
+  nameWithType: IReportDataProvider
+  fullName: VoxelBusters.ReportingKit.IReportDataProvider
+  type: Interface
+  source:
+    id: IReportDataProvider
+    path: ''
+    startLine: 6451
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nInterface provides api&apos;s to access information useful to generate <xref href=\"VoxelBusters.ReportingKit.Report\" data-throw-if-not-resolved=\"false\"></xref>.\n"
+  example: []
+  syntax:
+    content: public interface IReportDataProvider
+    content.vb: Public Interface IReportDataProvider
+  modifiers.csharp:
+  - public
+  - interface
+  modifiers.vb:
+  - Public
+  - Interface
+- uid: VoxelBusters.ReportingKit.IReportDataProvider.GetApplicationInfo
+  commentId: M:VoxelBusters.ReportingKit.IReportDataProvider.GetApplicationInfo
+  id: GetApplicationInfo
+  parent: VoxelBusters.ReportingKit.IReportDataProvider
+  langs:
+  - csharp
+  - vb
+  name: GetApplicationInfo()
+  nameWithType: IReportDataProvider.GetApplicationInfo()
+  fullName: VoxelBusters.ReportingKit.IReportDataProvider.GetApplicationInfo()
+  type: Method
+  source:
+    id: GetApplicationInfo
+    path: ''
+    startLine: 6460
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nReturns the runtime application data.\n"
+  example: []
+  syntax:
+    content: ApplicationInfo GetApplicationInfo()
+    return:
+      type: VoxelBusters.ReportingKit.ApplicationInfo
+      description: The runtime application data.
+    content.vb: Function GetApplicationInfo As ApplicationInfo
+  overload: VoxelBusters.ReportingKit.IReportDataProvider.GetApplicationInfo*
+- uid: VoxelBusters.ReportingKit.IReportDataProvider.GetSystemInfo
+  commentId: M:VoxelBusters.ReportingKit.IReportDataProvider.GetSystemInfo
+  id: GetSystemInfo
+  parent: VoxelBusters.ReportingKit.IReportDataProvider
+  langs:
+  - csharp
+  - vb
+  name: GetSystemInfo()
+  nameWithType: IReportDataProvider.GetSystemInfo()
+  fullName: VoxelBusters.ReportingKit.IReportDataProvider.GetSystemInfo()
+  type: Method
+  source:
+    id: GetSystemInfo
+    path: ''
+    startLine: 6466
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nReturns the system information.\n"
+  example: []
+  syntax:
+    content: SystemInfo GetSystemInfo()
+    return:
+      type: VoxelBusters.ReportingKit.SystemInfo
+      description: The system information.
+    content.vb: Function GetSystemInfo As SystemInfo
+  overload: VoxelBusters.ReportingKit.IReportDataProvider.GetSystemInfo*
+- uid: VoxelBusters.ReportingKit.IReportDataProvider.GetAdditionalInfo
+  commentId: M:VoxelBusters.ReportingKit.IReportDataProvider.GetAdditionalInfo
+  id: GetAdditionalInfo
+  parent: VoxelBusters.ReportingKit.IReportDataProvider
+  langs:
+  - csharp
+  - vb
+  name: GetAdditionalInfo()
+  nameWithType: IReportDataProvider.GetAdditionalInfo()
+  fullName: VoxelBusters.ReportingKit.IReportDataProvider.GetAdditionalInfo()
+  type: Method
+  source:
+    id: GetAdditionalInfo
+    path: ''
+    startLine: 6472
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nReturns the application specific custom information.\n"
+  example: []
+  syntax:
+    content: Dictionary<string, string> GetAdditionalInfo()
+    return:
+      type: Dictionary{System.String,System.String}
+      description: Collection of custom information.
+    content.vb: Function GetAdditionalInfo As Dictionary(Of String, String)
+  overload: VoxelBusters.ReportingKit.IReportDataProvider.GetAdditionalInfo*
+references:
+- uid: VoxelBusters.ReportingKit.Report
+  commentId: T:VoxelBusters.ReportingKit.Report
+  parent: VoxelBusters.ReportingKit
+  name: Report
+  nameWithType: Report
+  fullName: VoxelBusters.ReportingKit.Report
+- uid: VoxelBusters.ReportingKit
+  commentId: N:VoxelBusters.ReportingKit
+  name: VoxelBusters.ReportingKit
+  nameWithType: VoxelBusters.ReportingKit
+  fullName: VoxelBusters.ReportingKit
+- uid: VoxelBusters.ReportingKit.IReportDataProvider.GetApplicationInfo*
+  commentId: Overload:VoxelBusters.ReportingKit.IReportDataProvider.GetApplicationInfo
+  name: GetApplicationInfo
+  nameWithType: IReportDataProvider.GetApplicationInfo
+  fullName: VoxelBusters.ReportingKit.IReportDataProvider.GetApplicationInfo
+- uid: VoxelBusters.ReportingKit.ApplicationInfo
+  commentId: T:VoxelBusters.ReportingKit.ApplicationInfo
+  parent: VoxelBusters.ReportingKit
+  name: ApplicationInfo
+  nameWithType: ApplicationInfo
+  fullName: VoxelBusters.ReportingKit.ApplicationInfo
+- uid: VoxelBusters.ReportingKit.IReportDataProvider.GetSystemInfo*
+  commentId: Overload:VoxelBusters.ReportingKit.IReportDataProvider.GetSystemInfo
+  name: GetSystemInfo
+  nameWithType: IReportDataProvider.GetSystemInfo
+  fullName: VoxelBusters.ReportingKit.IReportDataProvider.GetSystemInfo
+- uid: VoxelBusters.ReportingKit.SystemInfo
+  commentId: T:VoxelBusters.ReportingKit.SystemInfo
+  parent: VoxelBusters.ReportingKit
+  name: SystemInfo
+  nameWithType: SystemInfo
+  fullName: VoxelBusters.ReportingKit.SystemInfo
+- uid: VoxelBusters.ReportingKit.IReportDataProvider.GetAdditionalInfo*
+  commentId: Overload:VoxelBusters.ReportingKit.IReportDataProvider.GetAdditionalInfo
+  name: GetAdditionalInfo
+  nameWithType: IReportDataProvider.GetAdditionalInfo
+  fullName: VoxelBusters.ReportingKit.IReportDataProvider.GetAdditionalInfo
+- uid: Dictionary{System.String,System.String}
+  commentId: '!:Dictionary{System.String,System.String}'
+  definition: Dictionary`2
+  name: Dictionary<String, String>
+  nameWithType: Dictionary<String, String>
+  fullName: Dictionary<System.String, System.String>
+  nameWithType.vb: Dictionary(Of String, String)
+  fullName.vb: Dictionary(Of System.String, System.String)
+  name.vb: Dictionary(Of String, String)
+  spec.csharp:
+  - uid: Dictionary`2
+    name: Dictionary
+    nameWithType: Dictionary
+    fullName: Dictionary
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: Dictionary`2
+    name: Dictionary
+    nameWithType: Dictionary
+    fullName: Dictionary
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: Dictionary`2
+  isExternal: true
+  name: Dictionary<, >
+  nameWithType: Dictionary<, >
+  fullName: Dictionary<, >
+  nameWithType.vb: Dictionary(Of , )
+  fullName.vb: Dictionary(Of , )
+  name.vb: Dictionary(Of , )
+  spec.csharp:
+  - uid: Dictionary`2
+    name: Dictionary
+    nameWithType: Dictionary
+    fullName: Dictionary
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: Dictionary`2
+    name: Dictionary
+    nameWithType: Dictionary
+    fullName: Dictionary
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: )
+    nameWithType: )
+    fullName: )

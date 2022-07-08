@@ -1,0 +1,12 @@
+﻿apiRules:
+- include:
+    hasAttribute:
+      uid: IncludeInDocs
+- include:
+    hasAttribute:
+      uid: VoxelBusters.CoreLibrary.IncludeInDocs
+- include:
+    hasAttribute:
+      uid: VoxelBusters.CoreLibrary.IncludeInDocsAttribute
+- exclude:
+    type: Type

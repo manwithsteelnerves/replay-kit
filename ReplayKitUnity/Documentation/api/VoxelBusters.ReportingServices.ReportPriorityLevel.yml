@@ -1,0 +1,230 @@
+### YamlMime:ManagedReference
+items:
+- uid: VoxelBusters.ReportingServices.ReportPriorityLevel
+  commentId: T:VoxelBusters.ReportingServices.ReportPriorityLevel
+  id: ReportPriorityLevel
+  parent: VoxelBusters.ReportingServices
+  children:
+  - VoxelBusters.ReportingServices.ReportPriorityLevel.High
+  - VoxelBusters.ReportingServices.ReportPriorityLevel.Highest
+  - VoxelBusters.ReportingServices.ReportPriorityLevel.Low
+  - VoxelBusters.ReportingServices.ReportPriorityLevel.Lowest
+  - VoxelBusters.ReportingServices.ReportPriorityLevel.Medium
+  - VoxelBusters.ReportingServices.ReportPriorityLevel.Undefined
+  langs:
+  - csharp
+  - vb
+  name: ReportPriorityLevel
+  nameWithType: ReportPriorityLevel
+  fullName: VoxelBusters.ReportingServices.ReportPriorityLevel
+  type: Enum
+  source:
+    id: ReportPriorityLevel
+    path: ''
+    startLine: 1060
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nConstants indicating the relative importance of an incident and is usually based on the impact and urgency of an issue.\n"
+  example: []
+  syntax:
+    content: public enum ReportPriorityLevel
+    content.vb: Public Enum ReportPriorityLevel
+  modifiers.csharp:
+  - public
+  - enum
+  modifiers.vb:
+  - Public
+  - Enum
+- uid: VoxelBusters.ReportingServices.ReportPriorityLevel.Undefined
+  commentId: F:VoxelBusters.ReportingServices.ReportPriorityLevel.Undefined
+  id: Undefined
+  parent: VoxelBusters.ReportingServices.ReportPriorityLevel
+  langs:
+  - csharp
+  - vb
+  name: Undefined
+  nameWithType: ReportPriorityLevel.Undefined
+  fullName: VoxelBusters.ReportingServices.ReportPriorityLevel.Undefined
+  type: Field
+  source:
+    id: Undefined
+    path: ''
+    startLine: 1064
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: 'Undefined. '
+  example: []
+  syntax:
+    content: Undefined = 0
+    return:
+      type: VoxelBusters.ReportingServices.ReportPriorityLevel
+  modifiers.csharp:
+  - public
+  - const
+  modifiers.vb:
+  - Public
+  - Const
+- uid: VoxelBusters.ReportingServices.ReportPriorityLevel.Highest
+  commentId: F:VoxelBusters.ReportingServices.ReportPriorityLevel.Highest
+  id: Highest
+  parent: VoxelBusters.ReportingServices.ReportPriorityLevel
+  langs:
+  - csharp
+  - vb
+  name: Highest
+  nameWithType: ReportPriorityLevel.Highest
+  fullName: VoxelBusters.ReportingServices.ReportPriorityLevel.Highest
+  type: Field
+  source:
+    id: Highest
+    path: ''
+    startLine: 1067
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: 'The problem will block progress. '
+  example: []
+  syntax:
+    content: Highest = 1
+    return:
+      type: VoxelBusters.ReportingServices.ReportPriorityLevel
+  modifiers.csharp:
+  - public
+  - const
+  modifiers.vb:
+  - Public
+  - Const
+- uid: VoxelBusters.ReportingServices.ReportPriorityLevel.High
+  commentId: F:VoxelBusters.ReportingServices.ReportPriorityLevel.High
+  id: High
+  parent: VoxelBusters.ReportingServices.ReportPriorityLevel
+  langs:
+  - csharp
+  - vb
+  name: High
+  nameWithType: ReportPriorityLevel.High
+  fullName: VoxelBusters.ReportingServices.ReportPriorityLevel.High
+  type: Field
+  source:
+    id: High
+    path: ''
+    startLine: 1070
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: 'Serious problem that could block progress. '
+  example: []
+  syntax:
+    content: High = 2
+    return:
+      type: VoxelBusters.ReportingServices.ReportPriorityLevel
+  modifiers.csharp:
+  - public
+  - const
+  modifiers.vb:
+  - Public
+  - Const
+- uid: VoxelBusters.ReportingServices.ReportPriorityLevel.Medium
+  commentId: F:VoxelBusters.ReportingServices.ReportPriorityLevel.Medium
+  id: Medium
+  parent: VoxelBusters.ReportingServices.ReportPriorityLevel
+  langs:
+  - csharp
+  - vb
+  name: Medium
+  nameWithType: ReportPriorityLevel.Medium
+  fullName: VoxelBusters.ReportingServices.ReportPriorityLevel.Medium
+  type: Field
+  source:
+    id: Medium
+    path: ''
+    startLine: 1073
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: 'Has the potential to affect progress. '
+  example: []
+  syntax:
+    content: Medium = 3
+    return:
+      type: VoxelBusters.ReportingServices.ReportPriorityLevel
+  modifiers.csharp:
+  - public
+  - const
+  modifiers.vb:
+  - Public
+  - Const
+- uid: VoxelBusters.ReportingServices.ReportPriorityLevel.Low
+  commentId: F:VoxelBusters.ReportingServices.ReportPriorityLevel.Low
+  id: Low
+  parent: VoxelBusters.ReportingServices.ReportPriorityLevel
+  langs:
+  - csharp
+  - vb
+  name: Low
+  nameWithType: ReportPriorityLevel.Low
+  fullName: VoxelBusters.ReportingServices.ReportPriorityLevel.Low
+  type: Field
+  source:
+    id: Low
+    path: ''
+    startLine: 1076
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: 'Minor problem or easily worked around. '
+  example: []
+  syntax:
+    content: Low = 4
+    return:
+      type: VoxelBusters.ReportingServices.ReportPriorityLevel
+  modifiers.csharp:
+  - public
+  - const
+  modifiers.vb:
+  - Public
+  - Const
+- uid: VoxelBusters.ReportingServices.ReportPriorityLevel.Lowest
+  commentId: F:VoxelBusters.ReportingServices.ReportPriorityLevel.Lowest
+  id: Lowest
+  parent: VoxelBusters.ReportingServices.ReportPriorityLevel
+  langs:
+  - csharp
+  - vb
+  name: Lowest
+  nameWithType: ReportPriorityLevel.Lowest
+  fullName: VoxelBusters.ReportingServices.ReportPriorityLevel.Lowest
+  type: Field
+  source:
+    id: Lowest
+    path: ''
+    startLine: 1079
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: 'Trivial problem with little or no impact on progress. '
+  example: []
+  syntax:
+    content: Lowest = 5
+    return:
+      type: VoxelBusters.ReportingServices.ReportPriorityLevel
+  modifiers.csharp:
+  - public
+  - const
+  modifiers.vb:
+  - Public
+  - Const
+references:
+- uid: VoxelBusters.ReportingServices
+  commentId: N:VoxelBusters.ReportingServices
+  name: VoxelBusters.ReportingServices
+  nameWithType: VoxelBusters.ReportingServices
+  fullName: VoxelBusters.ReportingServices
+- uid: VoxelBusters.ReportingServices.ReportPriorityLevel
+  commentId: T:VoxelBusters.ReportingServices.ReportPriorityLevel
+  parent: VoxelBusters.ReportingServices
+  name: ReportPriorityLevel
+  nameWithType: ReportPriorityLevel
+  fullName: VoxelBusters.ReportingServices.ReportPriorityLevel

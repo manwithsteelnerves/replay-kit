@@ -1,0 +1,16 @@
+{
+    "name": "RockTomate.Core",
+    "references": [],
+    "optionalUnityReferences": [],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "OdinSerializer.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": []
+}

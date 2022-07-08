@@ -1,0 +1,303 @@
+### YamlMime:ManagedReference
+items:
+- uid: VoxelBusters.ReportingServices.IReportDataProvider
+  commentId: T:VoxelBusters.ReportingServices.IReportDataProvider
+  id: IReportDataProvider
+  parent: VoxelBusters.ReportingServices
+  children:
+  - VoxelBusters.ReportingServices.IReportDataProvider.GetAdditionalInfo
+  - VoxelBusters.ReportingServices.IReportDataProvider.GetApplicationInfo
+  - VoxelBusters.ReportingServices.IReportDataProvider.GetSystemInfo
+  - VoxelBusters.ReportingServices.IReportDataProvider.GetUnityLogs
+  langs:
+  - csharp
+  - vb
+  name: IReportDataProvider
+  nameWithType: IReportDataProvider
+  fullName: VoxelBusters.ReportingServices.IReportDataProvider
+  type: Interface
+  source:
+    id: IReportDataProvider
+    path: ''
+    startLine: 2287
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nInterface provides api&apos;s to access information useful to generate <xref href=\"VoxelBusters.ReportingServices.Report\" data-throw-if-not-resolved=\"false\"></xref>.\n"
+  example: []
+  syntax:
+    content: public interface IReportDataProvider
+    content.vb: Public Interface IReportDataProvider
+  modifiers.csharp:
+  - public
+  - interface
+  modifiers.vb:
+  - Public
+  - Interface
+- uid: VoxelBusters.ReportingServices.IReportDataProvider.GetApplicationInfo
+  commentId: M:VoxelBusters.ReportingServices.IReportDataProvider.GetApplicationInfo
+  id: GetApplicationInfo
+  parent: VoxelBusters.ReportingServices.IReportDataProvider
+  langs:
+  - csharp
+  - vb
+  name: GetApplicationInfo()
+  nameWithType: IReportDataProvider.GetApplicationInfo()
+  fullName: VoxelBusters.ReportingServices.IReportDataProvider.GetApplicationInfo()
+  type: Method
+  source:
+    id: GetApplicationInfo
+    path: ''
+    startLine: 2296
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nReturns the runtime application data.\n"
+  example: []
+  syntax:
+    content: ApplicationInfo GetApplicationInfo()
+    return:
+      type: VoxelBusters.ReportingServices.ApplicationInfo
+      description: The runtime application data.
+    content.vb: Function GetApplicationInfo As ApplicationInfo
+  overload: VoxelBusters.ReportingServices.IReportDataProvider.GetApplicationInfo*
+- uid: VoxelBusters.ReportingServices.IReportDataProvider.GetSystemInfo
+  commentId: M:VoxelBusters.ReportingServices.IReportDataProvider.GetSystemInfo
+  id: GetSystemInfo
+  parent: VoxelBusters.ReportingServices.IReportDataProvider
+  langs:
+  - csharp
+  - vb
+  name: GetSystemInfo()
+  nameWithType: IReportDataProvider.GetSystemInfo()
+  fullName: VoxelBusters.ReportingServices.IReportDataProvider.GetSystemInfo()
+  type: Method
+  source:
+    id: GetSystemInfo
+    path: ''
+    startLine: 2302
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nReturns the system information.\n"
+  example: []
+  syntax:
+    content: SystemInfo GetSystemInfo()
+    return:
+      type: VoxelBusters.ReportingServices.SystemInfo
+      description: The system information.
+    content.vb: Function GetSystemInfo As SystemInfo
+  overload: VoxelBusters.ReportingServices.IReportDataProvider.GetSystemInfo*
+- uid: VoxelBusters.ReportingServices.IReportDataProvider.GetAdditionalInfo
+  commentId: M:VoxelBusters.ReportingServices.IReportDataProvider.GetAdditionalInfo
+  id: GetAdditionalInfo
+  parent: VoxelBusters.ReportingServices.IReportDataProvider
+  langs:
+  - csharp
+  - vb
+  name: GetAdditionalInfo()
+  nameWithType: IReportDataProvider.GetAdditionalInfo()
+  fullName: VoxelBusters.ReportingServices.IReportDataProvider.GetAdditionalInfo()
+  type: Method
+  source:
+    id: GetAdditionalInfo
+    path: ''
+    startLine: 2308
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nReturns the application specific custom information.\n"
+  example: []
+  syntax:
+    content: Dictionary<string, string> GetAdditionalInfo()
+    return:
+      type: Dictionary{System.String,System.String}
+      description: Collection of custom information.
+    content.vb: Function GetAdditionalInfo As Dictionary(Of String, String)
+  overload: VoxelBusters.ReportingServices.IReportDataProvider.GetAdditionalInfo*
+- uid: VoxelBusters.ReportingServices.IReportDataProvider.GetUnityLogs
+  commentId: M:VoxelBusters.ReportingServices.IReportDataProvider.GetUnityLogs
+  id: GetUnityLogs
+  parent: VoxelBusters.ReportingServices.IReportDataProvider
+  langs:
+  - csharp
+  - vb
+  name: GetUnityLogs()
+  nameWithType: IReportDataProvider.GetUnityLogs()
+  fullName: VoxelBusters.ReportingServices.IReportDataProvider.GetUnityLogs()
+  type: Method
+  source:
+    id: GetUnityLogs
+    path: ''
+    startLine: 2314
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nReturns the cached unity logs as asset file.\n"
+  example: []
+  syntax:
+    content: CoreLibrary.Asset GetUnityLogs()
+    return:
+      type: CoreLibrary.Asset
+      description: The log file.
+    content.vb: Function GetUnityLogs As CoreLibrary.Asset
+  overload: VoxelBusters.ReportingServices.IReportDataProvider.GetUnityLogs*
+references:
+- uid: VoxelBusters.ReportingServices.Report
+  commentId: T:VoxelBusters.ReportingServices.Report
+  parent: VoxelBusters.ReportingServices
+  name: Report
+  nameWithType: Report
+  fullName: VoxelBusters.ReportingServices.Report
+- uid: VoxelBusters.ReportingServices
+  commentId: N:VoxelBusters.ReportingServices
+  name: VoxelBusters.ReportingServices
+  nameWithType: VoxelBusters.ReportingServices
+  fullName: VoxelBusters.ReportingServices
+- uid: VoxelBusters.ReportingServices.IReportDataProvider.GetApplicationInfo*
+  commentId: Overload:VoxelBusters.ReportingServices.IReportDataProvider.GetApplicationInfo
+  name: GetApplicationInfo
+  nameWithType: IReportDataProvider.GetApplicationInfo
+  fullName: VoxelBusters.ReportingServices.IReportDataProvider.GetApplicationInfo
+- uid: VoxelBusters.ReportingServices.ApplicationInfo
+  commentId: T:VoxelBusters.ReportingServices.ApplicationInfo
+  parent: VoxelBusters.ReportingServices
+  name: ApplicationInfo
+  nameWithType: ApplicationInfo
+  fullName: VoxelBusters.ReportingServices.ApplicationInfo
+- uid: VoxelBusters.ReportingServices.IReportDataProvider.GetSystemInfo*
+  commentId: Overload:VoxelBusters.ReportingServices.IReportDataProvider.GetSystemInfo
+  name: GetSystemInfo
+  nameWithType: IReportDataProvider.GetSystemInfo
+  fullName: VoxelBusters.ReportingServices.IReportDataProvider.GetSystemInfo
+- uid: VoxelBusters.ReportingServices.SystemInfo
+  commentId: T:VoxelBusters.ReportingServices.SystemInfo
+  parent: VoxelBusters.ReportingServices
+  name: SystemInfo
+  nameWithType: SystemInfo
+  fullName: VoxelBusters.ReportingServices.SystemInfo
+- uid: VoxelBusters.ReportingServices.IReportDataProvider.GetAdditionalInfo*
+  commentId: Overload:VoxelBusters.ReportingServices.IReportDataProvider.GetAdditionalInfo
+  name: GetAdditionalInfo
+  nameWithType: IReportDataProvider.GetAdditionalInfo
+  fullName: VoxelBusters.ReportingServices.IReportDataProvider.GetAdditionalInfo
+- uid: Dictionary{System.String,System.String}
+  commentId: '!:Dictionary{System.String,System.String}'
+  definition: Dictionary`2
+  name: Dictionary<String, String>
+  nameWithType: Dictionary<String, String>
+  fullName: Dictionary<System.String, System.String>
+  nameWithType.vb: Dictionary(Of String, String)
+  fullName.vb: Dictionary(Of System.String, System.String)
+  name.vb: Dictionary(Of String, String)
+  spec.csharp:
+  - uid: Dictionary`2
+    name: Dictionary
+    nameWithType: Dictionary
+    fullName: Dictionary
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: Dictionary`2
+    name: Dictionary
+    nameWithType: Dictionary
+    fullName: Dictionary
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: Dictionary`2
+  isExternal: true
+  name: Dictionary<, >
+  nameWithType: Dictionary<, >
+  fullName: Dictionary<, >
+  nameWithType.vb: Dictionary(Of , )
+  fullName.vb: Dictionary(Of , )
+  name.vb: Dictionary(Of , )
+  spec.csharp:
+  - uid: Dictionary`2
+    name: Dictionary
+    nameWithType: Dictionary
+    fullName: Dictionary
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: Dictionary`2
+    name: Dictionary
+    nameWithType: Dictionary
+    fullName: Dictionary
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: VoxelBusters.ReportingServices.IReportDataProvider.GetUnityLogs*
+  commentId: Overload:VoxelBusters.ReportingServices.IReportDataProvider.GetUnityLogs
+  name: GetUnityLogs
+  nameWithType: IReportDataProvider.GetUnityLogs
+  fullName: VoxelBusters.ReportingServices.IReportDataProvider.GetUnityLogs
+- uid: CoreLibrary.Asset
+  commentId: '!:CoreLibrary.Asset'
+  isExternal: true
+  name: CoreLibrary.Asset
+  nameWithType: CoreLibrary.Asset
+  fullName: CoreLibrary.Asset

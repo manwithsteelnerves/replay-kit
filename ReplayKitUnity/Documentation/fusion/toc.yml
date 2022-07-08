@@ -1,0 +1,4 @@
+- name: Manual
+  href: ../manual/toc.yml
+- name: Reference
+  href: ../api/toc.yml

@@ -1,3 +1,29 @@
+.DS_Store
+[Ll]ibrary
+[Ll]ibraries
+Builds
+Temp
+Logs
+*.csproj
+*.pidb
+*.unityproj
+*.sln
+*.userprefs
+.vs*.csproj
+**/.vs
+**/Library
+**/Temp
+**/obj
+
+#project specific 
+UnityProject_UAS
+
+#Subdirectories with some exceptions for above. To allow library folders under Assets in unity
+
+#Commenting this as it may prone to errors as this project will be published
+#!**/Assets/**/[Ll]ibrary
+#!**/Assets/**/[Ll]ibraries
+
 ReplayKitUnity/Library
 ReplayKitUnity/ReplayKitUnity.csproj
 ReplayKitUnity/ReplayKitUnity.Editor.Plugins.csproj

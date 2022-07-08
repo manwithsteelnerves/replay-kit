@@ -1,0 +1,94 @@
+### YamlMime:ManagedReference
+items:
+- uid: VoxelBusters.ReportingKit.IReportFormatter
+  commentId: T:VoxelBusters.ReportingKit.IReportFormatter
+  id: IReportFormatter
+  parent: VoxelBusters.ReportingKit
+  children:
+  - VoxelBusters.ReportingKit.IReportFormatter.FormatDescription(VoxelBusters.ReportingKit.Report)
+  langs:
+  - csharp
+  - vb
+  name: IReportFormatter
+  nameWithType: IReportFormatter
+  fullName: VoxelBusters.ReportingKit.IReportFormatter
+  type: Interface
+  source:
+    id: IReportFormatter
+    path: ''
+    startLine: 6538
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nInterface provides common implementation for formatting <xref href=\"VoxelBusters.ReportingKit.Report\" data-throw-if-not-resolved=\"false\"></xref>.\n"
+  example: []
+  syntax:
+    content: public interface IReportFormatter
+    content.vb: Public Interface IReportFormatter
+  modifiers.csharp:
+  - public
+  - interface
+  modifiers.vb:
+  - Public
+  - Interface
+- uid: VoxelBusters.ReportingKit.IReportFormatter.FormatDescription(VoxelBusters.ReportingKit.Report)
+  commentId: M:VoxelBusters.ReportingKit.IReportFormatter.FormatDescription(VoxelBusters.ReportingKit.Report)
+  id: FormatDescription(VoxelBusters.ReportingKit.Report)
+  parent: VoxelBusters.ReportingKit.IReportFormatter
+  langs:
+  - csharp
+  - vb
+  name: FormatDescription(Report)
+  nameWithType: IReportFormatter.FormatDescription(Report)
+  fullName: VoxelBusters.ReportingKit.IReportFormatter.FormatDescription(VoxelBusters.ReportingKit.Report)
+  type: Method
+  source:
+    id: FormatDescription
+    path: ''
+    startLine: 6548
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nReturns the formatted description of the specified report.\n"
+  example: []
+  syntax:
+    content: string FormatDescription(Report report)
+    parameters:
+    - id: report
+      type: VoxelBusters.ReportingKit.Report
+      description: The report.
+    return:
+      type: System.String
+      description: The formatted description.
+    content.vb: Function FormatDescription(report As Report) As String
+  overload: VoxelBusters.ReportingKit.IReportFormatter.FormatDescription*
+references:
+- uid: VoxelBusters.ReportingKit.Report
+  commentId: T:VoxelBusters.ReportingKit.Report
+  parent: VoxelBusters.ReportingKit
+  name: Report
+  nameWithType: Report
+  fullName: VoxelBusters.ReportingKit.Report
+- uid: VoxelBusters.ReportingKit
+  commentId: N:VoxelBusters.ReportingKit
+  name: VoxelBusters.ReportingKit
+  nameWithType: VoxelBusters.ReportingKit
+  fullName: VoxelBusters.ReportingKit
+- uid: VoxelBusters.ReportingKit.IReportFormatter.FormatDescription*
+  commentId: Overload:VoxelBusters.ReportingKit.IReportFormatter.FormatDescription
+  name: FormatDescription
+  nameWithType: IReportFormatter.FormatDescription
+  fullName: VoxelBusters.ReportingKit.IReportFormatter.FormatDescription
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  name: String
+  nameWithType: String
+  fullName: System.String
+- uid: System
+  commentId: N:System
+  isExternal: true
+  name: System
+  nameWithType: System
+  fullName: System

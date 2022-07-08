@@ -1,0 +1,850 @@
+### YamlMime:ManagedReference
+items:
+- uid: VoxelBusters.ReportingKit.Report
+  commentId: T:VoxelBusters.ReportingKit.Report
+  id: Report
+  parent: VoxelBusters.ReportingKit
+  children:
+  - VoxelBusters.ReportingKit.Report.#ctor(System.String,System.String,System.String,VoxelBusters.ReportingKit.ReportType,VoxelBusters.ReportingKit.ReportPriorityLevel,VoxelBusters.ReportingKit.BugSeverityLevel,Asset[],VoxelBusters.ReportingKit.ApplicationInfo,VoxelBusters.ReportingKit.SystemInfo,Dictionary{System.String,System.String},System.String,System.String[])
+  - VoxelBusters.ReportingKit.Report.AdditionalInfo
+  - VoxelBusters.ReportingKit.Report.ApplicationInfo
+  - VoxelBusters.ReportingKit.Report.Attachments
+  - VoxelBusters.ReportingKit.Report.BugSeverityLevel
+  - VoxelBusters.ReportingKit.Report.Description
+  - VoxelBusters.ReportingKit.Report.GetFormattedDescription(VoxelBusters.ReportingKit.IReportFormatter)
+  - VoxelBusters.ReportingKit.Report.Labels
+  - VoxelBusters.ReportingKit.Report.PriorityLevel
+  - VoxelBusters.ReportingKit.Report.Reporter
+  - VoxelBusters.ReportingKit.Report.ReportType
+  - VoxelBusters.ReportingKit.Report.SprintId
+  - VoxelBusters.ReportingKit.Report.Summary
+  - VoxelBusters.ReportingKit.Report.SystemInfo
+  langs:
+  - csharp
+  - vb
+  name: Report
+  nameWithType: Report
+  fullName: VoxelBusters.ReportingKit.Report
+  type: Class
+  source:
+    id: Report
+    path: ''
+    startLine: 2149
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nThis class contains the basic information about the report.\n"
+  example: []
+  syntax:
+    content: >-
+      [Serializable]
+
+      public class Report
+    content.vb: >-
+      <Serializable>
+
+      Public Class Report
+  inheritance:
+  - System.Object
+  attributes:
+  - type: System.SerializableAttribute
+    ctor: System.SerializableAttribute.#ctor
+    arguments: []
+  modifiers.csharp:
+  - public
+  - class
+  modifiers.vb:
+  - Public
+  - Class
+- uid: VoxelBusters.ReportingKit.Report.SprintId
+  commentId: P:VoxelBusters.ReportingKit.Report.SprintId
+  id: SprintId
+  parent: VoxelBusters.ReportingKit.Report
+  langs:
+  - csharp
+  - vb
+  name: SprintId
+  nameWithType: Report.SprintId
+  fullName: VoxelBusters.ReportingKit.Report.SprintId
+  type: Property
+  source:
+    id: SprintId
+    path: ''
+    startLine: 2157
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nThe string that identifies the group within reporting service platform (Read Only).\n"
+  example: []
+  syntax:
+    content: public string SprintId { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property SprintId As String
+  overload: VoxelBusters.ReportingKit.Report.SprintId*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingKit.Report.Summary
+  commentId: P:VoxelBusters.ReportingKit.Report.Summary
+  id: Summary
+  parent: VoxelBusters.ReportingKit.Report
+  langs:
+  - csharp
+  - vb
+  name: Summary
+  nameWithType: Report.Summary
+  fullName: VoxelBusters.ReportingKit.Report.Summary
+  type: Property
+  source:
+    id: Summary
+    path: ''
+    startLine: 2162
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nA brief one-line summary of the report (Read Only).\n"
+  example: []
+  syntax:
+    content: public string Summary { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Summary As String
+  overload: VoxelBusters.ReportingKit.Report.Summary*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingKit.Report.Description
+  commentId: P:VoxelBusters.ReportingKit.Report.Description
+  id: Description
+  parent: VoxelBusters.ReportingKit.Report
+  langs:
+  - csharp
+  - vb
+  name: Description
+  nameWithType: Report.Description
+  fullName: VoxelBusters.ReportingKit.Report.Description
+  type: Property
+  source:
+    id: Description
+    path: ''
+    startLine: 2167
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nA detailed description of the report (Read Only).\n"
+  example: []
+  syntax:
+    content: public string Description { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Description As String
+  overload: VoxelBusters.ReportingKit.Report.Description*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingKit.Report.ReportType
+  commentId: P:VoxelBusters.ReportingKit.Report.ReportType
+  id: ReportType
+  parent: VoxelBusters.ReportingKit.Report
+  langs:
+  - csharp
+  - vb
+  name: ReportType
+  nameWithType: Report.ReportType
+  fullName: VoxelBusters.ReportingKit.Report.ReportType
+  type: Property
+  source:
+    id: ReportType
+    path: ''
+    startLine: 2172
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nThe type of the report (Read Only).\n"
+  example: []
+  syntax:
+    content: public ReportType ReportType { get; }
+    parameters: []
+    return:
+      type: VoxelBusters.ReportingKit.ReportType
+    content.vb: Public ReadOnly Property ReportType As ReportType
+  overload: VoxelBusters.ReportingKit.Report.ReportType*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingKit.Report.PriorityLevel
+  commentId: P:VoxelBusters.ReportingKit.Report.PriorityLevel
+  id: PriorityLevel
+  parent: VoxelBusters.ReportingKit.Report
+  langs:
+  - csharp
+  - vb
+  name: PriorityLevel
+  nameWithType: Report.PriorityLevel
+  fullName: VoxelBusters.ReportingKit.Report.PriorityLevel
+  type: Property
+  source:
+    id: PriorityLevel
+    path: ''
+    startLine: 2177
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nThe priority level of the report in relation to the other reports (Read Only).\n"
+  example: []
+  syntax:
+    content: public ReportPriorityLevel PriorityLevel { get; }
+    parameters: []
+    return:
+      type: VoxelBusters.ReportingKit.ReportPriorityLevel
+    content.vb: Public ReadOnly Property PriorityLevel As ReportPriorityLevel
+  overload: VoxelBusters.ReportingKit.Report.PriorityLevel*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingKit.Report.BugSeverityLevel
+  commentId: P:VoxelBusters.ReportingKit.Report.BugSeverityLevel
+  id: BugSeverityLevel
+  parent: VoxelBusters.ReportingKit.Report
+  langs:
+  - csharp
+  - vb
+  name: BugSeverityLevel
+  nameWithType: Report.BugSeverityLevel
+  fullName: VoxelBusters.ReportingKit.Report.BugSeverityLevel
+  type: Property
+  source:
+    id: BugSeverityLevel
+    path: ''
+    startLine: 2182
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nThe severity level of the issue (Read Only).\n"
+  example: []
+  syntax:
+    content: public BugSeverityLevel BugSeverityLevel { get; }
+    parameters: []
+    return:
+      type: VoxelBusters.ReportingKit.BugSeverityLevel
+    content.vb: Public ReadOnly Property BugSeverityLevel As BugSeverityLevel
+  overload: VoxelBusters.ReportingKit.Report.BugSeverityLevel*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingKit.Report.Attachments
+  commentId: P:VoxelBusters.ReportingKit.Report.Attachments
+  id: Attachments
+  parent: VoxelBusters.ReportingKit.Report
+  langs:
+  - csharp
+  - vb
+  name: Attachments
+  nameWithType: Report.Attachments
+  fullName: VoxelBusters.ReportingKit.Report.Attachments
+  type: Property
+  source:
+    id: Attachments
+    path: ''
+    startLine: 2187
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nThe array of attachments (Read Only).\n"
+  example: []
+  syntax:
+    content: public Asset[] Attachments { get; }
+    parameters: []
+    return:
+      type: Asset[]
+    content.vb: Public ReadOnly Property Attachments As Asset()
+  overload: VoxelBusters.ReportingKit.Report.Attachments*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingKit.Report.ApplicationInfo
+  commentId: P:VoxelBusters.ReportingKit.Report.ApplicationInfo
+  id: ApplicationInfo
+  parent: VoxelBusters.ReportingKit.Report
+  langs:
+  - csharp
+  - vb
+  name: ApplicationInfo
+  nameWithType: Report.ApplicationInfo
+  fullName: VoxelBusters.ReportingKit.Report.ApplicationInfo
+  type: Property
+  source:
+    id: ApplicationInfo
+    path: ''
+    startLine: 2192
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nThe basic application information (Read Only).\n"
+  example: []
+  syntax:
+    content: public ApplicationInfo ApplicationInfo { get; }
+    parameters: []
+    return:
+      type: VoxelBusters.ReportingKit.ApplicationInfo
+    content.vb: Public ReadOnly Property ApplicationInfo As ApplicationInfo
+  overload: VoxelBusters.ReportingKit.Report.ApplicationInfo*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingKit.Report.SystemInfo
+  commentId: P:VoxelBusters.ReportingKit.Report.SystemInfo
+  id: SystemInfo
+  parent: VoxelBusters.ReportingKit.Report
+  langs:
+  - csharp
+  - vb
+  name: SystemInfo
+  nameWithType: Report.SystemInfo
+  fullName: VoxelBusters.ReportingKit.Report.SystemInfo
+  type: Property
+  source:
+    id: SystemInfo
+    path: ''
+    startLine: 2197
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nThe system information (Read Only).\n"
+  example: []
+  syntax:
+    content: public SystemInfo SystemInfo { get; }
+    parameters: []
+    return:
+      type: VoxelBusters.ReportingKit.SystemInfo
+    content.vb: Public ReadOnly Property SystemInfo As SystemInfo
+  overload: VoxelBusters.ReportingKit.Report.SystemInfo*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingKit.Report.AdditionalInfo
+  commentId: P:VoxelBusters.ReportingKit.Report.AdditionalInfo
+  id: AdditionalInfo
+  parent: VoxelBusters.ReportingKit.Report
+  langs:
+  - csharp
+  - vb
+  name: AdditionalInfo
+  nameWithType: Report.AdditionalInfo
+  fullName: VoxelBusters.ReportingKit.Report.AdditionalInfo
+  type: Property
+  source:
+    id: AdditionalInfo
+    path: ''
+    startLine: 2202
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nThe application specific custom data (Read Only).\n"
+  example: []
+  syntax:
+    content: public Dictionary<string, string> AdditionalInfo { get; }
+    parameters: []
+    return:
+      type: Dictionary{System.String,System.String}
+    content.vb: Public ReadOnly Property AdditionalInfo As Dictionary(Of String, String)
+  overload: VoxelBusters.ReportingKit.Report.AdditionalInfo*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingKit.Report.Reporter
+  commentId: P:VoxelBusters.ReportingKit.Report.Reporter
+  id: Reporter
+  parent: VoxelBusters.ReportingKit.Report
+  langs:
+  - csharp
+  - vb
+  name: Reporter
+  nameWithType: Report.Reporter
+  fullName: VoxelBusters.ReportingKit.Report.Reporter
+  type: Property
+  source:
+    id: Reporter
+    path: ''
+    startLine: 2207
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nThe name of the reporter (Read Only).\n"
+  example: []
+  syntax:
+    content: public string Reporter { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Reporter As String
+  overload: VoxelBusters.ReportingKit.Report.Reporter*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingKit.Report.Labels
+  commentId: P:VoxelBusters.ReportingKit.Report.Labels
+  id: Labels
+  parent: VoxelBusters.ReportingKit.Report
+  langs:
+  - csharp
+  - vb
+  name: Labels
+  nameWithType: Report.Labels
+  fullName: VoxelBusters.ReportingKit.Report.Labels
+  type: Property
+  source:
+    id: Labels
+    path: ''
+    startLine: 2212
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nAn array of string values providing meta information about the report.\n"
+  example: []
+  syntax:
+    content: public string[] Labels { get; }
+    parameters: []
+    return:
+      type: System.String[]
+    content.vb: Public ReadOnly Property Labels As String()
+  overload: VoxelBusters.ReportingKit.Report.Labels*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingKit.Report.#ctor(System.String,System.String,System.String,VoxelBusters.ReportingKit.ReportType,VoxelBusters.ReportingKit.ReportPriorityLevel,VoxelBusters.ReportingKit.BugSeverityLevel,Asset[],VoxelBusters.ReportingKit.ApplicationInfo,VoxelBusters.ReportingKit.SystemInfo,Dictionary{System.String,System.String},System.String,System.String[])
+  commentId: M:VoxelBusters.ReportingKit.Report.#ctor(System.String,System.String,System.String,VoxelBusters.ReportingKit.ReportType,VoxelBusters.ReportingKit.ReportPriorityLevel,VoxelBusters.ReportingKit.BugSeverityLevel,Asset[],VoxelBusters.ReportingKit.ApplicationInfo,VoxelBusters.ReportingKit.SystemInfo,Dictionary{System.String,System.String},System.String,System.String[])
+  id: '#ctor(System.String,System.String,System.String,VoxelBusters.ReportingKit.ReportType,VoxelBusters.ReportingKit.ReportPriorityLevel,VoxelBusters.ReportingKit.BugSeverityLevel,Asset[],VoxelBusters.ReportingKit.ApplicationInfo,VoxelBusters.ReportingKit.SystemInfo,Dictionary{System.String,System.String},System.String,System.String[])'
+  parent: VoxelBusters.ReportingKit.Report
+  langs:
+  - csharp
+  - vb
+  name: Report(String, String, String, ReportType, ReportPriorityLevel, BugSeverityLevel, Asset[], ApplicationInfo, SystemInfo, Dictionary<String, String>, String, String[])
+  nameWithType: Report.Report(String, String, String, ReportType, ReportPriorityLevel, BugSeverityLevel, Asset[], ApplicationInfo, SystemInfo, Dictionary<String, String>, String, String[])
+  fullName: VoxelBusters.ReportingKit.Report.Report(System.String, System.String, System.String, VoxelBusters.ReportingKit.ReportType, VoxelBusters.ReportingKit.ReportPriorityLevel, VoxelBusters.ReportingKit.BugSeverityLevel, Asset[], VoxelBusters.ReportingKit.ApplicationInfo, VoxelBusters.ReportingKit.SystemInfo, Dictionary<System.String, System.String>, System.String, System.String[])
+  type: Constructor
+  source:
+    id: .ctor
+    path: ''
+    startLine: 2233
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nInitializes the object.\n"
+  example: []
+  syntax:
+    content: public Report(string sprintId = null, string summary = null, string description = null, ReportType reportType = ReportType.Undefined, ReportPriorityLevel priorityLevel = ReportPriorityLevel.Undefined, BugSeverityLevel bugSeverityLevel = BugSeverityLevel.Undefined, Asset[] attachments = null, ApplicationInfo applicationInfo = null, SystemInfo systemInfo = null, Dictionary<string, string> additionalInfo = null, string reporter = null, string[] labels = null)
+    parameters:
+    - id: sprintId
+      type: System.String
+      description: ''
+    - id: summary
+      type: System.String
+      description: The name of the report.
+    - id: description
+      type: System.String
+      description: The description of the report.
+    - id: reportType
+      type: VoxelBusters.ReportingKit.ReportType
+      description: The report type.
+    - id: priorityLevel
+      type: VoxelBusters.ReportingKit.ReportPriorityLevel
+      description: The priority level.
+    - id: bugSeverityLevel
+      type: VoxelBusters.ReportingKit.BugSeverityLevel
+      description: The severity level of the issue.
+    - id: attachments
+      type: Asset[]
+      description: An array of the report attachments.
+    - id: applicationInfo
+      type: VoxelBusters.ReportingKit.ApplicationInfo
+      description: The application runtime-data.
+    - id: systemInfo
+      type: VoxelBusters.ReportingKit.SystemInfo
+      description: The system information.
+    - id: additionalInfo
+      type: Dictionary{System.String,System.String}
+      description: The application specific data.
+    - id: reporter
+      type: System.String
+      description: The name of the reporter.
+    - id: labels
+      type: System.String[]
+      description: An array of meta information.
+    content.vb: Public Sub New(sprintId As String = Nothing, summary As String = Nothing, description As String = Nothing, reportType As ReportType = ReportType.Undefined, priorityLevel As ReportPriorityLevel = ReportPriorityLevel.Undefined, bugSeverityLevel As BugSeverityLevel = BugSeverityLevel.Undefined, attachments As Asset() = Nothing, applicationInfo As ApplicationInfo = Nothing, systemInfo As SystemInfo = Nothing, additionalInfo As Dictionary(Of String, String) = Nothing, reporter As String = Nothing, labels As String() = Nothing)
+  overload: VoxelBusters.ReportingKit.Report.#ctor*
+  nameWithType.vb: Report.Report(String, String, String, ReportType, ReportPriorityLevel, BugSeverityLevel, Asset(), ApplicationInfo, SystemInfo, Dictionary(Of String, String), String, String())
+  modifiers.csharp:
+  - public
+  modifiers.vb:
+  - Public
+  fullName.vb: VoxelBusters.ReportingKit.Report.Report(System.String, System.String, System.String, VoxelBusters.ReportingKit.ReportType, VoxelBusters.ReportingKit.ReportPriorityLevel, VoxelBusters.ReportingKit.BugSeverityLevel, Asset(), VoxelBusters.ReportingKit.ApplicationInfo, VoxelBusters.ReportingKit.SystemInfo, Dictionary(Of System.String, System.String), System.String, System.String())
+  name.vb: Report(String, String, String, ReportType, ReportPriorityLevel, BugSeverityLevel, Asset(), ApplicationInfo, SystemInfo, Dictionary(Of String, String), String, String())
+- uid: VoxelBusters.ReportingKit.Report.GetFormattedDescription(VoxelBusters.ReportingKit.IReportFormatter)
+  commentId: M:VoxelBusters.ReportingKit.Report.GetFormattedDescription(VoxelBusters.ReportingKit.IReportFormatter)
+  id: GetFormattedDescription(VoxelBusters.ReportingKit.IReportFormatter)
+  parent: VoxelBusters.ReportingKit.Report
+  langs:
+  - csharp
+  - vb
+  name: GetFormattedDescription(IReportFormatter)
+  nameWithType: Report.GetFormattedDescription(IReportFormatter)
+  fullName: VoxelBusters.ReportingKit.Report.GetFormattedDescription(VoxelBusters.ReportingKit.IReportFormatter)
+  type: Method
+  source:
+    id: GetFormattedDescription
+    path: ''
+    startLine: 2264
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nReturns the formatted description of the report.\n"
+  example: []
+  syntax:
+    content: public string GetFormattedDescription(IReportFormatter formatter)
+    parameters:
+    - id: formatter
+      type: VoxelBusters.ReportingKit.IReportFormatter
+      description: Formatter object.
+    return:
+      type: System.String
+      description: The formatted description.
+    content.vb: Public Function GetFormattedDescription(formatter As IReportFormatter) As String
+  overload: VoxelBusters.ReportingKit.Report.GetFormattedDescription*
+  modifiers.csharp:
+  - public
+  modifiers.vb:
+  - Public
+references:
+- uid: VoxelBusters.ReportingKit
+  commentId: N:VoxelBusters.ReportingKit
+  name: VoxelBusters.ReportingKit
+  nameWithType: VoxelBusters.ReportingKit
+  fullName: VoxelBusters.ReportingKit
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  name: Object
+  nameWithType: Object
+  fullName: System.Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: VoxelBusters.ReportingKit.Report.SprintId*
+  commentId: Overload:VoxelBusters.ReportingKit.Report.SprintId
+  name: SprintId
+  nameWithType: Report.SprintId
+  fullName: VoxelBusters.ReportingKit.Report.SprintId
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  name: String
+  nameWithType: String
+  fullName: System.String
+- uid: VoxelBusters.ReportingKit.Report.Summary*
+  commentId: Overload:VoxelBusters.ReportingKit.Report.Summary
+  name: Summary
+  nameWithType: Report.Summary
+  fullName: VoxelBusters.ReportingKit.Report.Summary
+- uid: VoxelBusters.ReportingKit.Report.Description*
+  commentId: Overload:VoxelBusters.ReportingKit.Report.Description
+  name: Description
+  nameWithType: Report.Description
+  fullName: VoxelBusters.ReportingKit.Report.Description
+- uid: VoxelBusters.ReportingKit.Report.ReportType*
+  commentId: Overload:VoxelBusters.ReportingKit.Report.ReportType
+  name: ReportType
+  nameWithType: Report.ReportType
+  fullName: VoxelBusters.ReportingKit.Report.ReportType
+- uid: VoxelBusters.ReportingKit.ReportType
+  commentId: T:VoxelBusters.ReportingKit.ReportType
+  parent: VoxelBusters.ReportingKit
+  name: ReportType
+  nameWithType: ReportType
+  fullName: VoxelBusters.ReportingKit.ReportType
+- uid: VoxelBusters.ReportingKit.Report.PriorityLevel*
+  commentId: Overload:VoxelBusters.ReportingKit.Report.PriorityLevel
+  name: PriorityLevel
+  nameWithType: Report.PriorityLevel
+  fullName: VoxelBusters.ReportingKit.Report.PriorityLevel
+- uid: VoxelBusters.ReportingKit.ReportPriorityLevel
+  commentId: T:VoxelBusters.ReportingKit.ReportPriorityLevel
+  parent: VoxelBusters.ReportingKit
+  name: ReportPriorityLevel
+  nameWithType: ReportPriorityLevel
+  fullName: VoxelBusters.ReportingKit.ReportPriorityLevel
+- uid: VoxelBusters.ReportingKit.Report.BugSeverityLevel*
+  commentId: Overload:VoxelBusters.ReportingKit.Report.BugSeverityLevel
+  name: BugSeverityLevel
+  nameWithType: Report.BugSeverityLevel
+  fullName: VoxelBusters.ReportingKit.Report.BugSeverityLevel
+- uid: VoxelBusters.ReportingKit.BugSeverityLevel
+  commentId: T:VoxelBusters.ReportingKit.BugSeverityLevel
+  parent: VoxelBusters.ReportingKit
+  name: BugSeverityLevel
+  nameWithType: BugSeverityLevel
+  fullName: VoxelBusters.ReportingKit.BugSeverityLevel
+- uid: VoxelBusters.ReportingKit.Report.Attachments*
+  commentId: Overload:VoxelBusters.ReportingKit.Report.Attachments
+  name: Attachments
+  nameWithType: Report.Attachments
+  fullName: VoxelBusters.ReportingKit.Report.Attachments
+- uid: Asset[]
+  isExternal: true
+  name: Asset[]
+  nameWithType: Asset[]
+  fullName: Asset[]
+  nameWithType.vb: Asset()
+  fullName.vb: Asset()
+  name.vb: Asset()
+  spec.csharp:
+  - uid: Asset
+    name: Asset
+    nameWithType: Asset
+    fullName: Asset
+    isExternal: true
+  - name: '[]'
+    nameWithType: '[]'
+    fullName: '[]'
+  spec.vb:
+  - uid: Asset
+    name: Asset
+    nameWithType: Asset
+    fullName: Asset
+    isExternal: true
+  - name: ()
+    nameWithType: ()
+    fullName: ()
+- uid: VoxelBusters.ReportingKit.Report.ApplicationInfo*
+  commentId: Overload:VoxelBusters.ReportingKit.Report.ApplicationInfo
+  name: ApplicationInfo
+  nameWithType: Report.ApplicationInfo
+  fullName: VoxelBusters.ReportingKit.Report.ApplicationInfo
+- uid: VoxelBusters.ReportingKit.ApplicationInfo
+  commentId: T:VoxelBusters.ReportingKit.ApplicationInfo
+  parent: VoxelBusters.ReportingKit
+  name: ApplicationInfo
+  nameWithType: ApplicationInfo
+  fullName: VoxelBusters.ReportingKit.ApplicationInfo
+- uid: VoxelBusters.ReportingKit.Report.SystemInfo*
+  commentId: Overload:VoxelBusters.ReportingKit.Report.SystemInfo
+  name: SystemInfo
+  nameWithType: Report.SystemInfo
+  fullName: VoxelBusters.ReportingKit.Report.SystemInfo
+- uid: VoxelBusters.ReportingKit.SystemInfo
+  commentId: T:VoxelBusters.ReportingKit.SystemInfo
+  parent: VoxelBusters.ReportingKit
+  name: SystemInfo
+  nameWithType: SystemInfo
+  fullName: VoxelBusters.ReportingKit.SystemInfo
+- uid: VoxelBusters.ReportingKit.Report.AdditionalInfo*
+  commentId: Overload:VoxelBusters.ReportingKit.Report.AdditionalInfo
+  name: AdditionalInfo
+  nameWithType: Report.AdditionalInfo
+  fullName: VoxelBusters.ReportingKit.Report.AdditionalInfo
+- uid: Dictionary{System.String,System.String}
+  commentId: '!:Dictionary{System.String,System.String}'
+  definition: Dictionary`2
+  name: Dictionary<String, String>
+  nameWithType: Dictionary<String, String>
+  fullName: Dictionary<System.String, System.String>
+  nameWithType.vb: Dictionary(Of String, String)
+  fullName.vb: Dictionary(Of System.String, System.String)
+  name.vb: Dictionary(Of String, String)
+  spec.csharp:
+  - uid: Dictionary`2
+    name: Dictionary
+    nameWithType: Dictionary
+    fullName: Dictionary
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: Dictionary`2
+    name: Dictionary
+    nameWithType: Dictionary
+    fullName: Dictionary
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: Dictionary`2
+  isExternal: true
+  name: Dictionary<, >
+  nameWithType: Dictionary<, >
+  fullName: Dictionary<, >
+  nameWithType.vb: Dictionary(Of , )
+  fullName.vb: Dictionary(Of , )
+  name.vb: Dictionary(Of , )
+  spec.csharp:
+  - uid: Dictionary`2
+    name: Dictionary
+    nameWithType: Dictionary
+    fullName: Dictionary
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: Dictionary`2
+    name: Dictionary
+    nameWithType: Dictionary
+    fullName: Dictionary
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: VoxelBusters.ReportingKit.Report.Reporter*
+  commentId: Overload:VoxelBusters.ReportingKit.Report.Reporter
+  name: Reporter
+  nameWithType: Report.Reporter
+  fullName: VoxelBusters.ReportingKit.Report.Reporter
+- uid: VoxelBusters.ReportingKit.Report.Labels*
+  commentId: Overload:VoxelBusters.ReportingKit.Report.Labels
+  name: Labels
+  nameWithType: Report.Labels
+  fullName: VoxelBusters.ReportingKit.Report.Labels
+- uid: System.String[]
+  isExternal: true
+  name: String[]
+  nameWithType: String[]
+  fullName: System.String[]
+  nameWithType.vb: String()
+  fullName.vb: System.String()
+  name.vb: String()
+  spec.csharp:
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: '[]'
+    nameWithType: '[]'
+    fullName: '[]'
+  spec.vb:
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: ()
+    nameWithType: ()
+    fullName: ()
+- uid: VoxelBusters.ReportingKit.Report.#ctor*
+  commentId: Overload:VoxelBusters.ReportingKit.Report.#ctor
+  name: Report
+  nameWithType: Report.Report
+  fullName: VoxelBusters.ReportingKit.Report.Report
+- uid: VoxelBusters.ReportingKit.Report.GetFormattedDescription*
+  commentId: Overload:VoxelBusters.ReportingKit.Report.GetFormattedDescription
+  name: GetFormattedDescription
+  nameWithType: Report.GetFormattedDescription
+  fullName: VoxelBusters.ReportingKit.Report.GetFormattedDescription
+- uid: VoxelBusters.ReportingKit.IReportFormatter
+  commentId: T:VoxelBusters.ReportingKit.IReportFormatter
+  parent: VoxelBusters.ReportingKit
+  name: IReportFormatter
+  nameWithType: IReportFormatter
+  fullName: VoxelBusters.ReportingKit.IReportFormatter

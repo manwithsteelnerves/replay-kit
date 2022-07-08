@@ -1,0 +1,6 @@
+[submodule "ReplayKitUnity/Assets/Plugins/VoxelBusters/CoreLibrary"]
+	path = ReplayKitUnity/Assets/Plugins/VoxelBusters/CoreLibrary
+	url = https://bitbucket.org/voxelbusters/corelibrary.git
+[submodule "ReplayKitUnity/Packages/com.voxelbusters.internal"]
+	path = ReplayKitUnity/Packages/com.voxelbusters.internal
+	url = https://bitbucket.org/voxelbusters/internal.git

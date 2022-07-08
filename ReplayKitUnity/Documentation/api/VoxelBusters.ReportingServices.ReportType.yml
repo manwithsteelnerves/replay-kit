@@ -1,0 +1,205 @@
+### YamlMime:ManagedReference
+items:
+- uid: VoxelBusters.ReportingServices.ReportType
+  commentId: T:VoxelBusters.ReportingServices.ReportType
+  id: ReportType
+  parent: VoxelBusters.ReportingServices
+  children:
+  - VoxelBusters.ReportingServices.ReportType.Bug
+  - VoxelBusters.ReportingServices.ReportType.Improvement
+  - VoxelBusters.ReportingServices.ReportType.NewFeature
+  - VoxelBusters.ReportingServices.ReportType.Task
+  - VoxelBusters.ReportingServices.ReportType.Undefined
+  langs:
+  - csharp
+  - vb
+  name: ReportType
+  nameWithType: ReportType
+  fullName: VoxelBusters.ReportingServices.ReportType
+  type: Enum
+  source:
+    id: ReportType
+    path: ''
+    startLine: 1031
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nConstants indicating the type of <xref href=\"VoxelBusters.ReportingServices.Report\" data-throw-if-not-resolved=\"false\"></xref>.\n"
+  example: []
+  syntax:
+    content: public enum ReportType
+    content.vb: Public Enum ReportType
+  modifiers.csharp:
+  - public
+  - enum
+  modifiers.vb:
+  - Public
+  - Enum
+- uid: VoxelBusters.ReportingServices.ReportType.Undefined
+  commentId: F:VoxelBusters.ReportingServices.ReportType.Undefined
+  id: Undefined
+  parent: VoxelBusters.ReportingServices.ReportType
+  langs:
+  - csharp
+  - vb
+  name: Undefined
+  nameWithType: ReportType.Undefined
+  fullName: VoxelBusters.ReportingServices.ReportType.Undefined
+  type: Field
+  source:
+    id: Undefined
+    path: ''
+    startLine: 1035
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: 'Undefined. '
+  example: []
+  syntax:
+    content: Undefined = 0
+    return:
+      type: VoxelBusters.ReportingServices.ReportType
+  modifiers.csharp:
+  - public
+  - const
+  modifiers.vb:
+  - Public
+  - Const
+- uid: VoxelBusters.ReportingServices.ReportType.Bug
+  commentId: F:VoxelBusters.ReportingServices.ReportType.Bug
+  id: Bug
+  parent: VoxelBusters.ReportingServices.ReportType
+  langs:
+  - csharp
+  - vb
+  name: Bug
+  nameWithType: ReportType.Bug
+  fullName: VoxelBusters.ReportingServices.ReportType.Bug
+  type: Field
+  source:
+    id: Bug
+    path: ''
+    startLine: 1038
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: Indicates that report contains information about the issue.
+  example: []
+  syntax:
+    content: Bug = 1
+    return:
+      type: VoxelBusters.ReportingServices.ReportType
+  modifiers.csharp:
+  - public
+  - const
+  modifiers.vb:
+  - Public
+  - Const
+- uid: VoxelBusters.ReportingServices.ReportType.Improvement
+  commentId: F:VoxelBusters.ReportingServices.ReportType.Improvement
+  id: Improvement
+  parent: VoxelBusters.ReportingServices.ReportType
+  langs:
+  - csharp
+  - vb
+  name: Improvement
+  nameWithType: ReportType.Improvement
+  fullName: VoxelBusters.ReportingServices.ReportType.Improvement
+  type: Field
+  source:
+    id: Improvement
+    path: ''
+    startLine: 1041
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: Indicates that report contains information about the suggested improvement.
+  example: []
+  syntax:
+    content: Improvement = 2
+    return:
+      type: VoxelBusters.ReportingServices.ReportType
+  modifiers.csharp:
+  - public
+  - const
+  modifiers.vb:
+  - Public
+  - Const
+- uid: VoxelBusters.ReportingServices.ReportType.NewFeature
+  commentId: F:VoxelBusters.ReportingServices.ReportType.NewFeature
+  id: NewFeature
+  parent: VoxelBusters.ReportingServices.ReportType
+  langs:
+  - csharp
+  - vb
+  name: NewFeature
+  nameWithType: ReportType.NewFeature
+  fullName: VoxelBusters.ReportingServices.ReportType.NewFeature
+  type: Field
+  source:
+    id: NewFeature
+    path: ''
+    startLine: 1044
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: Indicates that report contains information about the suggested feature.
+  example: []
+  syntax:
+    content: NewFeature = 3
+    return:
+      type: VoxelBusters.ReportingServices.ReportType
+  modifiers.csharp:
+  - public
+  - const
+  modifiers.vb:
+  - Public
+  - Const
+- uid: VoxelBusters.ReportingServices.ReportType.Task
+  commentId: F:VoxelBusters.ReportingServices.ReportType.Task
+  id: Task
+  parent: VoxelBusters.ReportingServices.ReportType
+  langs:
+  - csharp
+  - vb
+  name: Task
+  nameWithType: ReportType.Task
+  fullName: VoxelBusters.ReportingServices.ReportType.Task
+  type: Field
+  source:
+    id: Task
+    path: ''
+    startLine: 1047
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: Indicates that report contains information about the task.
+  example: []
+  syntax:
+    content: Task = 4
+    return:
+      type: VoxelBusters.ReportingServices.ReportType
+  modifiers.csharp:
+  - public
+  - const
+  modifiers.vb:
+  - Public
+  - Const
+references:
+- uid: VoxelBusters.ReportingServices.Report
+  commentId: T:VoxelBusters.ReportingServices.Report
+  parent: VoxelBusters.ReportingServices
+  name: Report
+  nameWithType: Report
+  fullName: VoxelBusters.ReportingServices.Report
+- uid: VoxelBusters.ReportingServices
+  commentId: N:VoxelBusters.ReportingServices
+  name: VoxelBusters.ReportingServices
+  nameWithType: VoxelBusters.ReportingServices
+  fullName: VoxelBusters.ReportingServices
+- uid: VoxelBusters.ReportingServices.ReportType
+  commentId: T:VoxelBusters.ReportingServices.ReportType
+  parent: VoxelBusters.ReportingServices
+  name: ReportType
+  nameWithType: ReportType
+  fullName: VoxelBusters.ReportingServices.ReportType

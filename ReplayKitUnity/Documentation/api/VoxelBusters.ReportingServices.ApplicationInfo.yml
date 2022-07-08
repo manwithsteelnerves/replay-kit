@@ -1,0 +1,448 @@
+### YamlMime:ManagedReference
+items:
+- uid: VoxelBusters.ReportingServices.ApplicationInfo
+  commentId: T:VoxelBusters.ReportingServices.ApplicationInfo
+  id: ApplicationInfo
+  parent: VoxelBusters.ReportingServices
+  children:
+  - VoxelBusters.ReportingServices.ApplicationInfo.#ctor
+  - VoxelBusters.ReportingServices.ApplicationInfo.FrameRate
+  - VoxelBusters.ReportingServices.ApplicationInfo.FullScreen
+  - VoxelBusters.ReportingServices.ApplicationInfo.Identifier
+  - VoxelBusters.ReportingServices.ApplicationInfo.Platform
+  - VoxelBusters.ReportingServices.ApplicationInfo.ScreenOrientation
+  - VoxelBusters.ReportingServices.ApplicationInfo.ScreenResolution
+  - VoxelBusters.ReportingServices.ApplicationInfo.UnityVersion
+  - VoxelBusters.ReportingServices.ApplicationInfo.Version
+  langs:
+  - csharp
+  - vb
+  name: ApplicationInfo
+  nameWithType: ApplicationInfo
+  fullName: VoxelBusters.ReportingServices.ApplicationInfo
+  type: Class
+  source:
+    id: ApplicationInfo
+    path: ''
+    startLine: 1659
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nClass provides access to application run-time data.\n"
+  example: []
+  syntax:
+    content: >-
+      [Serializable]
+
+      public sealed class ApplicationInfo
+    content.vb: >-
+      <Serializable>
+
+      Public NotInheritable Class ApplicationInfo
+  inheritance:
+  - System.Object
+  attributes:
+  - type: System.SerializableAttribute
+    ctor: System.SerializableAttribute.#ctor
+    arguments: []
+  modifiers.csharp:
+  - public
+  - sealed
+  - class
+  modifiers.vb:
+  - Public
+  - NotInheritable
+  - Class
+- uid: VoxelBusters.ReportingServices.ApplicationInfo.Identifier
+  commentId: P:VoxelBusters.ReportingServices.ApplicationInfo.Identifier
+  id: Identifier
+  parent: VoxelBusters.ReportingServices.ApplicationInfo
+  langs:
+  - csharp
+  - vb
+  name: Identifier
+  nameWithType: ApplicationInfo.Identifier
+  fullName: VoxelBusters.ReportingServices.ApplicationInfo.Identifier
+  type: Property
+  source:
+    id: Identifier
+    path: ''
+    startLine: 1667
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nThe application identifier at runtime (Read Only). On Apple platforms this is the &apos;bundleIdentifier&apos; saved in the info.plist file, on Android it&apos;s the &apos;package&apos; from the AndroidManifest.xml.\n"
+  example: []
+  syntax:
+    content: public string Identifier { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Identifier As String
+  overload: VoxelBusters.ReportingServices.ApplicationInfo.Identifier*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingServices.ApplicationInfo.Version
+  commentId: P:VoxelBusters.ReportingServices.ApplicationInfo.Version
+  id: Version
+  parent: VoxelBusters.ReportingServices.ApplicationInfo
+  langs:
+  - csharp
+  - vb
+  name: Version
+  nameWithType: ApplicationInfo.Version
+  fullName: VoxelBusters.ReportingServices.ApplicationInfo.Version
+  type: Property
+  source:
+    id: Version
+    path: ''
+    startLine: 1672
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nThe application version number (Read Only).\n"
+  example: []
+  syntax:
+    content: public string Version { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Version As String
+  overload: VoxelBusters.ReportingServices.ApplicationInfo.Version*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingServices.ApplicationInfo.UnityVersion
+  commentId: P:VoxelBusters.ReportingServices.ApplicationInfo.UnityVersion
+  id: UnityVersion
+  parent: VoxelBusters.ReportingServices.ApplicationInfo
+  langs:
+  - csharp
+  - vb
+  name: UnityVersion
+  nameWithType: ApplicationInfo.UnityVersion
+  fullName: VoxelBusters.ReportingServices.ApplicationInfo.UnityVersion
+  type: Property
+  source:
+    id: UnityVersion
+    path: ''
+    startLine: 1677
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nThe version of the Unity runtime used to play the content (Read Only).\n"
+  example: []
+  syntax:
+    content: public string UnityVersion { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property UnityVersion As String
+  overload: VoxelBusters.ReportingServices.ApplicationInfo.UnityVersion*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingServices.ApplicationInfo.Platform
+  commentId: P:VoxelBusters.ReportingServices.ApplicationInfo.Platform
+  id: Platform
+  parent: VoxelBusters.ReportingServices.ApplicationInfo
+  langs:
+  - csharp
+  - vb
+  name: Platform
+  nameWithType: ApplicationInfo.Platform
+  fullName: VoxelBusters.ReportingServices.ApplicationInfo.Platform
+  type: Property
+  source:
+    id: Platform
+    path: ''
+    startLine: 1682
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nThe platform the game is running on (Read Only).\n"
+  example: []
+  syntax:
+    content: public RuntimePlatform Platform { get; }
+    parameters: []
+    return:
+      type: RuntimePlatform
+    content.vb: Public ReadOnly Property Platform As RuntimePlatform
+  overload: VoxelBusters.ReportingServices.ApplicationInfo.Platform*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingServices.ApplicationInfo.ScreenOrientation
+  commentId: P:VoxelBusters.ReportingServices.ApplicationInfo.ScreenOrientation
+  id: ScreenOrientation
+  parent: VoxelBusters.ReportingServices.ApplicationInfo
+  langs:
+  - csharp
+  - vb
+  name: ScreenOrientation
+  nameWithType: ApplicationInfo.ScreenOrientation
+  fullName: VoxelBusters.ReportingServices.ApplicationInfo.ScreenOrientation
+  type: Property
+  source:
+    id: ScreenOrientation
+    path: ''
+    startLine: 1687
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nThe logical orientation of the screen (Read Only).\n"
+  example: []
+  syntax:
+    content: public ScreenOrientation ScreenOrientation { get; }
+    parameters: []
+    return:
+      type: ScreenOrientation
+    content.vb: Public ReadOnly Property ScreenOrientation As ScreenOrientation
+  overload: VoxelBusters.ReportingServices.ApplicationInfo.ScreenOrientation*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingServices.ApplicationInfo.ScreenResolution
+  commentId: P:VoxelBusters.ReportingServices.ApplicationInfo.ScreenResolution
+  id: ScreenResolution
+  parent: VoxelBusters.ReportingServices.ApplicationInfo
+  langs:
+  - csharp
+  - vb
+  name: ScreenResolution
+  nameWithType: ApplicationInfo.ScreenResolution
+  fullName: VoxelBusters.ReportingServices.ApplicationInfo.ScreenResolution
+  type: Property
+  source:
+    id: ScreenResolution
+    path: ''
+    startLine: 1692
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nThe resolution of the screen (Read Only).\n"
+  example: []
+  syntax:
+    content: public Resolution ScreenResolution { get; }
+    parameters: []
+    return:
+      type: Resolution
+    content.vb: Public ReadOnly Property ScreenResolution As Resolution
+  overload: VoxelBusters.ReportingServices.ApplicationInfo.ScreenResolution*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingServices.ApplicationInfo.FullScreen
+  commentId: P:VoxelBusters.ReportingServices.ApplicationInfo.FullScreen
+  id: FullScreen
+  parent: VoxelBusters.ReportingServices.ApplicationInfo
+  langs:
+  - csharp
+  - vb
+  name: FullScreen
+  nameWithType: ApplicationInfo.FullScreen
+  fullName: VoxelBusters.ReportingServices.ApplicationInfo.FullScreen
+  type: Property
+  source:
+    id: FullScreen
+    path: ''
+    startLine: 1697
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nDetermines whether application is running on full-screen mode (Read Only).\n"
+  example: []
+  syntax:
+    content: public bool FullScreen { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property FullScreen As Boolean
+  overload: VoxelBusters.ReportingServices.ApplicationInfo.FullScreen*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingServices.ApplicationInfo.FrameRate
+  commentId: P:VoxelBusters.ReportingServices.ApplicationInfo.FrameRate
+  id: FrameRate
+  parent: VoxelBusters.ReportingServices.ApplicationInfo
+  langs:
+  - csharp
+  - vb
+  name: FrameRate
+  nameWithType: ApplicationInfo.FrameRate
+  fullName: VoxelBusters.ReportingServices.ApplicationInfo.FrameRate
+  type: Property
+  source:
+    id: FrameRate
+    path: ''
+    startLine: 1702
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nScreen refresh rate (Read Only).\n"
+  example: []
+  syntax:
+    content: public int FrameRate { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property FrameRate As Integer
+  overload: VoxelBusters.ReportingServices.ApplicationInfo.FrameRate*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingServices.ApplicationInfo.#ctor
+  commentId: M:VoxelBusters.ReportingServices.ApplicationInfo.#ctor
+  id: '#ctor'
+  parent: VoxelBusters.ReportingServices.ApplicationInfo
+  langs:
+  - csharp
+  - vb
+  name: ApplicationInfo()
+  nameWithType: ApplicationInfo.ApplicationInfo()
+  fullName: VoxelBusters.ReportingServices.ApplicationInfo.ApplicationInfo()
+  type: Constructor
+  source:
+    id: .ctor
+    path: ''
+    startLine: 1708
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  syntax:
+    content: public ApplicationInfo()
+    content.vb: Public Sub New
+  overload: VoxelBusters.ReportingServices.ApplicationInfo.#ctor*
+  modifiers.csharp:
+  - public
+  modifiers.vb:
+  - Public
+references:
+- uid: VoxelBusters.ReportingServices
+  commentId: N:VoxelBusters.ReportingServices
+  name: VoxelBusters.ReportingServices
+  nameWithType: VoxelBusters.ReportingServices
+  fullName: VoxelBusters.ReportingServices
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  name: Object
+  nameWithType: Object
+  fullName: System.Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: VoxelBusters.ReportingServices.ApplicationInfo.Identifier*
+  commentId: Overload:VoxelBusters.ReportingServices.ApplicationInfo.Identifier
+  name: Identifier
+  nameWithType: ApplicationInfo.Identifier
+  fullName: VoxelBusters.ReportingServices.ApplicationInfo.Identifier
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  name: String
+  nameWithType: String
+  fullName: System.String
+- uid: VoxelBusters.ReportingServices.ApplicationInfo.Version*
+  commentId: Overload:VoxelBusters.ReportingServices.ApplicationInfo.Version
+  name: Version
+  nameWithType: ApplicationInfo.Version
+  fullName: VoxelBusters.ReportingServices.ApplicationInfo.Version
+- uid: VoxelBusters.ReportingServices.ApplicationInfo.UnityVersion*
+  commentId: Overload:VoxelBusters.ReportingServices.ApplicationInfo.UnityVersion
+  name: UnityVersion
+  nameWithType: ApplicationInfo.UnityVersion
+  fullName: VoxelBusters.ReportingServices.ApplicationInfo.UnityVersion
+- uid: VoxelBusters.ReportingServices.ApplicationInfo.Platform*
+  commentId: Overload:VoxelBusters.ReportingServices.ApplicationInfo.Platform
+  name: Platform
+  nameWithType: ApplicationInfo.Platform
+  fullName: VoxelBusters.ReportingServices.ApplicationInfo.Platform
+- uid: RuntimePlatform
+  commentId: '!:RuntimePlatform'
+  isExternal: true
+  name: RuntimePlatform
+  nameWithType: RuntimePlatform
+  fullName: RuntimePlatform
+- uid: VoxelBusters.ReportingServices.ApplicationInfo.ScreenOrientation*
+  commentId: Overload:VoxelBusters.ReportingServices.ApplicationInfo.ScreenOrientation
+  name: ScreenOrientation
+  nameWithType: ApplicationInfo.ScreenOrientation
+  fullName: VoxelBusters.ReportingServices.ApplicationInfo.ScreenOrientation
+- uid: ScreenOrientation
+  commentId: '!:ScreenOrientation'
+  isExternal: true
+  name: ScreenOrientation
+  nameWithType: ScreenOrientation
+  fullName: ScreenOrientation
+- uid: VoxelBusters.ReportingServices.ApplicationInfo.ScreenResolution*
+  commentId: Overload:VoxelBusters.ReportingServices.ApplicationInfo.ScreenResolution
+  name: ScreenResolution
+  nameWithType: ApplicationInfo.ScreenResolution
+  fullName: VoxelBusters.ReportingServices.ApplicationInfo.ScreenResolution
+- uid: Resolution
+  commentId: '!:Resolution'
+  isExternal: true
+  name: Resolution
+  nameWithType: Resolution
+  fullName: Resolution
+- uid: VoxelBusters.ReportingServices.ApplicationInfo.FullScreen*
+  commentId: Overload:VoxelBusters.ReportingServices.ApplicationInfo.FullScreen
+  name: FullScreen
+  nameWithType: ApplicationInfo.FullScreen
+  fullName: VoxelBusters.ReportingServices.ApplicationInfo.FullScreen
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  name: Boolean
+  nameWithType: Boolean
+  fullName: System.Boolean
+- uid: VoxelBusters.ReportingServices.ApplicationInfo.FrameRate*
+  commentId: Overload:VoxelBusters.ReportingServices.ApplicationInfo.FrameRate
+  name: FrameRate
+  nameWithType: ApplicationInfo.FrameRate
+  fullName: VoxelBusters.ReportingServices.ApplicationInfo.FrameRate
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  name: Int32
+  nameWithType: Int32
+  fullName: System.Int32
+- uid: VoxelBusters.ReportingServices.ApplicationInfo.#ctor*
+  commentId: Overload:VoxelBusters.ReportingServices.ApplicationInfo.#ctor
+  name: ApplicationInfo
+  nameWithType: ApplicationInfo.ApplicationInfo
+  fullName: VoxelBusters.ReportingServices.ApplicationInfo.ApplicationInfo

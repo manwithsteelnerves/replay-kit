@@ -1,0 +1,559 @@
+### YamlMime:ManagedReference
+items:
+- uid: VoxelBusters.ReportingServices.SystemInfo
+  commentId: T:VoxelBusters.ReportingServices.SystemInfo
+  id: SystemInfo
+  parent: VoxelBusters.ReportingServices
+  children:
+  - VoxelBusters.ReportingServices.SystemInfo.#ctor
+  - VoxelBusters.ReportingServices.SystemInfo.DeviceModel
+  - VoxelBusters.ReportingServices.SystemInfo.DeviceType
+  - VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceName
+  - VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceType
+  - VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceVendor
+  - VoxelBusters.ReportingServices.SystemInfo.GraphicsMemorySize
+  - VoxelBusters.ReportingServices.SystemInfo.GraphicsMultiThreaded
+  - VoxelBusters.ReportingServices.SystemInfo.MemorySize
+  - VoxelBusters.ReportingServices.SystemInfo.OperatingSystem
+  - VoxelBusters.ReportingServices.SystemInfo.ProcessorCount
+  - VoxelBusters.ReportingServices.SystemInfo.ProcessorType
+  langs:
+  - csharp
+  - vb
+  name: SystemInfo
+  nameWithType: SystemInfo
+  fullName: VoxelBusters.ReportingServices.SystemInfo
+  type: Class
+  source:
+    id: SystemInfo
+    path: ''
+    startLine: 1567
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nClass provides access to system and hardware information.\n"
+  example: []
+  syntax:
+    content: >-
+      [Serializable]
+
+      public sealed class SystemInfo
+    content.vb: >-
+      <Serializable>
+
+      Public NotInheritable Class SystemInfo
+  inheritance:
+  - System.Object
+  attributes:
+  - type: System.SerializableAttribute
+    ctor: System.SerializableAttribute.#ctor
+    arguments: []
+  modifiers.csharp:
+  - public
+  - sealed
+  - class
+  modifiers.vb:
+  - Public
+  - NotInheritable
+  - Class
+- uid: VoxelBusters.ReportingServices.SystemInfo.DeviceModel
+  commentId: P:VoxelBusters.ReportingServices.SystemInfo.DeviceModel
+  id: DeviceModel
+  parent: VoxelBusters.ReportingServices.SystemInfo
+  langs:
+  - csharp
+  - vb
+  name: DeviceModel
+  nameWithType: SystemInfo.DeviceModel
+  fullName: VoxelBusters.ReportingServices.SystemInfo.DeviceModel
+  type: Property
+  source:
+    id: DeviceModel
+    path: ''
+    startLine: 1575
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nThe model of the device (Read Only).\n"
+  example: []
+  syntax:
+    content: public string DeviceModel { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property DeviceModel As String
+  overload: VoxelBusters.ReportingServices.SystemInfo.DeviceModel*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingServices.SystemInfo.DeviceType
+  commentId: P:VoxelBusters.ReportingServices.SystemInfo.DeviceType
+  id: DeviceType
+  parent: VoxelBusters.ReportingServices.SystemInfo
+  langs:
+  - csharp
+  - vb
+  name: DeviceType
+  nameWithType: SystemInfo.DeviceType
+  fullName: VoxelBusters.ReportingServices.SystemInfo.DeviceType
+  type: Property
+  source:
+    id: DeviceType
+    path: ''
+    startLine: 1580
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nThe kind of device the application is running on (Read Only).\n"
+  example: []
+  syntax:
+    content: public DeviceType DeviceType { get; }
+    parameters: []
+    return:
+      type: DeviceType
+    content.vb: Public ReadOnly Property DeviceType As DeviceType
+  overload: VoxelBusters.ReportingServices.SystemInfo.DeviceType*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingServices.SystemInfo.OperatingSystem
+  commentId: P:VoxelBusters.ReportingServices.SystemInfo.OperatingSystem
+  id: OperatingSystem
+  parent: VoxelBusters.ReportingServices.SystemInfo
+  langs:
+  - csharp
+  - vb
+  name: OperatingSystem
+  nameWithType: SystemInfo.OperatingSystem
+  fullName: VoxelBusters.ReportingServices.SystemInfo.OperatingSystem
+  type: Property
+  source:
+    id: OperatingSystem
+    path: ''
+    startLine: 1585
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nOperating system name with version (Read Only).\n"
+  example: []
+  syntax:
+    content: public string OperatingSystem { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property OperatingSystem As String
+  overload: VoxelBusters.ReportingServices.SystemInfo.OperatingSystem*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingServices.SystemInfo.ProcessorType
+  commentId: P:VoxelBusters.ReportingServices.SystemInfo.ProcessorType
+  id: ProcessorType
+  parent: VoxelBusters.ReportingServices.SystemInfo
+  langs:
+  - csharp
+  - vb
+  name: ProcessorType
+  nameWithType: SystemInfo.ProcessorType
+  fullName: VoxelBusters.ReportingServices.SystemInfo.ProcessorType
+  type: Property
+  source:
+    id: ProcessorType
+    path: ''
+    startLine: 1590
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nProcessor name (Read Only).\n"
+  example: []
+  syntax:
+    content: public string ProcessorType { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property ProcessorType As String
+  overload: VoxelBusters.ReportingServices.SystemInfo.ProcessorType*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingServices.SystemInfo.ProcessorCount
+  commentId: P:VoxelBusters.ReportingServices.SystemInfo.ProcessorCount
+  id: ProcessorCount
+  parent: VoxelBusters.ReportingServices.SystemInfo
+  langs:
+  - csharp
+  - vb
+  name: ProcessorCount
+  nameWithType: SystemInfo.ProcessorCount
+  fullName: VoxelBusters.ReportingServices.SystemInfo.ProcessorCount
+  type: Property
+  source:
+    id: ProcessorCount
+    path: ''
+    startLine: 1595
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nNumber of processors present (Read Only).\n"
+  example: []
+  syntax:
+    content: public int ProcessorCount { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property ProcessorCount As Integer
+  overload: VoxelBusters.ReportingServices.SystemInfo.ProcessorCount*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingServices.SystemInfo.MemorySize
+  commentId: P:VoxelBusters.ReportingServices.SystemInfo.MemorySize
+  id: MemorySize
+  parent: VoxelBusters.ReportingServices.SystemInfo
+  langs:
+  - csharp
+  - vb
+  name: MemorySize
+  nameWithType: SystemInfo.MemorySize
+  fullName: VoxelBusters.ReportingServices.SystemInfo.MemorySize
+  type: Property
+  source:
+    id: MemorySize
+    path: ''
+    startLine: 1600
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nAmount of system memory present (Read Only).\n"
+  example: []
+  syntax:
+    content: public int MemorySize { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property MemorySize As Integer
+  overload: VoxelBusters.ReportingServices.SystemInfo.MemorySize*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceVendor
+  commentId: P:VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceVendor
+  id: GraphicsDeviceVendor
+  parent: VoxelBusters.ReportingServices.SystemInfo
+  langs:
+  - csharp
+  - vb
+  name: GraphicsDeviceVendor
+  nameWithType: SystemInfo.GraphicsDeviceVendor
+  fullName: VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceVendor
+  type: Property
+  source:
+    id: GraphicsDeviceVendor
+    path: ''
+    startLine: 1605
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nThe vendor of the graphics device (Read Only).\n"
+  example: []
+  syntax:
+    content: public string GraphicsDeviceVendor { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property GraphicsDeviceVendor As String
+  overload: VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceVendor*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceName
+  commentId: P:VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceName
+  id: GraphicsDeviceName
+  parent: VoxelBusters.ReportingServices.SystemInfo
+  langs:
+  - csharp
+  - vb
+  name: GraphicsDeviceName
+  nameWithType: SystemInfo.GraphicsDeviceName
+  fullName: VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceName
+  type: Property
+  source:
+    id: GraphicsDeviceName
+    path: ''
+    startLine: 1610
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nThe name of the graphics device (Read Only).\n"
+  example: []
+  syntax:
+    content: public string GraphicsDeviceName { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property GraphicsDeviceName As String
+  overload: VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceName*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceType
+  commentId: P:VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceType
+  id: GraphicsDeviceType
+  parent: VoxelBusters.ReportingServices.SystemInfo
+  langs:
+  - csharp
+  - vb
+  name: GraphicsDeviceType
+  nameWithType: SystemInfo.GraphicsDeviceType
+  fullName: VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceType
+  type: Property
+  source:
+    id: GraphicsDeviceType
+    path: ''
+    startLine: 1615
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nThe graphics API type used by the graphics device (Read Only).\n"
+  example: []
+  syntax:
+    content: public UnityEngine.Rendering.GraphicsDeviceType GraphicsDeviceType { get; }
+    parameters: []
+    return:
+      type: UnityEngine.Rendering.GraphicsDeviceType
+    content.vb: Public ReadOnly Property GraphicsDeviceType As UnityEngine.Rendering.GraphicsDeviceType
+  overload: VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceType*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingServices.SystemInfo.GraphicsMemorySize
+  commentId: P:VoxelBusters.ReportingServices.SystemInfo.GraphicsMemorySize
+  id: GraphicsMemorySize
+  parent: VoxelBusters.ReportingServices.SystemInfo
+  langs:
+  - csharp
+  - vb
+  name: GraphicsMemorySize
+  nameWithType: SystemInfo.GraphicsMemorySize
+  fullName: VoxelBusters.ReportingServices.SystemInfo.GraphicsMemorySize
+  type: Property
+  source:
+    id: GraphicsMemorySize
+    path: ''
+    startLine: 1620
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nAmount of video memory present (Read Only).\n"
+  example: []
+  syntax:
+    content: public int GraphicsMemorySize { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property GraphicsMemorySize As Integer
+  overload: VoxelBusters.ReportingServices.SystemInfo.GraphicsMemorySize*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingServices.SystemInfo.GraphicsMultiThreaded
+  commentId: P:VoxelBusters.ReportingServices.SystemInfo.GraphicsMultiThreaded
+  id: GraphicsMultiThreaded
+  parent: VoxelBusters.ReportingServices.SystemInfo
+  langs:
+  - csharp
+  - vb
+  name: GraphicsMultiThreaded
+  nameWithType: SystemInfo.GraphicsMultiThreaded
+  fullName: VoxelBusters.ReportingServices.SystemInfo.GraphicsMultiThreaded
+  type: Property
+  source:
+    id: GraphicsMultiThreaded
+    path: ''
+    startLine: 1625
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  summary: "\nIs graphics device using multi-threaded rendering (Read Only)?\n"
+  example: []
+  syntax:
+    content: public bool GraphicsMultiThreaded { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property GraphicsMultiThreaded As Boolean
+  overload: VoxelBusters.ReportingServices.SystemInfo.GraphicsMultiThreaded*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ReportingServices.SystemInfo.#ctor
+  commentId: M:VoxelBusters.ReportingServices.SystemInfo.#ctor
+  id: '#ctor'
+  parent: VoxelBusters.ReportingServices.SystemInfo
+  langs:
+  - csharp
+  - vb
+  name: SystemInfo()
+  nameWithType: SystemInfo.SystemInfo()
+  fullName: VoxelBusters.ReportingServices.SystemInfo.SystemInfo()
+  type: Constructor
+  source:
+    id: .ctor
+    path: ''
+    startLine: 1631
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingServices
+  syntax:
+    content: public SystemInfo()
+    content.vb: Public Sub New
+  overload: VoxelBusters.ReportingServices.SystemInfo.#ctor*
+  modifiers.csharp:
+  - public
+  modifiers.vb:
+  - Public
+references:
+- uid: VoxelBusters.ReportingServices
+  commentId: N:VoxelBusters.ReportingServices
+  name: VoxelBusters.ReportingServices
+  nameWithType: VoxelBusters.ReportingServices
+  fullName: VoxelBusters.ReportingServices
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  name: Object
+  nameWithType: Object
+  fullName: System.Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: VoxelBusters.ReportingServices.SystemInfo.DeviceModel*
+  commentId: Overload:VoxelBusters.ReportingServices.SystemInfo.DeviceModel
+  name: DeviceModel
+  nameWithType: SystemInfo.DeviceModel
+  fullName: VoxelBusters.ReportingServices.SystemInfo.DeviceModel
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  name: String
+  nameWithType: String
+  fullName: System.String
+- uid: VoxelBusters.ReportingServices.SystemInfo.DeviceType*
+  commentId: Overload:VoxelBusters.ReportingServices.SystemInfo.DeviceType
+  name: DeviceType
+  nameWithType: SystemInfo.DeviceType
+  fullName: VoxelBusters.ReportingServices.SystemInfo.DeviceType
+- uid: DeviceType
+  commentId: '!:DeviceType'
+  isExternal: true
+  name: DeviceType
+  nameWithType: DeviceType
+  fullName: DeviceType
+- uid: VoxelBusters.ReportingServices.SystemInfo.OperatingSystem*
+  commentId: Overload:VoxelBusters.ReportingServices.SystemInfo.OperatingSystem
+  name: OperatingSystem
+  nameWithType: SystemInfo.OperatingSystem
+  fullName: VoxelBusters.ReportingServices.SystemInfo.OperatingSystem
+- uid: VoxelBusters.ReportingServices.SystemInfo.ProcessorType*
+  commentId: Overload:VoxelBusters.ReportingServices.SystemInfo.ProcessorType
+  name: ProcessorType
+  nameWithType: SystemInfo.ProcessorType
+  fullName: VoxelBusters.ReportingServices.SystemInfo.ProcessorType
+- uid: VoxelBusters.ReportingServices.SystemInfo.ProcessorCount*
+  commentId: Overload:VoxelBusters.ReportingServices.SystemInfo.ProcessorCount
+  name: ProcessorCount
+  nameWithType: SystemInfo.ProcessorCount
+  fullName: VoxelBusters.ReportingServices.SystemInfo.ProcessorCount
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  name: Int32
+  nameWithType: Int32
+  fullName: System.Int32
+- uid: VoxelBusters.ReportingServices.SystemInfo.MemorySize*
+  commentId: Overload:VoxelBusters.ReportingServices.SystemInfo.MemorySize
+  name: MemorySize
+  nameWithType: SystemInfo.MemorySize
+  fullName: VoxelBusters.ReportingServices.SystemInfo.MemorySize
+- uid: VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceVendor*
+  commentId: Overload:VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceVendor
+  name: GraphicsDeviceVendor
+  nameWithType: SystemInfo.GraphicsDeviceVendor
+  fullName: VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceVendor
+- uid: VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceName*
+  commentId: Overload:VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceName
+  name: GraphicsDeviceName
+  nameWithType: SystemInfo.GraphicsDeviceName
+  fullName: VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceName
+- uid: VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceType*
+  commentId: Overload:VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceType
+  name: GraphicsDeviceType
+  nameWithType: SystemInfo.GraphicsDeviceType
+  fullName: VoxelBusters.ReportingServices.SystemInfo.GraphicsDeviceType
+- uid: UnityEngine.Rendering.GraphicsDeviceType
+  commentId: '!:UnityEngine.Rendering.GraphicsDeviceType'
+  isExternal: true
+  name: UnityEngine.Rendering.GraphicsDeviceType
+  nameWithType: UnityEngine.Rendering.GraphicsDeviceType
+  fullName: UnityEngine.Rendering.GraphicsDeviceType
+- uid: VoxelBusters.ReportingServices.SystemInfo.GraphicsMemorySize*
+  commentId: Overload:VoxelBusters.ReportingServices.SystemInfo.GraphicsMemorySize
+  name: GraphicsMemorySize
+  nameWithType: SystemInfo.GraphicsMemorySize
+  fullName: VoxelBusters.ReportingServices.SystemInfo.GraphicsMemorySize
+- uid: VoxelBusters.ReportingServices.SystemInfo.GraphicsMultiThreaded*
+  commentId: Overload:VoxelBusters.ReportingServices.SystemInfo.GraphicsMultiThreaded
+  name: GraphicsMultiThreaded
+  nameWithType: SystemInfo.GraphicsMultiThreaded
+  fullName: VoxelBusters.ReportingServices.SystemInfo.GraphicsMultiThreaded
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  name: Boolean
+  nameWithType: Boolean
+  fullName: System.Boolean
+- uid: VoxelBusters.ReportingServices.SystemInfo.#ctor*
+  commentId: Overload:VoxelBusters.ReportingServices.SystemInfo.#ctor
+  name: SystemInfo
+  nameWithType: SystemInfo.SystemInfo
+  fullName: VoxelBusters.ReportingServices.SystemInfo.SystemInfo

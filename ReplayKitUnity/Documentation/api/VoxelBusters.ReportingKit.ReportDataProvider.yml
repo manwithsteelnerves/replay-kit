@@ -1,0 +1,435 @@
+### YamlMime:ManagedReference
+items:
+- uid: VoxelBusters.ReportingKit.ReportDataProvider
+  commentId: T:VoxelBusters.ReportingKit.ReportDataProvider
+  id: ReportDataProvider
+  parent: VoxelBusters.ReportingKit
+  children:
+  - VoxelBusters.ReportingKit.ReportDataProvider.#ctor(VoxelBusters.ReportingKit.ApplicationInfoFieldOptions,VoxelBusters.ReportingKit.SystemInfoFieldOptions,VoxelBusters.ReportingKit.IReportCustomDataProvider)
+  - VoxelBusters.ReportingKit.ReportDataProvider.GetAdditionalInfo
+  - VoxelBusters.ReportingKit.ReportDataProvider.GetApplicationInfo
+  - VoxelBusters.ReportingKit.ReportDataProvider.GetSystemInfo
+  langs:
+  - csharp
+  - vb
+  name: ReportDataProvider
+  nameWithType: ReportDataProvider
+  fullName: VoxelBusters.ReportingKit.ReportDataProvider
+  type: Class
+  source:
+    id: ReportDataProvider
+    path: ''
+    startLine: 48
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  summary: "\nThis class contains default implementation of <xref href=\"VoxelBusters.ReportingKit.IReportDataProvider\" data-throw-if-not-resolved=\"false\"></xref> interface.\n"
+  example: []
+  syntax:
+    content: 'public sealed class ReportDataProvider : IReportDataProvider'
+    content.vb: >-
+      Public NotInheritable Class ReportDataProvider
+          Implements IReportDataProvider
+  inheritance:
+  - System.Object
+  implements:
+  - VoxelBusters.ReportingKit.IReportDataProvider
+  modifiers.csharp:
+  - public
+  - sealed
+  - class
+  modifiers.vb:
+  - Public
+  - NotInheritable
+  - Class
+- uid: VoxelBusters.ReportingKit.ReportDataProvider.#ctor(VoxelBusters.ReportingKit.ApplicationInfoFieldOptions,VoxelBusters.ReportingKit.SystemInfoFieldOptions,VoxelBusters.ReportingKit.IReportCustomDataProvider)
+  commentId: M:VoxelBusters.ReportingKit.ReportDataProvider.#ctor(VoxelBusters.ReportingKit.ApplicationInfoFieldOptions,VoxelBusters.ReportingKit.SystemInfoFieldOptions,VoxelBusters.ReportingKit.IReportCustomDataProvider)
+  id: '#ctor(VoxelBusters.ReportingKit.ApplicationInfoFieldOptions,VoxelBusters.ReportingKit.SystemInfoFieldOptions,VoxelBusters.ReportingKit.IReportCustomDataProvider)'
+  parent: VoxelBusters.ReportingKit.ReportDataProvider
+  langs:
+  - csharp
+  - vb
+  name: ReportDataProvider(ApplicationInfoFieldOptions, SystemInfoFieldOptions, IReportCustomDataProvider)
+  nameWithType: ReportDataProvider.ReportDataProvider(ApplicationInfoFieldOptions, SystemInfoFieldOptions, IReportCustomDataProvider)
+  fullName: VoxelBusters.ReportingKit.ReportDataProvider.ReportDataProvider(VoxelBusters.ReportingKit.ApplicationInfoFieldOptions, VoxelBusters.ReportingKit.SystemInfoFieldOptions, VoxelBusters.ReportingKit.IReportCustomDataProvider)
+  type: Constructor
+  source:
+    id: .ctor
+    path: ''
+    startLine: 63
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  syntax:
+    content: public ReportDataProvider(ApplicationInfoFieldOptions applicationInfoRequiredFields, SystemInfoFieldOptions systemInfoFieldOptions, IReportCustomDataProvider customDataProvider = null)
+    parameters:
+    - id: applicationInfoRequiredFields
+      type: VoxelBusters.ReportingKit.ApplicationInfoFieldOptions
+    - id: systemInfoFieldOptions
+      type: VoxelBusters.ReportingKit.SystemInfoFieldOptions
+    - id: customDataProvider
+      type: VoxelBusters.ReportingKit.IReportCustomDataProvider
+    content.vb: Public Sub New(applicationInfoRequiredFields As ApplicationInfoFieldOptions, systemInfoFieldOptions As SystemInfoFieldOptions, customDataProvider As IReportCustomDataProvider = Nothing)
+  overload: VoxelBusters.ReportingKit.ReportDataProvider.#ctor*
+  modifiers.csharp:
+  - public
+  modifiers.vb:
+  - Public
+- uid: VoxelBusters.ReportingKit.ReportDataProvider.GetApplicationInfo
+  commentId: M:VoxelBusters.ReportingKit.ReportDataProvider.GetApplicationInfo
+  id: GetApplicationInfo
+  parent: VoxelBusters.ReportingKit.ReportDataProvider
+  langs:
+  - csharp
+  - vb
+  name: GetApplicationInfo()
+  nameWithType: ReportDataProvider.GetApplicationInfo()
+  fullName: VoxelBusters.ReportingKit.ReportDataProvider.GetApplicationInfo()
+  type: Method
+  source:
+    id: GetApplicationInfo
+    path: ''
+    startLine: 76
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  syntax:
+    content: public ApplicationInfo GetApplicationInfo()
+    return:
+      type: VoxelBusters.ReportingKit.ApplicationInfo
+    content.vb: Public Function GetApplicationInfo As ApplicationInfo
+  overload: VoxelBusters.ReportingKit.ReportDataProvider.GetApplicationInfo*
+  implements:
+  - VoxelBusters.ReportingKit.IReportDataProvider.GetApplicationInfo
+  modifiers.csharp:
+  - public
+  modifiers.vb:
+  - Public
+- uid: VoxelBusters.ReportingKit.ReportDataProvider.GetSystemInfo
+  commentId: M:VoxelBusters.ReportingKit.ReportDataProvider.GetSystemInfo
+  id: GetSystemInfo
+  parent: VoxelBusters.ReportingKit.ReportDataProvider
+  langs:
+  - csharp
+  - vb
+  name: GetSystemInfo()
+  nameWithType: ReportDataProvider.GetSystemInfo()
+  fullName: VoxelBusters.ReportingKit.ReportDataProvider.GetSystemInfo()
+  type: Method
+  source:
+    id: GetSystemInfo
+    path: ''
+    startLine: 78
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  syntax:
+    content: public SystemInfo GetSystemInfo()
+    return:
+      type: VoxelBusters.ReportingKit.SystemInfo
+    content.vb: Public Function GetSystemInfo As SystemInfo
+  overload: VoxelBusters.ReportingKit.ReportDataProvider.GetSystemInfo*
+  implements:
+  - VoxelBusters.ReportingKit.IReportDataProvider.GetSystemInfo
+  modifiers.csharp:
+  - public
+  modifiers.vb:
+  - Public
+- uid: VoxelBusters.ReportingKit.ReportDataProvider.GetAdditionalInfo
+  commentId: M:VoxelBusters.ReportingKit.ReportDataProvider.GetAdditionalInfo
+  id: GetAdditionalInfo
+  parent: VoxelBusters.ReportingKit.ReportDataProvider
+  langs:
+  - csharp
+  - vb
+  name: GetAdditionalInfo()
+  nameWithType: ReportDataProvider.GetAdditionalInfo()
+  fullName: VoxelBusters.ReportingKit.ReportDataProvider.GetAdditionalInfo()
+  type: Method
+  source:
+    id: GetAdditionalInfo
+    path: ''
+    startLine: 80
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ReportingKit
+  syntax:
+    content: public Dictionary<string, string> GetAdditionalInfo()
+    return:
+      type: Dictionary{System.String,System.String}
+    content.vb: Public Function GetAdditionalInfo As Dictionary(Of String, String)
+  overload: VoxelBusters.ReportingKit.ReportDataProvider.GetAdditionalInfo*
+  implements:
+  - VoxelBusters.ReportingKit.IReportDataProvider.GetAdditionalInfo
+  modifiers.csharp:
+  - public
+  modifiers.vb:
+  - Public
+references:
+- uid: VoxelBusters.ReportingKit.IReportDataProvider
+  commentId: T:VoxelBusters.ReportingKit.IReportDataProvider
+  parent: VoxelBusters.ReportingKit
+  name: IReportDataProvider
+  nameWithType: IReportDataProvider
+  fullName: VoxelBusters.ReportingKit.IReportDataProvider
+- uid: VoxelBusters.ReportingKit
+  commentId: N:VoxelBusters.ReportingKit
+  name: VoxelBusters.ReportingKit
+  nameWithType: VoxelBusters.ReportingKit
+  fullName: VoxelBusters.ReportingKit
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  name: Object
+  nameWithType: Object
+  fullName: System.Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: VoxelBusters.ReportingKit.ReportDataProvider.#ctor*
+  commentId: Overload:VoxelBusters.ReportingKit.ReportDataProvider.#ctor
+  name: ReportDataProvider
+  nameWithType: ReportDataProvider.ReportDataProvider
+  fullName: VoxelBusters.ReportingKit.ReportDataProvider.ReportDataProvider
+- uid: VoxelBusters.ReportingKit.ApplicationInfoFieldOptions
+  commentId: T:VoxelBusters.ReportingKit.ApplicationInfoFieldOptions
+  parent: VoxelBusters.ReportingKit
+  name: ApplicationInfoFieldOptions
+  nameWithType: ApplicationInfoFieldOptions
+  fullName: VoxelBusters.ReportingKit.ApplicationInfoFieldOptions
+- uid: VoxelBusters.ReportingKit.SystemInfoFieldOptions
+  commentId: T:VoxelBusters.ReportingKit.SystemInfoFieldOptions
+  parent: VoxelBusters.ReportingKit
+  name: SystemInfoFieldOptions
+  nameWithType: SystemInfoFieldOptions
+  fullName: VoxelBusters.ReportingKit.SystemInfoFieldOptions
+- uid: VoxelBusters.ReportingKit.IReportCustomDataProvider
+  commentId: T:VoxelBusters.ReportingKit.IReportCustomDataProvider
+  parent: VoxelBusters.ReportingKit
+  name: IReportCustomDataProvider
+  nameWithType: IReportCustomDataProvider
+  fullName: VoxelBusters.ReportingKit.IReportCustomDataProvider
+- uid: VoxelBusters.ReportingKit.ReportDataProvider.GetApplicationInfo*
+  commentId: Overload:VoxelBusters.ReportingKit.ReportDataProvider.GetApplicationInfo
+  name: GetApplicationInfo
+  nameWithType: ReportDataProvider.GetApplicationInfo
+  fullName: VoxelBusters.ReportingKit.ReportDataProvider.GetApplicationInfo
+- uid: VoxelBusters.ReportingKit.IReportDataProvider.GetApplicationInfo
+  commentId: M:VoxelBusters.ReportingKit.IReportDataProvider.GetApplicationInfo
+  parent: VoxelBusters.ReportingKit.IReportDataProvider
+  name: GetApplicationInfo()
+  nameWithType: IReportDataProvider.GetApplicationInfo()
+  fullName: VoxelBusters.ReportingKit.IReportDataProvider.GetApplicationInfo()
+  spec.csharp:
+  - uid: VoxelBusters.ReportingKit.IReportDataProvider.GetApplicationInfo
+    name: GetApplicationInfo
+    nameWithType: IReportDataProvider.GetApplicationInfo
+    fullName: VoxelBusters.ReportingKit.IReportDataProvider.GetApplicationInfo
+  - name: (
+    nameWithType: (
+    fullName: (
+  - name: )
+    nameWithType: )
+    fullName: )
+  spec.vb:
+  - uid: VoxelBusters.ReportingKit.IReportDataProvider.GetApplicationInfo
+    name: GetApplicationInfo
+    nameWithType: IReportDataProvider.GetApplicationInfo
+    fullName: VoxelBusters.ReportingKit.IReportDataProvider.GetApplicationInfo
+  - name: (
+    nameWithType: (
+    fullName: (
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: VoxelBusters.ReportingKit.ApplicationInfo
+  commentId: T:VoxelBusters.ReportingKit.ApplicationInfo
+  parent: VoxelBusters.ReportingKit
+  name: ApplicationInfo
+  nameWithType: ApplicationInfo
+  fullName: VoxelBusters.ReportingKit.ApplicationInfo
+- uid: VoxelBusters.ReportingKit.ReportDataProvider.GetSystemInfo*
+  commentId: Overload:VoxelBusters.ReportingKit.ReportDataProvider.GetSystemInfo
+  name: GetSystemInfo
+  nameWithType: ReportDataProvider.GetSystemInfo
+  fullName: VoxelBusters.ReportingKit.ReportDataProvider.GetSystemInfo
+- uid: VoxelBusters.ReportingKit.IReportDataProvider.GetSystemInfo
+  commentId: M:VoxelBusters.ReportingKit.IReportDataProvider.GetSystemInfo
+  parent: VoxelBusters.ReportingKit.IReportDataProvider
+  name: GetSystemInfo()
+  nameWithType: IReportDataProvider.GetSystemInfo()
+  fullName: VoxelBusters.ReportingKit.IReportDataProvider.GetSystemInfo()
+  spec.csharp:
+  - uid: VoxelBusters.ReportingKit.IReportDataProvider.GetSystemInfo
+    name: GetSystemInfo
+    nameWithType: IReportDataProvider.GetSystemInfo
+    fullName: VoxelBusters.ReportingKit.IReportDataProvider.GetSystemInfo
+  - name: (
+    nameWithType: (
+    fullName: (
+  - name: )
+    nameWithType: )
+    fullName: )
+  spec.vb:
+  - uid: VoxelBusters.ReportingKit.IReportDataProvider.GetSystemInfo
+    name: GetSystemInfo
+    nameWithType: IReportDataProvider.GetSystemInfo
+    fullName: VoxelBusters.ReportingKit.IReportDataProvider.GetSystemInfo
+  - name: (
+    nameWithType: (
+    fullName: (
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: VoxelBusters.ReportingKit.SystemInfo
+  commentId: T:VoxelBusters.ReportingKit.SystemInfo
+  parent: VoxelBusters.ReportingKit
+  name: SystemInfo
+  nameWithType: SystemInfo
+  fullName: VoxelBusters.ReportingKit.SystemInfo
+- uid: VoxelBusters.ReportingKit.ReportDataProvider.GetAdditionalInfo*
+  commentId: Overload:VoxelBusters.ReportingKit.ReportDataProvider.GetAdditionalInfo
+  name: GetAdditionalInfo
+  nameWithType: ReportDataProvider.GetAdditionalInfo
+  fullName: VoxelBusters.ReportingKit.ReportDataProvider.GetAdditionalInfo
+- uid: VoxelBusters.ReportingKit.IReportDataProvider.GetAdditionalInfo
+  commentId: M:VoxelBusters.ReportingKit.IReportDataProvider.GetAdditionalInfo
+  parent: VoxelBusters.ReportingKit.IReportDataProvider
+  name: GetAdditionalInfo()
+  nameWithType: IReportDataProvider.GetAdditionalInfo()
+  fullName: VoxelBusters.ReportingKit.IReportDataProvider.GetAdditionalInfo()
+  spec.csharp:
+  - uid: VoxelBusters.ReportingKit.IReportDataProvider.GetAdditionalInfo
+    name: GetAdditionalInfo
+    nameWithType: IReportDataProvider.GetAdditionalInfo
+    fullName: VoxelBusters.ReportingKit.IReportDataProvider.GetAdditionalInfo
+  - name: (
+    nameWithType: (
+    fullName: (
+  - name: )
+    nameWithType: )
+    fullName: )
+  spec.vb:
+  - uid: VoxelBusters.ReportingKit.IReportDataProvider.GetAdditionalInfo
+    name: GetAdditionalInfo
+    nameWithType: IReportDataProvider.GetAdditionalInfo
+    fullName: VoxelBusters.ReportingKit.IReportDataProvider.GetAdditionalInfo
+  - name: (
+    nameWithType: (
+    fullName: (
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: Dictionary{System.String,System.String}
+  commentId: '!:Dictionary{System.String,System.String}'
+  definition: Dictionary`2
+  name: Dictionary<String, String>
+  nameWithType: Dictionary<String, String>
+  fullName: Dictionary<System.String, System.String>
+  nameWithType.vb: Dictionary(Of String, String)
+  fullName.vb: Dictionary(Of System.String, System.String)
+  name.vb: Dictionary(Of String, String)
+  spec.csharp:
+  - uid: Dictionary`2
+    name: Dictionary
+    nameWithType: Dictionary
+    fullName: Dictionary
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: Dictionary`2
+    name: Dictionary
+    nameWithType: Dictionary
+    fullName: Dictionary
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - uid: System.String
+    name: String
+    nameWithType: String
+    fullName: System.String
+    isExternal: true
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: Dictionary`2
+  isExternal: true
+  name: Dictionary<, >
+  nameWithType: Dictionary<, >
+  fullName: Dictionary<, >
+  nameWithType.vb: Dictionary(Of , )
+  fullName.vb: Dictionary(Of , )
+  name.vb: Dictionary(Of , )
+  spec.csharp:
+  - uid: Dictionary`2
+    name: Dictionary
+    nameWithType: Dictionary
+    fullName: Dictionary
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: Dictionary`2
+    name: Dictionary
+    nameWithType: Dictionary
+    fullName: Dictionary
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: ', '
+    nameWithType: ', '
+    fullName: ', '
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: )
+    nameWithType: )
+    fullName: )
