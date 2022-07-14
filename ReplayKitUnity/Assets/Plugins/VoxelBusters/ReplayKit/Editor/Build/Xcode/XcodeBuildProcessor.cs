@@ -8,26 +8,47 @@ using UnityEditor.iOS.Xcode;
 using UnityEditor.Build.Reporting;
 using VoxelBusters.CoreLibrary;
 using VoxelBusters.CoreLibrary.Editor;
+using VoxelBusters.CoreLibrary.Editor.NativePlugins.Build;
 using VoxelBusters.CoreLibrary.Editor.NativePlugins.Build.Xcode;
 
 namespace VoxelBusters.ReplayKit.Editor.Build.Xcode
 {
-    public class XcodeBuildProcessor : IPostprocessBuildWithReport
+    public class XcodeBuildProcessor : IPreprocessBuildWithReport, IPostprocessBuildWithReport
     {
-        #region IPostprocessBuildWithReport implementation
+        #region IPreprocessBuildWithReport implementation
 
         public int callbackOrder => 1;
 
+        public void OnPreprocessBuild(BuildReport report)
+        {
+            var     settings        = ReplayKitSettingsEditorUtility.DefaultSettings;
+            if ((report.summary.platform != BuildTarget.iOS) || (settings == null)) return;
+
+            // update exporter settings status
+            var     exporters       = NativePluginsExporterSettings.FindAllExporters(includeInactive: true);
+            var     target          = System.Array.Find(exporters, (item) => string.Equals(item.name, AssetConstants.NativePluginsExporterName));
+            if (target != null)
+            {
+                target.IsEnabled    = settings.IsEnabled;
+            }
+        }
+
+        #endregion
+
+        #region IPostprocessBuildWithReport implementation
+
         public void OnPostprocessBuild(BuildReport report)
         {
-            if (report.summary.platform != BuildTarget.iOS) return;
+            var     settings        = ReplayKitSettingsEditorUtility.DefaultSettings;
+            if ((report.summary.platform != BuildTarget.iOS) || (settings == null) || !settings.IsEnabled) return;
 
+            // update xcode configuration
             UpdateInfoPlist(report.summary.outputPath);
         }
 
         private void UpdateInfoPlist(string outputPath)
         {
-            DebugLogger.Log("[XcodeBuildProcessor] Updating plist configuration.");
+            DebugLogger.Log("[ReplayKit] Updating plist configuration.");
 
             // open plist
             string  plistPath   = outputPath + "/Info.plist";

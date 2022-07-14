@@ -24,13 +24,11 @@ namespace VoxelBusters.ReplayKit
 
             [FormerlySerializedAs("m_allowExternalStoragePermission")]
             [SerializeField]
-            [Space(30)]
             [Tooltip("Enable this if you want to use SavePreview feature. This adds external storage permission to the manifest. Default is true.")]
             private     bool                    m_usesSavePreview           = true;
 
             [SerializeField]
             [Header("Advanced Settings")]
-            [Space(30)]
             [Tooltip("Enabling this will allow ReplayKit plugin to pause/resume audio sources to reduce load while starting/stopping recording. It is recommended to keep this setting on.")]
             private     bool                    m_allowControllingAudio     = true;
 

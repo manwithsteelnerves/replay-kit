@@ -67,7 +67,7 @@ namespace VoxelBusters.ReplayKit
         /// </summary>
         public static void Initialise()
         {
-            EnsureInterfaceIsSet();
+            if (!EnsureInterfaceIsSet()) return;
 
             if (IsInitialised)
             {
@@ -85,28 +85,28 @@ namespace VoxelBusters.ReplayKit
         /// <returns><c>true</c>, if recording API is available, <c>false</c> otherwise.</returns>
         public static bool IsRecordingAPIAvailable()
         {
-            EnsureInterfaceIsSet();
+            if (!EnsureInterfaceIsSet()) return false;
 
             return NativeInterface.IsRecordingAPIAvailable();
         }
 
         public static bool IsRecording()
         {
-            EnsureInterfaceIsSet();
+            if (!EnsureInterfaceIsSet()) return false;
 
             return NativeInterface.IsRecording();
         }
 
         public static bool IsPreviewAvailable()
         {
-            EnsureInterfaceIsSet();
+            if (!EnsureInterfaceIsSet()) return false;
 
             return NativeInterface.IsPreviewAvailable();
         }
 
         public static void SetMicrophoneStatus(bool enable)
         {
-            EnsureInterfaceIsSet();
+            if (!EnsureInterfaceIsSet()) return;
 
             NativeInterface.SetMicrophoneStatus(enable);
         }
@@ -114,15 +114,16 @@ namespace VoxelBusters.ReplayKit
         [Obsolete("StartRecording(bool enableMicrophone) is deprecated. Please use SetMicrophoneStatus(bool enabled) for controlling microphone for recording and call StartRecording() instead.")]
         public static void StartRecording(bool enableMicrophone)
         {
-            EnsureInterfaceIsSet();
+            if (!EnsureInterfaceIsSet()) return;
 
             SetMicrophoneStatus(enableMicrophone);
+
             NativeInterface.StartRecording();
         }
 
         public static void PrepareRecording(EventCallback<PrepareRecordingCompleteResult> callback = null)
         {
-            EnsureInterfaceIsSet();
+            if (!EnsureInterfaceIsSet()) return;
 
             // store callback
             m_onPrepareRecordingFinished    = callback;
@@ -132,7 +133,7 @@ namespace VoxelBusters.ReplayKit
 
         public static void StartRecording()
         {
-            EnsureInterfaceIsSet();
+            if (!EnsureInterfaceIsSet()) return;
 
             if (!IsInitialised)
             {
@@ -144,38 +145,39 @@ namespace VoxelBusters.ReplayKit
 
         public static void StopRecording(EventCallback<RecordingPreviewAvailableResult> callback = null)
         {
-            EnsureInterfaceIsSet();
+            if (!EnsureInterfaceIsSet()) return;
 
             // store callback
             m_onRecordingPreviewAvailable   = callback;
 
+            // make the request
             NativeInterface.StopRecording();
         }
 
         public static bool Preview()
         {
-            EnsureInterfaceIsSet();
+            if (!EnsureInterfaceIsSet()) return false;
 
             return NativeInterface.Preview();
         }
 
         public static string GetPreviewFilePath()
         {
-            EnsureInterfaceIsSet();
+            if (!EnsureInterfaceIsSet()) return null;
 
             return NativeInterface.GetPreviewFilePath();
         }
 
         public static bool Discard()
         {
-            EnsureInterfaceIsSet();
+            if (!EnsureInterfaceIsSet()) return false;
 
             return NativeInterface.Discard();
         }
 
         public static void SavePreview(EventCallback<SavePreviewCompleteResult> callback)
         {
-            EnsureInterfaceIsSet();
+            if (!EnsureInterfaceIsSet()) return;
 
             NativeInterface.SavePreview(
                 filename: null,
@@ -188,7 +190,7 @@ namespace VoxelBusters.ReplayKit
 
         public static void SharePreview()
         {
-            EnsureInterfaceIsSet();
+            if (!EnsureInterfaceIsSet()) return;
 
             NativeInterface.SharePreview(null);
         }
@@ -199,16 +201,22 @@ namespace VoxelBusters.ReplayKit
 
         private static void ShowRecordingUI()
         {
+            if (!EnsureInterfaceIsSet()) return;
+
             NativeInterface.SetRecordingUIVisibility(true);
         }
 
         private static void HideRecordingUI()
         {
+            if (!EnsureInterfaceIsSet()) return;
+
             NativeInterface.SetRecordingUIVisibility(false);
         }
 
         private static bool IsCameraEnabled()
         {
+            if (!EnsureInterfaceIsSet()) return false;
+
             return NativeInterface.IsCameraEnabled();
         }
 
@@ -216,28 +224,42 @@ namespace VoxelBusters.ReplayKit
 
         #region Private static methods
 
-        private static void EnsureInterfaceIsSet()
+        private static bool EnsureInterfaceIsSet()
         {
-            // check whether we can create interface object
-            if ((ReplayKitSettings.Instance == null) || (NativeInterface != null)) return;
+            if (NativeInterface == null)
+            {
+                // check whether we can create interface object
+                var     settings        = ReplayKitSettings.Instance;
+                if (settings == null)
+                {
+                    DebugLogger.LogWarning("[ReplayKit] The requested operation could not be completed. And the reason is that ReplayKitSettings file is not found. Please configure the plugin in order to use the functionalities.");
+                    return false;
+                }
+                else if (!settings.IsEnabled)
+                {
+                    DebugLogger.LogWarning("[ReplayKit] The requested operation could not be completed. And the reason is that the plugin is marked disabled. Please turn it ON in order to use the functionalities.");
+                    return false;
+                }
 
-            // create interface object
-            var     targetPackage   = s_runtimeConfiguration.GetPackageForPlatform(Application.platform);
-            var     targetType      = ReflectionUtility.GetType(assemblyName: targetPackage.Assembly, typeName: targetPackage.NativeInterfaceType);
-            var     interfaceGO     = new GameObject("ReplayKit");
-            var     interfaceObj    = interfaceGO.AddComponent(targetType) as NativeReplayKitInterface;
-            interfaceObj.Settings   = ReplayKitSettings.Instance;
-            UnityEngine.Object.DontDestroyOnLoad(interfaceGO);
+                // create interface object
+                var     targetPackage   = s_runtimeConfiguration.GetPackageForPlatform(Application.platform);
+                var     targetType      = ReflectionUtility.GetType(assemblyName: targetPackage.Assembly, typeName: targetPackage.NativeInterfaceType);
+                var     interfaceGO     = new GameObject("ReplayKit");
+                var     interfaceObj    = interfaceGO.AddComponent(targetType) as NativeReplayKitInterface;
+                interfaceObj.Settings   = settings;
+                UnityEngine.Object.DontDestroyOnLoad(interfaceGO);
 
-            // store reference
-            NativeInterface         = interfaceObj;
+                // store reference
+                NativeInterface         = interfaceObj;
 
-            // register for events
-            NativeInterface.OnInitialiseComplete            += OnInitialiseComplete;
-            NativeInterface.OnPrepareRecordingStateChange   += OnPrepareRecordingStateChange;
-            NativeInterface.OnRecordingStateChange          += OnDidRecordingStateChange;
-            NativeInterface.OnPreviewStateChange            += OnPreviewStateChange;
-			NativeInterface.OnRecordingUIActionChange       += OnDidRecordingUIActionChange;
+                // register for events
+                NativeInterface.OnInitialiseComplete            += OnInitialiseComplete;
+                NativeInterface.OnPrepareRecordingStateChange   += OnPrepareRecordingStateChange;
+                NativeInterface.OnRecordingStateChange          += OnDidRecordingStateChange;
+                NativeInterface.OnPreviewStateChange            += OnPreviewStateChange;
+			    NativeInterface.OnRecordingUIActionChange       += OnDidRecordingUIActionChange;
+            }
+            return true;
         }
 
         private static void SendOnRecordingPreviewAvailable(RecordingPreviewAvailableResult result, Error error)
@@ -258,6 +280,9 @@ namespace VoxelBusters.ReplayKit
 
         private static void OnInitialiseComplete(ReplayKitInitialisationState state, Error error)
         {
+            // update state
+            IsInitialised   = (state == ReplayKitInitialisationState.Success);
+
             // send event
             var     result  = new InitialiseCompleteResult(state: state);
             CallbackDispatcher.InvokeOnMainThread(DidInitialise, result, error);

@@ -17,6 +17,8 @@ namespace VoxelBusters.ReplayKit
 
 		public static string AndroidProjectPath => $"{AndroidPluginPath}/{AndroidProjectFolderName}";
 
+		public static string NativePluginsExporterName => "ReplayKit";
+
 		#endregion
 	}
 }
