@@ -16,7 +16,7 @@
 #import "UnityReplayKit.h"
 #import "UnityInterface.h"
 
-#define kReplayKitNativeGameObject              "ReplayKitInternal"
+#define kReplayKitNativeGameObject              "ReplayKit"
 #define kSavingToGalleryFinished                "OnReplayKitSaveToGalleryFinished"//Done
 
 #define kVideoPrepareRecordingStarted           "OnReplayKitPrepareRecordingStarted"

@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8494aa9edfa214a818449f2dea39a05a, type: 3}
   m_Name: ReplayKitGroup
   m_EditorClassIdentifier: 
-  m_name: 
+  m_name: ReplayKitPlugin
   m_usesNestedHeierarchy: 1

@@ -13,7 +13,7 @@ namespace VoxelBusters.ReplayKit.Editor.Build.Android
     [InitializeOnLoad]
     public class AndroidDependenciesGenerator
     {
-		#region Constants
+#region Constants
 
 		/// <summary>
 		/// The name of your plugin.  This is used to create a settings file
@@ -21,13 +21,11 @@ namespace VoxelBusters.ReplayKit.Editor.Build.Android
 		/// </summary>
 		private		const	string kDependencyName 		        = "ReplayKitDependencies.xml";
 
-        private		const	string kAndroidXLibsVersionString	= "1.0.0+";
+        private		const	string kAndroidXLibsVersionString	= "1.3.0+";
 
-		private		const	string kUpdatePreferenceKey			= "refresh-replaykit-dependencies";
+#endregion
 
-        #endregion
-
-        #region Constructors
+#region Constructors
 
         /// <summary>
         /// Initializes static members of the <see cref="ReplayKitAndroidDependencies"/> class.
@@ -36,30 +34,33 @@ namespace VoxelBusters.ReplayKit.Editor.Build.Android
 		{
 			EditorApplication.update -= Update;
 			EditorApplication.update += Update;
-			EditorPrefs.SetBool(kUpdatePreferenceKey, true);
+			Create();
 		}
 
-        #endregion
+#endregion
 
-        #region Static methods
+#region Static methods
 
         public static void Create()
 		{
-			string	path	= IOServices.CombinePath($"{EditorConstants.EditorExtrasPath}",$"{kDependencyName}");
+			string	path	= IOServices.CombinePath($"{AssetConstants.EditorExtrasPath}",$"{kDependencyName}");
+
 			CreateInternal(path);
 		}
 
-        #endregion
+#endregion
 
-        #region Private static methods
+#region Private static methods
 
         private static void Update()
 		{
-			if (EditorPrefs.GetBool(kUpdatePreferenceKey, true)) // TODO: Remove this static key and have a callback system to get triggered when feature selection happens.
-            {
-				Create();
-				EditorPrefs.SetBool(kUpdatePreferenceKey, false);
-			}
+			if (!ReplayKitSettingsEditorUtility.SettingsExists) return;
+
+			ReplayKitSettings.Instance.SettingsUpdated -= Create;
+			ReplayKitSettings.Instance.SettingsUpdated += Create;
+
+			//Unregister
+			EditorApplication.update -= Update;
 		}
 
 		private static void CreateInternal(string path)
@@ -79,7 +80,7 @@ namespace VoxelBusters.ReplayKit.Editor.Build.Android
 			{
 				xmlWriter.WriteStartDocument();
 				{
-                    xmlWriter.WriteComment("DONT MODIFY HERE. AUTO GENERATED DEPENDENCIES FROM ReplayKitAndroidLibraryDependencies.cs.");
+                    xmlWriter.WriteComment("DONT MODIFY HERE. AUTO GENERATED DEPENDENCIES FROM ReplayKit's AndroidDependenciesGenerator.cs.");
 
 					xmlWriter.WriteStartElement("dependencies");
 					{
@@ -142,7 +143,7 @@ namespace VoxelBusters.ReplayKit.Editor.Build.Android
 			xmlWriter.WriteEndElement ();
 		}
 
-        #endregion
+#endregion
     }
 
     public class AndroidDependency

@@ -22,7 +22,6 @@ namespace VoxelBusters.ReplayKit.Demo
             SetStatus("Registered for ReplayKit Callbacks");
             ReplayKitManager.DidInitialise             += DidInitialiseEvent;
             ReplayKitManager.DidRecordingStateChange   += DidRecordingStateChangeEvent;
-			ReplayKitManager.Initialise();
         }
 
         private void OnDisable()

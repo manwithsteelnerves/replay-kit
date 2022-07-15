@@ -5,8 +5,8 @@ using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.ReplayKit.Android
 {
-	public partial class ReplayKitInterface
-	{
+	public partial class ReplayKitInterface : NativeReplayKitInterface
+    {
         public void OnReplayKitPrepareRecordingStarted(string message)
         {
             SendOnPrepareRecordingStateChange(ReplayKitPrepareRecordingState.Started);
@@ -38,7 +38,6 @@ namespace VoxelBusters.ReplayKit.Android
             {
                 ResumeAudio();
             }
-
             SendOnRecordingStateChange(ReplayKitRecordingState.Started);
         }
 
@@ -48,7 +47,6 @@ namespace VoxelBusters.ReplayKit.Android
             {
                 ResumeAudio();
             }
-
             SendOnRecordingStateChange(ReplayKitRecordingState.Stopped);
         }
 

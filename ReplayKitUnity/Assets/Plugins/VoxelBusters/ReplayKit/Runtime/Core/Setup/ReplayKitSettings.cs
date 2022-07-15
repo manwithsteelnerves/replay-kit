@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using VoxelBusters.CoreLibrary;
 using VoxelBusters.CoreLibrary.NativePlugins;
 
@@ -27,6 +28,12 @@ namespace VoxelBusters.ReplayKit
 
         [SerializeField]
         private     AndroidPlatformProperties   m_androidProperties             = new AndroidPlatformProperties();
+
+        #endregion
+
+        #region Events
+
+        public event Action SettingsUpdated;
 
         #endregion
 
@@ -122,6 +129,14 @@ namespace VoxelBusters.ReplayKit
             }
 
             return s_sharedInstance;
+        }
+
+        private void OnValidate()
+        {
+            if(SettingsUpdated != null)
+            {
+                SettingsUpdated();
+            }
         }
 
         #endregion

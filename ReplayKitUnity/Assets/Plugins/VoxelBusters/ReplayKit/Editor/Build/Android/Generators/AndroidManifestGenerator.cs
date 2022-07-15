@@ -1,6 +1,4 @@
 ﻿#if UNITY_ANDROID
-using UnityEngine;
-using System.Collections;
 using System;
 using System.Xml;
 using VoxelBusters.CoreLibrary;
@@ -10,97 +8,116 @@ namespace VoxelBusters.ReplayKit
 {
 	public class AndroidManifestGenerator
 	{
-        #region Create methods
+        #region Static fields
 
-        public static void GenerateManifest(ReplayKitSettings settings, bool addQueries = false, string savePath = null)
+        private static string s_androidLibraryRootPackageName = "com.voxelbusters.replaykit";
+
+        #endregion
+
+        #region Public methods
+
+        public static void GenerateManifest(ReplayKitSettings settings, string savePath = null)
         {
+            Manifest manifest = new Manifest();
+            manifest.AddAttribute("xmlns:android", "http://schemas.android.com/apk/res/android");
+            manifest.AddAttribute("xmlns:tools", "http://schemas.android.com/tools");
+            manifest.AddAttribute("package", s_androidLibraryRootPackageName + "plugin");
+            manifest.AddAttribute("android:versionCode", "1");
+            manifest.AddAttribute("android:versionName", "1.0");
+
+            AddQueries(manifest, settings);
+
+
+            Application application = new Application();
+
+            AddActivities(application, settings);
+            AddProviders(application, settings);
+            AddServices(application, settings);
+            AddReceivers(application, settings);
+            AddMetaData(application, settings);
+
+            manifest.Add(application);
+
+            AddPermissions(manifest, settings);
+            AddFeatures(manifest, settings);
+
+
+            XmlDocument xmlDocument = new XmlDocument();
+            XmlNode xmlNode = xmlDocument.CreateXmlDeclaration("1.0", "UTF-8", null);
+
+            // Append xml node
+            xmlDocument.AppendChild(xmlNode);
+
+            // Get xml hierarchy
+            XmlElement element = manifest.GenerateXml(xmlDocument);
+            xmlDocument.AppendChild(element);
+
+            // Save to androidmanifest.xml
+            xmlDocument.Save(savePath == null ? IOServices.CombinePath(AssetConstants.AndroidProjectPath, "AndroidManifest.xml") : savePath);
         }
 
         #endregion
 
-        /*
-        #region Application Methods
+        #region Private methods
 
-        protected override void WriteApplicationProperties(XmlWriter xmlWriter)
-		{
-			WriteProviderInfo(xmlWriter);
-            WriteServices(xmlWriter);
-		}
+        private static void AddQueries(Manifest manifest, ReplayKitSettings settings)
+        {
+        }
 
-		private void WriteProviderInfo(XmlWriter xmlWriter)
-		{
-			// Provider
-			xmlWriter.WriteComment("Custom File Provider. Sharing from internal folders");
-			xmlWriter.WriteStartElement("provider");
-			{
-                WriteAttributeString(xmlWriter, "android", "name", null, "com.voxelbusters.replaykit.extensions.FileProviderExtended");
-				WriteAttributeString(xmlWriter, "android", "authorities", null, string.Format("{0}.replaykit.fileprovider", PlayerSettings.GetBundleIdentifier()));
+        private static void AddActivities(Application application, ReplayKitSettings settings)
+        {
+        }
 
-				WriteAttributeString(xmlWriter, "android", "exported", null, "false");
-				WriteAttributeString(xmlWriter, "android", "grantUriPermissions", null, "true");
+        private static void AddProviders(Application application, ReplayKitSettings settings)
+        {
+        }
 
-				xmlWriter.WriteStartElement("meta-data");
-				{
-					WriteAttributeString(xmlWriter, "android", "name", null, "android.support.FILE_PROVIDER_PATHS");
-                    WriteAttributeString(xmlWriter, "android", "resource", null, "@xml/replay_kit_file_paths");
-				}
-				xmlWriter.WriteEndElement();
-			}
-			xmlWriter.WriteEndElement();
-		}
+        private static void AddServices(Application application, ReplayKitSettings settings)
+        {
+        }
 
-		#endregion
+        private static void AddReceivers(Application application, ReplayKitSettings settings)
+        {
+        }
 
-		#region Permission Methods
+        private static void AddMetaData(Application application, ReplayKitSettings settings)
+        {
+        }
 
-		protected override void WritePermissions(XmlWriter xmlWriter)
-		{
-            if (ReplayKitSettings.Instance.UsesMicrophone)
+        private static void AddFeatures(Manifest manifest, ReplayKitSettings settings)
+        {
+        }
+
+        private static void AddPermissions(Manifest manifest, ReplayKitSettings settings)
+        {
+            Permission permission;
+
+
+            if (settings.UsesMicrophone)
             {
                 //Record Audio Permission
-                WriteUsesPermission(_xmlWriter: xmlWriter,
-                                _name: "android.permission.RECORD_AUDIO",
-                                _comment: "Required for recording audio");
+                permission = new Permission();
+                permission.AddAttribute("android:name", "android.permission.RECORD_AUDIO");
+                manifest.Add(permission);
             }
 
             if (ReplayKitSettings.Instance.Android.UsesSavePreview)
             {
-                WriteUsesPermission(_xmlWriter: xmlWriter,
-                                    _name: "android.permission.READ_EXTERNAL_STORAGE",
-									_toolsOption : "android:maxSdkVersion",
-                                    _comment: "For reading files from external storage");
+                //For reading files from external storage
+                permission = new Permission();
+                permission.AddAttribute("android:name", "android.permission.READ_EXTERNAL_STORAGE");
+                permission.AddAttribute("tools:remove", "android:maxSdkVersion");
+                manifest.Add(permission);
 
-                WriteUsesPermission(_xmlWriter: xmlWriter,
-                                    _name: "android.permission.WRITE_EXTERNAL_STORAGE",
-									_toolsOption : "android:maxSdkVersion",
-                                    _comment: "For storing files in external storage");
+                //For storing files in external storage
+                permission = new Permission();
+                permission.AddAttribute("android:name", "android.permission.WRITE_EXTERNAL_STORAGE");
+                permission.AddAttribute("tools:remove", "android:maxSdkVersion");
+                manifest.Add(permission);
             }
-
-            WriteUsesPermission(_xmlWriter: xmlWriter,
-                                _name:      "android.permission.FOREGROUND_SERVICE",
-                                _comment:   "Required starting from TargetAPI 29");
-			
-
-            //Camera Permission
-            //WriteUsesPermission(_xmlWriter: _xmlWriter,
-                                _name: "android.permission.CAMERA",
-                                _comment: "Required for internet access");
         }
 
         #endregion
-
-        #region Services
-
-        protected void WriteServices(XmlWriter xmlWriter)
-        {
-            WriteService(xmlWriter,
-                       "com.voxelbusters.replaykit.internal.ScreenRecordingService",
-                       _enabled: true,
-                       _foregroundServiceType: "mediaProjection") ;
-        }
-
-        #endregion
-        */
     }
 }
 #endif

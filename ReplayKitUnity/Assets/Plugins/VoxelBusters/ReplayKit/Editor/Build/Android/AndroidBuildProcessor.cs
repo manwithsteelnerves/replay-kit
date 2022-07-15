@@ -26,10 +26,6 @@ namespace VoxelBusters.ReplayKit.Editor.Build.Android
 
             // Regenerate manifest with the latest settings
             AndroidManifestGenerator.GenerateManifest(defaultSettings);
-
-            // Enable required libraries
-
-            // Generate any config files (ex : Firebase)
         }
 
         #endregion

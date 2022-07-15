@@ -10,14 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4eeec00769cc43f2a21921915f8fa89, type: 3}
-  m_Name: ReplayKit
+  m_Name: ScreenRecording
   m_EditorClassIdentifier: 
-  m_group: {fileID: 0}
+  m_group: {fileID: 11400000, guid: 06c7372690d9d4211badca16caf0e733, type: 2}
   m_isEnabled: 1
   m_iosProperties:
     m_files: []
-    m_folders: []
+    m_folders:
+    - m_reference: {fileID: 102900000, guid: b51996cb202f44d2f82e0577c772eb1b, type: 3}
+      m_compileFlags: 
     m_headerPaths: []
-    m_frameworks: []
+    m_frameworks:
+    - m_name: Photos.framework
+      m_isWeak: 0
     m_capabilities: []
     m_macros: []

@@ -8,7 +8,7 @@ import com.voxelbusters.replaykit.interfaces.IReplayKitListener;
 public class UnityReplayKitListener implements IReplayKitListener
 {
     private final String TAG                  = "UnityReplayKitListener";
-    final static  String NativeGameObjectName = "ReplayKitInternal";
+    final static  String NativeGameObjectName = "ReplayKit";
 
     @Override
     public void onPreviewOpened()

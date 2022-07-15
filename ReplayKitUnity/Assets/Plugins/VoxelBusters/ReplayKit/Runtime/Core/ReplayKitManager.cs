@@ -111,22 +111,12 @@ namespace VoxelBusters.ReplayKit
             NativeInterface.SetMicrophoneStatus(enable);
         }
 
-        [Obsolete("StartRecording(bool enableMicrophone) is deprecated. Please use SetMicrophoneStatus(bool enabled) for controlling microphone for recording and call StartRecording() instead.")]
-        public static void StartRecording(bool enableMicrophone)
-        {
-            if (!EnsureInterfaceIsSet()) return;
-
-            SetMicrophoneStatus(enableMicrophone);
-
-            NativeInterface.StartRecording();
-        }
-
         public static void PrepareRecording(EventCallback<PrepareRecordingCompleteResult> callback = null)
         {
             if (!EnsureInterfaceIsSet()) return;
 
             // store callback
-            m_onPrepareRecordingFinished    = callback;
+            m_onPrepareRecordingFinished = callback;
 
             NativeInterface.PrepareRecording();
         }
