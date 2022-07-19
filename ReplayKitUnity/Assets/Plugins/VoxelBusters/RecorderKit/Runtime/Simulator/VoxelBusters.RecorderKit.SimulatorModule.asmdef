@@ -1,0 +1,15 @@
+{
+    "name": "VoxelBusters.RecorderKit.SimulatorModule",
+    "references": [
+        "VoxelBusters.CoreLibrary",
+        "VoxelBusters.RecorderKit"
+    ],
+    "optionalUnityReferences": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": []
+}
