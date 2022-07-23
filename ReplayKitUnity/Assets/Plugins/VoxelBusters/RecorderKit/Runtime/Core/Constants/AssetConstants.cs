@@ -5,7 +5,7 @@ namespace VoxelBusters.RecorderKit
 {
 	internal static class AssetConstants
 	{
-		#region Assets Path	
+		#region Paths
 
 		public static string ExtrasPath => "Assets/Plugins/VoxelBusters/ReplayKit/Essentials";
 

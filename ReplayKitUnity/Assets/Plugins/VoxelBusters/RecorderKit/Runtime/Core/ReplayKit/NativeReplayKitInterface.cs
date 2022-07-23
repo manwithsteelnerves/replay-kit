@@ -5,7 +5,7 @@ using VoxelBusters.CoreLibrary.NativePlugins;
 
 namespace VoxelBusters.RecorderKit.ReplayKitCore
 {
-    public abstract class NativeReplayKitInterface : MonoBehaviour, INativeReplayKitInterface
+    public abstract class NativeReplayKitInterfaceBase : MonoBehaviour, INativeReplayKitInterface
     {
         #region Properties
 
@@ -119,9 +119,9 @@ namespace VoxelBusters.RecorderKit.ReplayKitCore
             OnRecordingUIActionChange?.Invoke(action, error);
         }
 
-        protected void SendOnSavePreviewCompleteCallback(Error error)
+        protected void SendOnSavePreviewCompleteCallback(bool success, Error error)
         {
-            m_onSavePreviewComplete?.Invoke(error);
+            m_onSavePreviewComplete?.Invoke(success, error);
         }
 
         #endregion

@@ -6,7 +6,7 @@ using VoxelBusters.CoreLibrary.NativePlugins;
 
 namespace VoxelBusters.RecorderKit.ReplayKitCore
 {
-    public class NullReplayKitInterface : NativeReplayKitInterface
+    public class NullReplayKitInterface : NativeReplayKitInterfaceBase
     {
         #region Private static methods
 
@@ -99,7 +99,7 @@ namespace VoxelBusters.RecorderKit.ReplayKitCore
         protected override void SavePreviewInternal(string filename)
         {
             LogNotSupported();
-            SendOnSavePreviewCompleteCallback(new Error("Not supported."));
+            SendOnSavePreviewCompleteCallback(success: false, error: new Error("Not supported."));
         }
 
         public override void SharePreview(string text = null, string subject = null)

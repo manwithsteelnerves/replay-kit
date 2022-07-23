@@ -251,17 +251,17 @@ namespace VoxelBusters.RecorderKit
             exportOp.OnExportProgress   += (progress) =>
             {
                 var     exportProgressResult    = new GifExportProgressValueChangeResult(texture: texture, path: savePath, progress: progress);
-                OnExportProgressValueChange?.Invoke(exportProgressResult, null);
+                CallbackDispatcher.InvokeOnMainThread(OnExportProgressValueChange, exportProgressResult, null);
             };
-            exportOp.OnExportComplete   += (error) =>
+            exportOp.OnExportComplete   += (success, error) =>
             {
                 // update information
                 texture.Name    = fileName;
                 texture.Path    = savePath;
 
                 // send callback
-                onCompletion?.Invoke(error);
-                if (error == null)
+                CallbackDispatcher.InvokeOnMainThread(onCompletion, success, error);
+                if (success)
                 {
                     var     savePreviewResult   = new GifPreviewStateChangeResult(
                         state: GifPreviewState.Saved,
@@ -270,7 +270,7 @@ namespace VoxelBusters.RecorderKit
                     SendPreviewStateChangeResult(savePreviewResult);
                 }
                 var     exportResult            = new GifExportCompleteResult(texture: texture, path: savePath);
-                OnExportComplete?.Invoke(exportResult, error);
+                CallbackDispatcher.InvokeOnMainThread(OnExportComplete, exportResult, error);
             };
 			exportOp.Start();
         }
@@ -323,7 +323,8 @@ namespace VoxelBusters.RecorderKit
             OnStateChange(newState);
             if (sendEvent)
             {
-                OnRecorderStateChange?.Invoke(new GifRecorderStateChangeResult(state: newState, recorder: GetReference()), null);
+                var     result  = new GifRecorderStateChangeResult(state: newState, recorder: GetReference());
+                CallbackDispatcher.InvokeOnMainThread(OnRecorderStateChange, result, null);
             }
         }
 
@@ -386,7 +387,7 @@ namespace VoxelBusters.RecorderKit
 
         private void SendPreviewStateChangeResult(GifPreviewStateChangeResult result, Error error = null)
         {
-            OnPreviewStateChange?.Invoke(result, error);
+            CallbackDispatcher.InvokeOnMainThread(OnPreviewStateChange, result, error);
         }
 
         #endregion

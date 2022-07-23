@@ -101,7 +101,7 @@ namespace VoxelBusters.RecorderKit
 			int fps = 15, int repeat = 0,
 			int quality = 15, float bufferSize = 3f,
 			ThreadPriority threadPriority = ThreadPriority.BelowNormal)
-			: base (isEnabled, "Gif Recorder Settings")
+			: base(name: "Gif Recorder Settings", isEnabled: isEnabled)
 		{
 			Width			= width;
 			Height			= height;

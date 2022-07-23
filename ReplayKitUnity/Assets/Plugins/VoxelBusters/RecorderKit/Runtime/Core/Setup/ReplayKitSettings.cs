@@ -45,7 +45,7 @@ namespace VoxelBusters.RecorderKit
 
         public ReplayKitSettings(bool isEnabled = true, bool usesMicrophone = true,
             IosPlatformProperties iosProperties = null, AndroidPlatformProperties androidProperties = null)
-            : base(isEnabled, "Replay Kit Settings")
+            : base(name: "Replay Kit Settings", isEnabled: isEnabled)
         {
             // set properties
             UsesMicrophone      = usesMicrophone;

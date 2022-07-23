@@ -34,7 +34,8 @@ namespace VoxelBusters.RecorderKit.ReplayKitCore.iOS
 
         public void OnReplayKitSaveToGalleryFinished(string message)
         {
-            SendOnSavePreviewCompleteCallback(string.IsNullOrEmpty(message) ? null : new Error(message));
+            bool    success = string.IsNullOrEmpty(message);
+            SendOnSavePreviewCompleteCallback(success, success ? null : new Error(message));
         }
 
         public void OnReplayKitRecordingAvailable(string message)

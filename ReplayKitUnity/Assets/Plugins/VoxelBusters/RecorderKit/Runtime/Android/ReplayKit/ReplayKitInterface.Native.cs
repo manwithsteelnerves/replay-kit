@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace VoxelBusters.RecorderKit.ReplayKitCore.Android
 {
-	public partial class ReplayKitInterface : NativeReplayKitInterface
+	public partial class ReplayKitInterface
 	{
 		#region Platform Native Info
 

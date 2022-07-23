@@ -25,7 +25,8 @@ namespace VoxelBusters.RecorderKit.Editor
 				var		kPluginFolders	=	new string[]
 				{
 					AssetConstants.AndroidProjectPath,
-					RecorderKitSettings.Package.DefaultInstallPath
+					RecorderKitSettings.Package.DefaultInstallPath,
+					RecorderKitSettings.Package.UpmInstallPath
 				};
 				foreach (string fileOrFolder in kPluginFolders)
 				{

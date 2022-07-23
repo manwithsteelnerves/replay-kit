@@ -122,7 +122,7 @@ namespace VoxelBusters.RecorderKit
 			m_encoder.Finish();
 
 			// send completion event
-			OnExportComplete?.Invoke(null);
+			OnExportComplete?.Invoke(true, null);
 		}
 
         #endregion

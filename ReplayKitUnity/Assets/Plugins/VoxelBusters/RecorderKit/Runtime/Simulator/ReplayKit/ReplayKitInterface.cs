@@ -4,7 +4,7 @@ using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.RecorderKit.ReplayKitCore.Simulator
 {
-	public class ReplayKitInterface : NativeReplayKitInterface
+	public class ReplayKitInterface : NativeReplayKitInterfaceBase
 	{
         #region Fields
 
@@ -116,7 +116,7 @@ namespace VoxelBusters.RecorderKit.ReplayKitCore.Simulator
 
         protected override void SavePreviewInternal(string filename)
         {
-            SendOnSavePreviewCompleteCallback(null);
+            SendOnSavePreviewCompleteCallback(true, null);
         }
 
         public override void SharePreview(string text = null, string subject = null)

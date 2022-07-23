@@ -150,9 +150,9 @@ namespace VoxelBusters.RecorderKit
 
             NativeInterface.SavePreview(
                 filename: null,
-                onCompletion: (error) =>
+                onCompletion: (success, error) =>
                 {
-                    var     result  = (error != null) ? null : new ReplayKitSavePreviewCompleteResult();
+                    var     result  = success ? new ReplayKitSavePreviewCompleteResult() : null;
                     CallbackDispatcher.InvokeOnMainThread(callback, result, error);
                 });
         }
@@ -214,7 +214,7 @@ namespace VoxelBusters.RecorderKit
                 var     targetPackage   = RuntimeConfiguration.ReplayKit.GetPackageForPlatform(Application.platform);
                 var     targetType      = ReflectionUtility.GetType(assemblyName: targetPackage.Assembly, typeName: targetPackage.NativeInterfaceType);
                 var     interfaceGO     = new GameObject("ReplayKit");
-                var     interfaceObj    = interfaceGO.AddComponent(targetType) as NativeReplayKitInterface;
+                var     interfaceObj    = interfaceGO.AddComponent(targetType) as NativeReplayKitInterfaceBase;
                 interfaceObj.Settings   = settings;
                 UnityEngine.Object.DontDestroyOnLoad(interfaceGO);
 
@@ -281,7 +281,7 @@ namespace VoxelBusters.RecorderKit
         private static void OnPrepareRecordingStateChange(ReplayKitPrepareRecordingState state, Error error)
         {
             var     stateChangeResult   = new ReplayKitPrepareRecordingStateChangeResult(state: state);
-            DidPrepareRecordingStateChange?.Invoke(stateChangeResult, null);
+            CallbackDispatcher.InvokeOnMainThread(DidPrepareRecordingStateChange, stateChangeResult, null);
 
             if (state == ReplayKitPrepareRecordingState.Failed)
             {

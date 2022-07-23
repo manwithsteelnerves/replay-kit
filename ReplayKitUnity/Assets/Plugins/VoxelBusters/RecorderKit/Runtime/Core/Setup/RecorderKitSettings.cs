@@ -26,12 +26,6 @@ namespace VoxelBusters.RecorderKit
 
         #endregion
 
-        #region Events
-
-        public event System.Action OnSettingsUpdated;
-
-        #endregion
-
         #region Static properties
 
         internal static UnityPackageDefinition Package
@@ -113,18 +107,6 @@ namespace VoxelBusters.RecorderKit
             }
 
             return s_sharedInstance;
-        }
-
-        #endregion
-
-        #region Private methods
-
-        private void OnValidate()
-        {
-            if (OnSettingsUpdated != null)
-            {
-                OnSettingsUpdated();
-            }
         }
 
         #endregion

@@ -7,7 +7,7 @@ using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.RecorderKit.ReplayKitCore.iOS
 {
-    public abstract partial class ReplayKitInterfaceBase : NativeReplayKitInterface
+    public abstract partial class ReplayKitInterfaceBase : NativeReplayKitInterfaceBase
     {
         #region Properties
 
