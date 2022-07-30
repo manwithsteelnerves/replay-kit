@@ -1,0 +1,475 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using VoxelBusters.CoreLibrary;
+using VoxelBusters.ScreenRecorderKit.ReplayKitCore;
+
+namespace VoxelBusters.ScreenRecorderKit
+{
+    public class ReplayKitScreenRecorder : MonoBehaviour, IScreenRecorder
+    {
+        #region Fields
+
+        private     ScreenRecorderState     m_state;
+
+        private     CompletionCallback      m_prepareRecorderCallback;
+
+        private     CompletionCallback      m_startRecordingCallback;
+
+        private     CompletionCallback      m_stopRecordingCallback;
+
+        private     SuccessCallback<ReplayKitRecordingAvailableResult>  m_recordingAvailableCallback;
+
+        #endregion
+
+        #region Static properties
+
+        public static string ErrorDomain { get; private set; } = "ReplayKit";
+
+        public static string Name { get; private set; } = "ReplayKit";
+
+        private static Error InterfaceError { get; set; } = new Error(
+            domain: ErrorDomain,
+            code: ScreenRecorderErrorCode.kNativeInterfaceError,
+            description: "Native interface not found.");
+
+        private static Error UnsupportedFeatureError { get; set; } = new Error(
+            domain: ErrorDomain,
+            code: ScreenRecorderErrorCode.kNotSupported,
+            description: "Not supported.");
+
+        private static Error DiscardError { get; set; } = new Error(
+            domain: ErrorDomain,
+            code: ScreenRecorderErrorCode.kDiscardFailed,
+            description: "Could not find any recordings to discard.");
+
+        #endregion
+
+        #region Properties
+
+        private INativeReplayKitInterface NativeInterface { get; set; }
+
+        public ReplayKitSettings Settings { get; private set; }
+
+        public bool IsInitialised { get; private set; }
+
+        public ScreenRecorderPrepareOptions PrepareOptions { get; private set; }
+
+        #endregion
+
+        #region Create methods
+
+        public static ReplayKitScreenRecorder Create(ReplayKitSettings settings = null)
+        {
+            var     recorder        = FindObjectOfType<ReplayKitScreenRecorder>();
+            if (recorder == null)
+            {
+                // create recorder object
+                recorder            = new GameObject(Name).AddComponent<ReplayKitScreenRecorder>();
+                recorder.Settings   = settings ?? ScreenRecorderKitSettings.Instance.ReplayKitSettings;
+                DontDestroyOnLoad(recorder.gameObject);
+            }
+            return recorder;
+        }
+
+        #endregion
+
+        #region IScreenRecorder implementation
+
+        string IScreenRecorder.Name => Name;
+
+        public ScreenRecorderState State
+        {
+            get => m_state;
+            private set => m_state = value;
+        }
+
+        public bool CanRecord()
+        {
+            if (!EnsureInterfaceIsSet()) return false;
+
+            return NativeInterface.IsSupported();
+        }
+
+        public bool IsRecording() => !EnsureInterfaceIsSet() && NativeInterface.IsRecording();
+
+        public bool IsPausedOrRecording() => IsRecording() || (m_state == ScreenRecorderState.Pause);
+
+        public void Prepare(ScreenRecorderPrepareOptions options = (ScreenRecorderPrepareOptions)0xFF, CompletionCallback callback = null)
+        {
+            // Guard condition
+            if (!EnsureInterfaceIsSet())
+            {
+                callback?.Invoke(success: false, error: InterfaceError);
+                return;
+            }
+            else if (IsRecording())
+            {
+                var     alreadyRecordingError   = new Error(
+                    domain: ErrorDomain,
+                    code: ScreenRecorderErrorCode.kPrepareRecorderFailed,
+                    description: "The recorder is busy.");
+                callback?.Invoke(success: false, error: alreadyRecordingError);
+                return;
+            }
+
+            // Cache values
+            PrepareOptions              = options;
+            m_prepareRecorderCallback   = callback;
+
+            // Initiate native request
+            if (!IsInitialised)
+            {
+                NativeInterface.Initialise((initSuccess, initError) =>
+                {
+                    if (initSuccess)
+                    {
+                        IsInitialised   = true;
+
+                        ApplyPrepareOptions();
+                        NativeInterface.PrepareRecording();
+                    }
+                    else
+                    {
+                        CallbackDispatcher.InvokeOnMainThread(callback, success: false, error: initError);
+                    }
+                });
+            }
+            else
+            {
+                ApplyPrepareOptions();
+                NativeInterface.PrepareRecording();
+            }
+        }
+
+        public void StartRecording(CompletionCallback callback = null)
+        {
+            // Guard condition
+            if (!EnsureInterfaceIsSet())
+            {
+                callback?.Invoke(success: false, error: InterfaceError);
+                return;
+            }
+
+            // Cache callback reference
+            m_startRecordingCallback    = callback;
+
+            // Start native request
+            if (IsPrepareRecorderPending())
+            {
+                Prepare(
+                    callback: (prepareSuccess, prepareError) =>
+                    {
+                        if (prepareSuccess)
+                        {
+                            NativeInterface.StartRecording();
+                        }
+                        else
+                        {
+                            callback?.Invoke(success: false, error: prepareError);
+                        }
+                    });
+            }
+            else
+            {
+                NativeInterface.StartRecording();
+            }
+        }
+
+        void IScreenRecorder.PauseRecording(CompletionCallback callback = null)
+        {
+            DebugLogger.LogWarning("[ReplayKit] The requested feature is not supported.");
+
+            callback?.Invoke(success: false, error: UnsupportedFeatureError);
+        }
+
+        public void StopRecording(CompletionCallback callback = null)
+        {
+            // Guard condition
+            if (!EnsureInterfaceIsSet())
+            {
+                callback?.Invoke(success: false, error: InterfaceError);
+                return;
+            }
+
+            // Cache callback reference
+            m_stopRecordingCallback = callback;
+
+            // Send native request
+            NativeInterface.StopRecording();
+        }
+
+        public void DiscardRecording(CompletionCallback callback = null)
+        {
+            // Guard condition
+            if (!EnsureInterfaceIsSet())
+            {
+                callback?.Invoke(success: false, error: InterfaceError);
+                return;
+            }
+
+            // Check request status
+            bool    success = NativeInterface.DiscardRecording();
+            var     error   = success ? null : DiscardError;
+            callback?.Invoke(success: success, error: error);
+        }
+
+        public void SaveRecording(string fileName = null, CompletionCallback callback = null)
+        {
+            // Guard condition
+            if (!EnsureInterfaceIsSet())
+            {
+                callback?.Invoke(success: false, error: InterfaceError);
+                return;
+            }
+
+            // Native call
+            NativeInterface.SavePreview(
+                filename: fileName,
+                callback: (success, error) =>
+                {
+                    CallbackDispatcher.InvokeOnMainThread(callback, success, error);
+                });
+        }
+
+        void IScreenRecorder.SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult> callback = null)
+        {
+            // Forward call
+            SetOnRecordingAvailable((result) => callback?.Invoke(result));
+        }
+
+        void IScreenRecorder.FlushMemory()
+        {
+            DebugLogger.LogWarning("[ReplayKit] The requested feature is not supported.");
+        }
+
+        #endregion
+
+        #region Additional methods
+
+        public void SetOnRecordingAvailable(SuccessCallback<ReplayKitRecordingAvailableResult> callback = null)
+        {
+            // Store reference
+            m_recordingAvailableCallback    = callback;
+        }
+        
+        public void SetMicrophoneStatus(bool value)
+        {
+            if (!EnsureInterfaceIsSet()) return;
+
+            NativeInterface.SetMicrophoneStatus(value);
+        }
+
+        public bool IsRecordingAvailable()
+        {
+            if (!EnsureInterfaceIsSet()) return false;
+
+            return NativeInterface.IsPreviewAvailable();
+        }
+
+        public string GetRecordingFilePath()
+        {
+            if (!EnsureInterfaceIsSet()) return null;
+
+            return NativeInterface.GetPreviewFilePath();
+        }
+
+        public bool OpenRecording()
+        {
+            if (!EnsureInterfaceIsSet()) return false;
+
+            return NativeInterface.OpenPreview();
+        }
+
+        public void ShareRecording(string text = null, string subject = null, CompletionCallback callback = null)
+        {
+            // Guard case
+            if (!EnsureInterfaceIsSet())
+            {
+                callback?.Invoke(success: false, error: InterfaceError);
+                return;
+            }
+            else if (IsRecording())
+            {
+                var     alreadyRecordingError   = new Error(
+                    domain: ErrorDomain,
+                    code: ScreenRecorderErrorCode.kShareFailed,
+                    description: "The recorder is busy.");
+                callback?.Invoke(success: false, error: alreadyRecordingError);
+                return;
+            }
+            else if (!IsRecordingAvailable())
+            {
+                var     alreadyRecordingError   = new Error(
+                    domain: ErrorDomain,
+                    code: ScreenRecorderErrorCode.kShareFailed,
+                    description: "Could not find recordings.");
+                callback?.Invoke(success: false, error: alreadyRecordingError);
+                return;
+            }
+
+            NativeInterface.SharePreview(text, subject);
+        }
+
+        #endregion
+
+        #region UI methods
+
+        internal void SetShowControls(bool value)
+        {
+            NativeInterface.SetShowControls(value);
+        }
+
+        internal bool IsCameraEnabled()
+        {
+            return NativeInterface.IsCameraEnabled();
+        }
+
+        #endregion
+
+        #region Private methods
+
+        private bool EnsureInterfaceIsSet()
+        {
+            if (NativeInterface == null)
+            {
+                // check whether we can create interface object
+                if (Settings == null)
+                {
+                    DebugLogger.LogWarning("[ReplayKit] The requested operation could not be completed. And the reason is that ReplayKitSettings file is not found. Please configure the plugin in order to use the functionalities.");
+                    return false;
+                }
+                else if (!Settings.IsEnabled)
+                {
+                    DebugLogger.LogWarning("[ReplayKit] The requested operation could not be completed. And the reason is that the plugin is marked disabled. Please turn it ON in order to use the functionalities.");
+                    return false;
+                }
+
+                // create interface object
+                var     targetPackage   = RuntimeConfiguration.ReplayKit.GetPackageForPlatform(Application.platform);
+                var     targetType      = ReflectionUtility.GetType(assemblyName: targetPackage.Assembly, typeName: targetPackage.NativeInterfaceType);
+                var     interfaceObj    = gameObject.AddComponent(targetType) as NativeReplayKitInterfaceBase;
+                interfaceObj.Settings   = Settings;
+                DontDestroyOnLoad(gameObject);
+
+                // store reference
+                NativeInterface         = interfaceObj;
+
+                // register for events
+                NativeInterface.OnPrepareRecorderStateChange    += HandleOnPrepareRecorderStateChange;
+                NativeInterface.OnRecordingStateChange          += HandleOnRecordingStateChange;
+                NativeInterface.OnPreviewStateChange            += HandleOnPreviewStateChange;
+			    NativeInterface.OnScreenControlsActionChange    += HandleOnScreenControlsActionChange;
+            }
+            return true;
+        }
+
+        private bool IsPrepareRecorderPending()
+        {
+            return (State == 0);
+        }
+
+        private void ApplyPrepareOptions()
+        {
+            SetMicrophoneStatus(value: PrepareOptions.HasFlag(ScreenRecorderPrepareOptions.UsesMicrophone));
+        }
+
+        #endregion
+
+        #region Handle callback methods
+
+        private void SendPrepareRecorderCallback(bool success, Error error = null)
+        {
+            CallbackDispatcher.InvokeOnMainThread(m_prepareRecorderCallback, success, error);
+            m_prepareRecorderCallback       = null;
+        }
+
+        private void SendStartRecordingCallback(bool success, Error error = null)
+        {
+            CallbackDispatcher.InvokeOnMainThread(m_startRecordingCallback, success, error);
+            m_startRecordingCallback        = null;
+        }
+
+        private void SendStopRecordingCallback(bool success, Error error = null)
+        {
+            CallbackDispatcher.InvokeOnMainThread(m_stopRecordingCallback, success, error);
+            m_stopRecordingCallback         = null;
+        }
+
+        private void SendRecordingAvailableCallback(ReplayKitRecordingAvailableResult result)
+        {
+            CallbackDispatcher.InvokeOnMainThread(m_recordingAvailableCallback, result);
+            m_recordingAvailableCallback    = null;
+        }
+
+        #endregion
+
+        #region Event callback methods
+
+        private void HandleOnPrepareRecorderStateChange(ReplayKitPrepareRecorderState state, Error error)
+        {
+            if (state == ReplayKitPrepareRecorderState.Finished)
+            {
+                SendPrepareRecorderCallback(success: true);
+            }
+            else if (state == ReplayKitPrepareRecorderState.Failed)
+            {
+                SendPrepareRecorderCallback(success: false, error: error);
+            }
+        }
+
+        private void HandleOnRecordingStateChange(ReplayKitRecordingState state, Error error)
+        {
+            if (ReplayKitRecordingState.Started == state)
+            {
+                State               = ScreenRecorderState.Record;
+
+                SendStartRecordingCallback(success: true, error: null);
+            }
+            else if (ReplayKitRecordingState.Stopped == state)
+            {
+                State               = ScreenRecorderState.Stop;
+
+                SendStopRecordingCallback(success: true, error: null);
+            }
+            else if (ReplayKitRecordingState.Available == state)
+            {
+                var     result      = new ReplayKitRecordingAvailableResult(path: GetRecordingFilePath());
+                SendRecordingAvailableCallback(result: result);
+            }
+            else if (ReplayKitRecordingState.Failed == state)
+            {
+                State               = ScreenRecorderState.Stop;
+
+                var     stopError   = new Error(
+                    domain: ErrorDomain,
+                    code: ScreenRecorderErrorCode.kRecordFailed,
+                    description: "Failed while stopping video.");
+                SendStopRecordingCallback(success: false, error: stopError);
+            }
+        }
+
+        private void HandleOnPreviewStateChange(ReplayKitPreviewState state, Error error)
+        { }
+
+        private void HandleOnScreenControlsActionChange(ReplayKitScreenControlsAction action, Error error)
+		{
+            switch (action)
+			{
+				case ReplayKitScreenControlsAction.Record:
+					StartRecording();
+					break;
+
+				case ReplayKitScreenControlsAction.Stop:
+					StopRecording();
+					break;
+
+				default:
+					Debug.LogError("Not implemented");
+					break;
+			}
+		}
+
+        #endregion
+    }
+}
