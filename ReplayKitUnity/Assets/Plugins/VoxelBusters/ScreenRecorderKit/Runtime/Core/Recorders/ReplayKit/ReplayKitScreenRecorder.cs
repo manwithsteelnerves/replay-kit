@@ -53,7 +53,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         public bool IsInitialised { get; private set; }
 
-        public ScreenRecorderPrepareOptions PrepareOptions { get; private set; }
+        public ScreenRecorderOption[] PrepareOptions { get; private set; }
 
         #endregion
 
@@ -95,7 +95,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         public bool IsPausedOrRecording() => IsRecording() || (m_state == ScreenRecorderState.Pause);
 
-        public void Prepare(ScreenRecorderPrepareOptions options = (ScreenRecorderPrepareOptions)0xFF, CompletionCallback callback = null)
+        public void Prepare(CompletionCallback callback = null, params ScreenRecorderOption[] prepareOptions)
         {
             // Guard condition
             if (!EnsureInterfaceIsSet())
@@ -114,7 +114,7 @@ namespace VoxelBusters.ScreenRecorderKit
             }
 
             // Cache values
-            PrepareOptions              = options;
+            PrepareOptions              = prepareOptions;
             m_prepareRecorderCallback   = callback;
 
             // Initiate native request
@@ -371,7 +371,21 @@ namespace VoxelBusters.ScreenRecorderKit
 
         private void ApplyPrepareOptions()
         {
-            SetMicrophoneStatus(value: PrepareOptions.HasFlag(ScreenRecorderPrepareOptions.UsesMicrophone));
+            if (PrepareOptions.IsNullOrEmpty()) return;
+
+            foreach (var option in PrepareOptions)
+            {
+                switch (option.OptionType)
+                {
+                    case ScreenRecorderOption.ScreenRecorderOptionType.EnableMicrophone:
+                        SetMicrophoneStatus(value: option.EnableMicrophone.Value);
+                        break;
+
+                    case ScreenRecorderOption.ScreenRecorderOptionType.ShowControls:
+                        SetShowControls(value: option.ShowControls.Value);
+                        break;
+                }
+            }
         }
 
         #endregion

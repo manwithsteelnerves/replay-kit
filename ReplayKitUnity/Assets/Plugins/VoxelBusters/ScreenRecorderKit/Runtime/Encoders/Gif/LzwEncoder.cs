@@ -16,7 +16,7 @@
 using System;
 using System.IO;
 
-namespace VoxelBusters.ExternalLibs.Encoders.Gif
+namespace VoxelBusters.ScreenRecorderKit.Encoders
 {
 	public class LzwEncoder
 	{

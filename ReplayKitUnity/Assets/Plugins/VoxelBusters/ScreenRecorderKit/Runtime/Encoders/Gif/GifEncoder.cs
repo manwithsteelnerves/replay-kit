@@ -10,7 +10,7 @@ using System;
 using System.IO;
 using UnityEngine;
 
-namespace VoxelBusters.ExternalLibs.Encoders.Gif
+namespace VoxelBusters.ScreenRecorderKit.Encoders
 {
 	public class GifEncoder
 	{

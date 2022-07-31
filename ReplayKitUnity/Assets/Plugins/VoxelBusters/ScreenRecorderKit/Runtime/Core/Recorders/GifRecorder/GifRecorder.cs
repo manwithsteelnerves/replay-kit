@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using VoxelBusters.CoreLibrary;
-using VoxelBusters.ExternalLibs.Encoders.Gif;
+using VoxelBusters.ScreenRecorderKit.Encoders;
 
 namespace VoxelBusters.ScreenRecorderKit
 {
@@ -147,7 +147,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         public bool IsPausedOrRecording() => (State == ScreenRecorderState.Pause) || (State == ScreenRecorderState.Record);
 
-        public void Prepare(ScreenRecorderPrepareOptions options = (ScreenRecorderPrepareOptions)0xFF, CompletionCallback callback = null)
+        public void Prepare(CompletionCallback callback = null, params ScreenRecorderOption[] prepareOptions)
         {
             EnsureInitialized();
 

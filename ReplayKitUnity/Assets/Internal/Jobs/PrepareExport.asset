@@ -2156,7 +2156,7 @@ MonoBehaviour:
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
-      Data: 7
+      Data: 6
     - Name: 
       Entry: 7
       Data: 136|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
@@ -2266,24 +2266,6 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: 
-      Entry: 7
-      Data: 142|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
-    - Name: _targetTypeName
-      Entry: 1
-      Data: System.String
-    - Name: _targetType
-      Entry: 9
-      Data: 12
-    - Name: Enabled
-      Entry: 5
-      Data: false
-    - Name: Content
-      Entry: 1
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
       Entry: 13
       Data: 
     - Name: 
@@ -2303,7 +2285,7 @@ MonoBehaviour:
       Data: 
     - Name: OutputFieldData
       Entry: 7
-      Data: 143|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
+      Data: 142|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
         RockTomate.Core]], mscorlib
     - Name: comparer
       Entry: 9
@@ -2319,7 +2301,7 @@ MonoBehaviour:
       Data: IsSuccess
     - Name: $v
       Entry: 7
-      Data: 144|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
+      Data: 143|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
     - Name: Content
       Entry: 1
       Data: 
@@ -2337,7 +2319,7 @@ MonoBehaviour:
       Data: ResultItems
     - Name: $v
       Entry: 7
-      Data: 145|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
+      Data: 144|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
     - Name: Content
       Entry: 1
       Data: copy_list
@@ -2355,7 +2337,7 @@ MonoBehaviour:
       Data: 
     - Name: InnerScope
       Entry: 7
-      Data: 146|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
+      Data: 145|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
     - Name: _currentIndex
       Entry: 3
       Data: -1
@@ -2364,7 +2346,7 @@ MonoBehaviour:
       Data: false
     - Name: Steps
       Entry: 7
-      Data: 147|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
+      Data: 146|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -2383,16 +2365,16 @@ MonoBehaviour:
       Data: 
     - Name: Items
       Entry: 7
-      Data: 148|System.String[], mscorlib
+      Data: 147|System.String[], mscorlib
     - Name: 
       Entry: 12
-      Data: 7
+      Data: 6
     - Name: 
       Entry: 1
       Data: Assets/AssetStoreTools
     - Name: 
       Entry: 1
-      Data: Assets/Plugins/VoxelBusters/RecorderKit
+      Data: Assets/Plugins/VoxelBusters/ScreenRecorderKit
     - Name: 
       Entry: 1
       Data: ProjectSettings
@@ -2405,9 +2387,6 @@ MonoBehaviour:
     - Name: 
       Entry: 1
       Data: Assets/Plugins/Android/com.voxelbusters.replaykit.androidlib
-    - Name: 
-      Entry: 1
-      Data: Assets/Plugins/VoxelBusters/ExternalLibs
     - Name: 
       Entry: 13
       Data: 
@@ -2422,7 +2401,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 149|HardCodeLab.RockTomate.Steps.LoopStep, RockTomate.Steps
+      Data: 148|HardCodeLab.RockTomate.Steps.LoopStep, RockTomate.Steps
     - Name: _id
       Entry: 2
       Data: 1a3d5d1fdaba4952a7e9808ce5a8a317
@@ -2440,7 +2419,7 @@ MonoBehaviour:
       Data: false
     - Name: Formulas
       Entry: 7
-      Data: 150|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
+      Data: 149|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
         RockTomate.Core]], mscorlib
     - Name: comparer
       Entry: 9
@@ -2456,10 +2435,10 @@ MonoBehaviour:
       Data: ItemList
     - Name: $v
       Entry: 7
-      Data: 151|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+      Data: 150|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
     - Name: MainFormula
       Entry: 7
-      Data: 152|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+      Data: 151|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
     - Name: _targetTypeName
       Entry: 1
       Data: System.Collections.IEnumerable
@@ -2477,7 +2456,7 @@ MonoBehaviour:
       Data: 
     - Name: ChildFormulas
       Entry: 7
-      Data: 153|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+      Data: 152|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -2502,10 +2481,10 @@ MonoBehaviour:
       Data: IteratorName
     - Name: $v
       Entry: 7
-      Data: 154|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+      Data: 153|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
     - Name: MainFormula
       Entry: 7
-      Data: 155|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+      Data: 154|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
     - Name: _targetTypeName
       Entry: 1
       Data: System.String
@@ -2523,7 +2502,7 @@ MonoBehaviour:
       Data: 
     - Name: ChildFormulas
       Entry: 7
-      Data: 156|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+      Data: 155|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -2548,10 +2527,10 @@ MonoBehaviour:
       Data: IndexCountName
     - Name: $v
       Entry: 7
-      Data: 157|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+      Data: 156|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
     - Name: MainFormula
       Entry: 7
-      Data: 158|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+      Data: 157|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
     - Name: _targetTypeName
       Entry: 1
       Data: System.String
@@ -2569,7 +2548,7 @@ MonoBehaviour:
       Data: 
     - Name: ChildFormulas
       Entry: 7
-      Data: 159|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+      Data: 158|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -2594,7 +2573,7 @@ MonoBehaviour:
       Data: 
     - Name: OutputFieldData
       Entry: 7
-      Data: 160|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
+      Data: 159|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
         RockTomate.Core]], mscorlib
     - Name: comparer
       Entry: 9
@@ -2610,7 +2589,7 @@ MonoBehaviour:
       Data: IsSuccess
     - Name: $v
       Entry: 7
-      Data: 161|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
+      Data: 160|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
     - Name: Content
       Entry: 1
       Data: 
@@ -2628,7 +2607,7 @@ MonoBehaviour:
       Data: 
     - Name: InnerScope
       Entry: 7
-      Data: 162|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
+      Data: 161|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
     - Name: _currentIndex
       Entry: 3
       Data: -1
@@ -2637,14 +2616,14 @@ MonoBehaviour:
       Data: false
     - Name: Steps
       Entry: 7
-      Data: 163|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
+      Data: 162|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 164|VoxelBusters.Internal.Editor.RockTomateExtensions.CopyFileOrDirectoryStep,
+      Data: 163|VoxelBusters.Internal.Editor.RockTomateExtensions.CopyFileOrDirectoryStep,
         VoxelBusters.Internal.Editor
     - Name: _id
       Entry: 2
@@ -2663,7 +2642,7 @@ MonoBehaviour:
       Data: false
     - Name: Formulas
       Entry: 7
-      Data: 165|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
+      Data: 164|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
         RockTomate.Core]], mscorlib
     - Name: comparer
       Entry: 9
@@ -2679,10 +2658,10 @@ MonoBehaviour:
       Data: SourcePath
     - Name: $v
       Entry: 7
-      Data: 166|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+      Data: 165|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
     - Name: MainFormula
       Entry: 7
-      Data: 167|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+      Data: 166|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
     - Name: _targetTypeName
       Entry: 1
       Data: System.String
@@ -2700,7 +2679,7 @@ MonoBehaviour:
       Data: 
     - Name: ChildFormulas
       Entry: 7
-      Data: 168|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+      Data: 167|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -2725,10 +2704,10 @@ MonoBehaviour:
       Data: DestinationPath
     - Name: $v
       Entry: 7
-      Data: 169|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+      Data: 168|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
     - Name: MainFormula
       Entry: 7
-      Data: 170|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+      Data: 169|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
     - Name: _targetTypeName
       Entry: 1
       Data: System.String
@@ -2746,7 +2725,7 @@ MonoBehaviour:
       Data: 
     - Name: ChildFormulas
       Entry: 7
-      Data: 171|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+      Data: 170|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -2771,10 +2750,10 @@ MonoBehaviour:
       Data: Overwrite
     - Name: $v
       Entry: 7
-      Data: 172|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+      Data: 171|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
     - Name: MainFormula
       Entry: 7
-      Data: 173|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+      Data: 172|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
     - Name: _targetTypeName
       Entry: 1
       Data: System.Boolean
@@ -2792,7 +2771,7 @@ MonoBehaviour:
       Data: 
     - Name: ChildFormulas
       Entry: 7
-      Data: 174|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+      Data: 173|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -2817,7 +2796,7 @@ MonoBehaviour:
       Data: 
     - Name: OutputFieldData
       Entry: 7
-      Data: 175|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
+      Data: 174|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
         RockTomate.Core]], mscorlib
     - Name: comparer
       Entry: 9
@@ -2833,7 +2812,7 @@ MonoBehaviour:
       Data: IsSuccess
     - Name: $v
       Entry: 7
-      Data: 176|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
+      Data: 175|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
     - Name: Content
       Entry: 1
       Data: 
@@ -2851,7 +2830,7 @@ MonoBehaviour:
       Data: 
     - Name: InnerScope
       Entry: 7
-      Data: 177|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
+      Data: 176|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
     - Name: _currentIndex
       Entry: 3
       Data: -1
@@ -2860,7 +2839,7 @@ MonoBehaviour:
       Data: false
     - Name: Steps
       Entry: 7
-      Data: 178|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
+      Data: 177|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -2912,7 +2891,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 179|HardCodeLab.RockTomate.Steps.UpdateTextFileStep, RockTomate.Steps
+      Data: 178|HardCodeLab.RockTomate.Steps.UpdateTextFileStep, RockTomate.Steps
     - Name: _id
       Entry: 2
       Data: 075ec18b95914905ac96635fbe6037da
@@ -2930,7 +2909,7 @@ MonoBehaviour:
       Data: false
     - Name: Formulas
       Entry: 7
-      Data: 180|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
+      Data: 179|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
         RockTomate.Core]], mscorlib
     - Name: comparer
       Entry: 9
@@ -2946,10 +2925,10 @@ MonoBehaviour:
       Data: FilePath
     - Name: $v
       Entry: 7
-      Data: 181|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+      Data: 180|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
     - Name: MainFormula
       Entry: 7
-      Data: 182|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+      Data: 181|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
     - Name: _targetTypeName
       Entry: 1
       Data: System.String
@@ -2967,7 +2946,7 @@ MonoBehaviour:
       Data: 
     - Name: ChildFormulas
       Entry: 7
-      Data: 183|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+      Data: 182|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -2992,10 +2971,10 @@ MonoBehaviour:
       Data: Contents
     - Name: $v
       Entry: 7
-      Data: 184|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+      Data: 183|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
     - Name: MainFormula
       Entry: 7
-      Data: 185|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+      Data: 184|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
     - Name: _targetTypeName
       Entry: 1
       Data: System.String[]
@@ -3013,7 +2992,7 @@ MonoBehaviour:
       Data: 
     - Name: ChildFormulas
       Entry: 7
-      Data: 186|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+      Data: 185|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -3038,16 +3017,16 @@ MonoBehaviour:
       Data: WriteMode
     - Name: $v
       Entry: 7
-      Data: 187|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+      Data: 186|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
     - Name: MainFormula
       Entry: 7
-      Data: 188|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+      Data: 187|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
     - Name: _targetTypeName
       Entry: 1
       Data: HardCodeLab.RockTomate.Steps.UpdateTextFileStep+WriteType
     - Name: _targetType
       Entry: 7
-      Data: 189|System.RuntimeType, mscorlib
+      Data: 188|System.RuntimeType, mscorlib
     - Name: 
       Entry: 1
       Data: HardCodeLab.RockTomate.Steps.UpdateTextFileStep+WriteType, RockTomate.Steps
@@ -3065,7 +3044,7 @@ MonoBehaviour:
       Data: 
     - Name: ChildFormulas
       Entry: 7
-      Data: 190|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+      Data: 189|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -3090,16 +3069,16 @@ MonoBehaviour:
       Data: DuplicateFileBehaviour
     - Name: $v
       Entry: 7
-      Data: 191|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+      Data: 190|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
     - Name: MainFormula
       Entry: 7
-      Data: 192|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+      Data: 191|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
     - Name: _targetTypeName
       Entry: 1
       Data: HardCodeLab.RockTomate.Steps.UpdateTextFileStep+DuplicateBehaviour
     - Name: _targetType
       Entry: 7
-      Data: 193|System.RuntimeType, mscorlib
+      Data: 192|System.RuntimeType, mscorlib
     - Name: 
       Entry: 1
       Data: HardCodeLab.RockTomate.Steps.UpdateTextFileStep+DuplicateBehaviour, RockTomate.Steps
@@ -3117,7 +3096,7 @@ MonoBehaviour:
       Data: 
     - Name: ChildFormulas
       Entry: 7
-      Data: 194|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+      Data: 193|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -3142,7 +3121,7 @@ MonoBehaviour:
       Data: 
     - Name: OutputFieldData
       Entry: 7
-      Data: 195|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
+      Data: 194|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
         RockTomate.Core]], mscorlib
     - Name: comparer
       Entry: 9
@@ -3158,7 +3137,7 @@ MonoBehaviour:
       Data: IsSuccess
     - Name: $v
       Entry: 7
-      Data: 196|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
+      Data: 195|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
     - Name: Content
       Entry: 1
       Data: 
@@ -3176,7 +3155,7 @@ MonoBehaviour:
       Data: 
     - Name: InnerScope
       Entry: 7
-      Data: 197|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
+      Data: 196|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
     - Name: _currentIndex
       Entry: 3
       Data: -1
@@ -3185,7 +3164,7 @@ MonoBehaviour:
       Data: false
     - Name: Steps
       Entry: 7
-      Data: 198|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
+      Data: 197|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -3207,7 +3186,7 @@ MonoBehaviour:
       Data: 
     - Name: Contents
       Entry: 7
-      Data: 199|System.String[], mscorlib
+      Data: 198|System.String[], mscorlib
     - Name: 
       Entry: 12
       Data: 0
@@ -3243,7 +3222,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 200|HardCodeLab.RockTomate.Steps.GroupStep, RockTomate.Steps
+      Data: 199|HardCodeLab.RockTomate.Steps.GroupStep, RockTomate.Steps
     - Name: _id
       Entry: 2
       Data: cd3b943c86314526a8f47f34f98cad4b
@@ -3261,7 +3240,7 @@ MonoBehaviour:
       Data: false
     - Name: Formulas
       Entry: 7
-      Data: 201|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
+      Data: 200|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
         RockTomate.Core]], mscorlib
     - Name: comparer
       Entry: 9
@@ -3277,7 +3256,7 @@ MonoBehaviour:
       Data: 
     - Name: OutputFieldData
       Entry: 7
-      Data: 202|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
+      Data: 201|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
         RockTomate.Core]], mscorlib
     - Name: comparer
       Entry: 9
@@ -3293,7 +3272,7 @@ MonoBehaviour:
       Data: IsSuccess
     - Name: $v
       Entry: 7
-      Data: 203|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
+      Data: 202|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
     - Name: Content
       Entry: 1
       Data: 
@@ -3311,7 +3290,7 @@ MonoBehaviour:
       Data: 
     - Name: InnerScope
       Entry: 7
-      Data: 204|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
+      Data: 203|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
     - Name: _currentIndex
       Entry: 3
       Data: -1
@@ -3320,14 +3299,14 @@ MonoBehaviour:
       Data: false
     - Name: Steps
       Entry: 7
-      Data: 205|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
+      Data: 204|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
       Data: 2
     - Name: 
       Entry: 7
-      Data: 206|HardCodeLab.RockTomate.Steps.MakeListStep, RockTomate.Steps
+      Data: 205|HardCodeLab.RockTomate.Steps.MakeListStep, RockTomate.Steps
     - Name: _id
       Entry: 2
       Data: 234f3483a2da4ee3a1e545ec6a789ffd
@@ -3345,7 +3324,7 @@ MonoBehaviour:
       Data: false
     - Name: Formulas
       Entry: 7
-      Data: 207|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
+      Data: 206|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
         RockTomate.Core]], mscorlib
     - Name: comparer
       Entry: 9
@@ -3361,10 +3340,10 @@ MonoBehaviour:
       Data: Items
     - Name: $v
       Entry: 7
-      Data: 208|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+      Data: 207|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
     - Name: MainFormula
       Entry: 7
-      Data: 209|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+      Data: 208|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
     - Name: _targetTypeName
       Entry: 1
       Data: System.String[]
@@ -3382,11 +3361,29 @@ MonoBehaviour:
       Data: 
     - Name: ChildFormulas
       Entry: 7
-      Data: 210|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+      Data: 209|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
       Data: 2
+    - Name: 
+      Entry: 7
+      Data: 210|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+    - Name: _targetTypeName
+      Entry: 1
+      Data: System.String
+    - Name: _targetType
+      Entry: 9
+      Data: 12
+    - Name: Enabled
+      Entry: 5
+      Data: false
+    - Name: Content
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: 
       Entry: 7
       Data: 211|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
@@ -3406,24 +3403,6 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: 
-      Entry: 7
-      Data: 212|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
-    - Name: _targetTypeName
-      Entry: 1
-      Data: System.String
-    - Name: _targetType
-      Entry: 9
-      Data: 12
-    - Name: Enabled
-      Entry: 5
-      Data: false
-    - Name: Content
-      Entry: 1
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
       Entry: 13
       Data: 
     - Name: 
@@ -3443,7 +3422,7 @@ MonoBehaviour:
       Data: 
     - Name: OutputFieldData
       Entry: 7
-      Data: 213|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
+      Data: 212|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
         RockTomate.Core]], mscorlib
     - Name: comparer
       Entry: 9
@@ -3459,7 +3438,7 @@ MonoBehaviour:
       Data: IsSuccess
     - Name: $v
       Entry: 7
-      Data: 214|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
+      Data: 213|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
     - Name: Content
       Entry: 1
       Data: 
@@ -3477,7 +3456,7 @@ MonoBehaviour:
       Data: ResultItems
     - Name: $v
       Entry: 7
-      Data: 215|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
+      Data: 214|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
     - Name: Content
       Entry: 1
       Data: delete_list
@@ -3495,7 +3474,7 @@ MonoBehaviour:
       Data: 
     - Name: InnerScope
       Entry: 7
-      Data: 216|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
+      Data: 215|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
     - Name: _currentIndex
       Entry: 3
       Data: -1
@@ -3504,7 +3483,7 @@ MonoBehaviour:
       Data: false
     - Name: Steps
       Entry: 7
-      Data: 217|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
+      Data: 216|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -3523,7 +3502,7 @@ MonoBehaviour:
       Data: 
     - Name: Items
       Entry: 7
-      Data: 218|System.String[], mscorlib
+      Data: 217|System.String[], mscorlib
     - Name: 
       Entry: 12
       Data: 2
@@ -3547,7 +3526,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 219|HardCodeLab.RockTomate.Steps.LoopStep, RockTomate.Steps
+      Data: 218|HardCodeLab.RockTomate.Steps.LoopStep, RockTomate.Steps
     - Name: _id
       Entry: 2
       Data: 2efe0f8e100e4b2c876a4d6b09f7030f
@@ -3565,7 +3544,7 @@ MonoBehaviour:
       Data: false
     - Name: Formulas
       Entry: 7
-      Data: 220|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
+      Data: 219|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
         RockTomate.Core]], mscorlib
     - Name: comparer
       Entry: 9
@@ -3581,10 +3560,10 @@ MonoBehaviour:
       Data: ItemList
     - Name: $v
       Entry: 7
-      Data: 221|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+      Data: 220|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
     - Name: MainFormula
       Entry: 7
-      Data: 222|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+      Data: 221|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
     - Name: _targetTypeName
       Entry: 1
       Data: System.Collections.IEnumerable
@@ -3602,7 +3581,7 @@ MonoBehaviour:
       Data: 
     - Name: ChildFormulas
       Entry: 7
-      Data: 223|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+      Data: 222|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -3627,10 +3606,10 @@ MonoBehaviour:
       Data: IteratorName
     - Name: $v
       Entry: 7
-      Data: 224|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+      Data: 223|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
     - Name: MainFormula
       Entry: 7
-      Data: 225|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+      Data: 224|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
     - Name: _targetTypeName
       Entry: 1
       Data: System.String
@@ -3648,7 +3627,7 @@ MonoBehaviour:
       Data: 
     - Name: ChildFormulas
       Entry: 7
-      Data: 226|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+      Data: 225|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -3673,10 +3652,10 @@ MonoBehaviour:
       Data: IndexCountName
     - Name: $v
       Entry: 7
-      Data: 227|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+      Data: 226|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
     - Name: MainFormula
       Entry: 7
-      Data: 228|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+      Data: 227|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
     - Name: _targetTypeName
       Entry: 1
       Data: System.String
@@ -3694,7 +3673,7 @@ MonoBehaviour:
       Data: 
     - Name: ChildFormulas
       Entry: 7
-      Data: 229|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+      Data: 228|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -3719,7 +3698,7 @@ MonoBehaviour:
       Data: 
     - Name: OutputFieldData
       Entry: 7
-      Data: 230|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
+      Data: 229|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
         RockTomate.Core]], mscorlib
     - Name: comparer
       Entry: 9
@@ -3735,7 +3714,7 @@ MonoBehaviour:
       Data: IsSuccess
     - Name: $v
       Entry: 7
-      Data: 231|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
+      Data: 230|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
     - Name: Content
       Entry: 1
       Data: 
@@ -3753,7 +3732,7 @@ MonoBehaviour:
       Data: 
     - Name: InnerScope
       Entry: 7
-      Data: 232|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
+      Data: 231|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
     - Name: _currentIndex
       Entry: 3
       Data: -1
@@ -3762,14 +3741,14 @@ MonoBehaviour:
       Data: false
     - Name: Steps
       Entry: 7
-      Data: 233|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
+      Data: 232|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 234|VoxelBusters.Internal.Editor.RockTomateExtensions.DeleteFileOrDirectoryStep,
+      Data: 233|VoxelBusters.Internal.Editor.RockTomateExtensions.DeleteFileOrDirectoryStep,
         VoxelBusters.Internal.Editor
     - Name: _id
       Entry: 2
@@ -3788,7 +3767,7 @@ MonoBehaviour:
       Data: false
     - Name: Formulas
       Entry: 7
-      Data: 235|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
+      Data: 234|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
         RockTomate.Core]], mscorlib
     - Name: comparer
       Entry: 9
@@ -3804,10 +3783,10 @@ MonoBehaviour:
       Data: Path
     - Name: $v
       Entry: 7
-      Data: 236|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+      Data: 235|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
     - Name: MainFormula
       Entry: 7
-      Data: 237|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+      Data: 236|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
     - Name: _targetTypeName
       Entry: 1
       Data: System.String
@@ -3825,7 +3804,7 @@ MonoBehaviour:
       Data: 
     - Name: ChildFormulas
       Entry: 7
-      Data: 238|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+      Data: 237|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -3850,10 +3829,10 @@ MonoBehaviour:
       Data: ThrowErrorOnFail
     - Name: $v
       Entry: 7
-      Data: 239|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+      Data: 238|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
     - Name: MainFormula
       Entry: 7
-      Data: 240|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+      Data: 239|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
     - Name: _targetTypeName
       Entry: 1
       Data: System.Boolean
@@ -3871,7 +3850,7 @@ MonoBehaviour:
       Data: 
     - Name: ChildFormulas
       Entry: 7
-      Data: 241|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+      Data: 240|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -3896,7 +3875,7 @@ MonoBehaviour:
       Data: 
     - Name: OutputFieldData
       Entry: 7
-      Data: 242|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
+      Data: 241|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
         RockTomate.Core]], mscorlib
     - Name: comparer
       Entry: 9
@@ -3912,7 +3891,7 @@ MonoBehaviour:
       Data: IsSuccess
     - Name: $v
       Entry: 7
-      Data: 243|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
+      Data: 242|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
     - Name: Content
       Entry: 1
       Data: 
@@ -3930,7 +3909,7 @@ MonoBehaviour:
       Data: 
     - Name: InnerScope
       Entry: 7
-      Data: 244|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
+      Data: 243|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
     - Name: _currentIndex
       Entry: 3
       Data: -1
@@ -3939,7 +3918,7 @@ MonoBehaviour:
       Data: false
     - Name: Steps
       Entry: 7
-      Data: 245|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
+      Data: 244|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -4003,7 +3982,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 246|HardCodeLab.RockTomate.Steps.OpenFileFolderStep, RockTomate.Steps
+      Data: 245|HardCodeLab.RockTomate.Steps.OpenFileFolderStep, RockTomate.Steps
     - Name: _id
       Entry: 2
       Data: 61bdfe3ea2af4cad8b15d8f76660b896
@@ -4021,7 +4000,7 @@ MonoBehaviour:
       Data: false
     - Name: Formulas
       Entry: 7
-      Data: 247|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
+      Data: 246|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
         RockTomate.Core]], mscorlib
     - Name: comparer
       Entry: 9
@@ -4037,10 +4016,10 @@ MonoBehaviour:
       Data: Path
     - Name: $v
       Entry: 7
-      Data: 248|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
+      Data: 247|HardCodeLab.RockTomate.Core.Data.FormulaCollection, RockTomate.Core
     - Name: MainFormula
       Entry: 7
-      Data: 249|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+      Data: 248|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
     - Name: _targetTypeName
       Entry: 1
       Data: System.String
@@ -4058,7 +4037,7 @@ MonoBehaviour:
       Data: 
     - Name: ChildFormulas
       Entry: 7
-      Data: 250|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
+      Data: 249|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Formula,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -4083,7 +4062,7 @@ MonoBehaviour:
       Data: 
     - Name: OutputFieldData
       Entry: 7
-      Data: 251|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
+      Data: 250|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.OutputFieldData,
         RockTomate.Core]], mscorlib
     - Name: comparer
       Entry: 9
@@ -4099,7 +4078,7 @@ MonoBehaviour:
       Data: IsSuccess
     - Name: $v
       Entry: 7
-      Data: 252|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
+      Data: 251|HardCodeLab.RockTomate.Core.Data.OutputFieldData, RockTomate.Core
     - Name: Content
       Entry: 1
       Data: 
@@ -4117,7 +4096,7 @@ MonoBehaviour:
       Data: 
     - Name: InnerScope
       Entry: 7
-      Data: 253|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
+      Data: 252|HardCodeLab.RockTomate.Core.Steps.Scope, RockTomate.Core
     - Name: _currentIndex
       Entry: 3
       Data: -1
@@ -4126,7 +4105,7 @@ MonoBehaviour:
       Data: false
     - Name: Steps
       Entry: 7
-      Data: 254|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
+      Data: 253|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
@@ -4172,14 +4151,14 @@ MonoBehaviour:
       Data: 
     - Name: Variables
       Entry: 7
-      Data: 255|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.BaseField,
+      Data: 254|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.BaseField,
         RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12
       Data: 3
     - Name: 
       Entry: 7
-      Data: 256|HardCodeLab.RockTomate.Core.Data.Field`1[[System.String, mscorlib]],
+      Data: 255|HardCodeLab.RockTomate.Core.Data.Field`1[[System.String, mscorlib]],
         RockTomate.Core
     - Name: _returnTypeName
       Entry: 1
@@ -4201,7 +4180,7 @@ MonoBehaviour:
       Data: false
     - Name: Formula
       Entry: 7
-      Data: 257|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+      Data: 256|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
     - Name: _targetTypeName
       Entry: 1
       Data: System.String
@@ -4225,7 +4204,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 258|HardCodeLab.RockTomate.Core.Data.Field`1[[System.String, mscorlib]],
+      Data: 257|HardCodeLab.RockTomate.Core.Data.Field`1[[System.String, mscorlib]],
         RockTomate.Core
     - Name: _returnTypeName
       Entry: 1
@@ -4247,7 +4226,7 @@ MonoBehaviour:
       Data: false
     - Name: Formula
       Entry: 7
-      Data: 259|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+      Data: 258|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
     - Name: _targetTypeName
       Entry: 1
       Data: System.String
@@ -4271,7 +4250,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 260|HardCodeLab.RockTomate.Core.Data.Field`1[[System.String, mscorlib]],
+      Data: 259|HardCodeLab.RockTomate.Core.Data.Field`1[[System.String, mscorlib]],
         RockTomate.Core
     - Name: _returnTypeName
       Entry: 1
@@ -4293,7 +4272,7 @@ MonoBehaviour:
       Data: false
     - Name: Formula
       Entry: 7
-      Data: 261|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
+      Data: 260|HardCodeLab.RockTomate.Core.Data.Formula, RockTomate.Core
     - Name: _targetTypeName
       Entry: 1
       Data: System.String
@@ -4323,7 +4302,7 @@ MonoBehaviour:
       Data: 
     - Name: ExternalVariableBanks
       Entry: 7
-      Data: 262|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Field`1[[HardCodeLab.RockTomate.Core.Data.VariableBank,
+      Data: 261|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Field`1[[HardCodeLab.RockTomate.Core.Data.VariableBank,
         RockTomate.Core]], RockTomate.Core]], mscorlib
     - Name: 
       Entry: 12

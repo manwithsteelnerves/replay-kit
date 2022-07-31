@@ -26,7 +26,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using VoxelBusters.CoreLibrary;
-using VoxelBusters.ExternalLibs.Encoders.Gif;
+using VoxelBusters.ScreenRecorderKit.Encoders;
 
 using ThreadPriority = System.Threading.ThreadPriority;
 
