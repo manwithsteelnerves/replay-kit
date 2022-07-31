@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace VoxelBusters.ScreenRecorderKit
 {
-    public class ScreenRecorderOption
+    public class ReplayKitScreenRecorderRuntimeSettingsOption
     {
         #region Properties
 
@@ -18,7 +18,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         #region Constructors
 
-        private ScreenRecorderOption(ScreenRecorderOptionType optionType, bool? enableMicrophone = null,
+        private ReplayKitScreenRecorderRuntimeSettingsOption(ScreenRecorderOptionType optionType, bool? enableMicrophone = null,
             bool? showControls = null)
         {
             // Set properties
@@ -31,11 +31,11 @@ namespace VoxelBusters.ScreenRecorderKit
 
         #region Static methods
 
-        public ScreenRecorderOption Microphone(bool enabled) => new ScreenRecorderOption(
+        public ReplayKitScreenRecorderRuntimeSettingsOption Microphone(bool enabled) => new ReplayKitScreenRecorderRuntimeSettingsOption(
             optionType: ScreenRecorderOptionType.EnableMicrophone,
             enableMicrophone: enabled);
 
-        public ScreenRecorderOption Controls(bool show) => new ScreenRecorderOption(
+        public ReplayKitScreenRecorderRuntimeSettingsOption Controls(bool show) => new ReplayKitScreenRecorderRuntimeSettingsOption(
             optionType: ScreenRecorderOptionType.ShowControls,
             showControls: show);
 

@@ -147,7 +147,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         public bool IsPausedOrRecording() => (State == ScreenRecorderState.Pause) || (State == ScreenRecorderState.Record);
 
-        public void Prepare(CompletionCallback callback = null, params ScreenRecorderOption[] prepareOptions)
+        public void Prepare(CompletionCallback callback = null)
         {
             EnsureInitialized();
 

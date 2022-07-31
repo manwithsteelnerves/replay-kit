@@ -23,7 +23,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         bool IsPausedOrRecording();
 
-        void Prepare(CompletionCallback callback = null, params ScreenRecorderOption[] prepareOptions);
+        void Prepare(CompletionCallback callback = null);
 
         void StartRecording(CompletionCallback callback = null);
 

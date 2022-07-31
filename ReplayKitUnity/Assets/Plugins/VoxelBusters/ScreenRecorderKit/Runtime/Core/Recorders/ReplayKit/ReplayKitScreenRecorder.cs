@@ -53,20 +53,22 @@ namespace VoxelBusters.ScreenRecorderKit
 
         public bool IsInitialised { get; private set; }
 
-        public ScreenRecorderOption[] PrepareOptions { get; private set; }
+        public ReplayKitScreenRecorderRuntimeSettingsOption[] RuntimeOptions { get; private set; }
 
         #endregion
 
         #region Create methods
 
-        public static ReplayKitScreenRecorder Create(ReplayKitSettings settings = null)
+        public static ReplayKitScreenRecorder Create(ReplayKitSettings settings = null, params ReplayKitScreenRecorderRuntimeSettingsOption[] runtimeOptions)
         {
-            var     recorder        = FindObjectOfType<ReplayKitScreenRecorder>();
+            var     recorder            = FindObjectOfType<ReplayKitScreenRecorder>();
             if (recorder == null)
             {
                 // create recorder object
-                recorder            = new GameObject(Name).AddComponent<ReplayKitScreenRecorder>();
-                recorder.Settings   = settings ?? ScreenRecorderKitSettings.Instance.ReplayKitSettings;
+                recorder                = new GameObject(Name).AddComponent<ReplayKitScreenRecorder>();
+                recorder.Settings       = settings ?? ScreenRecorderKitSettings.Instance.ReplayKitSettings;
+                recorder.RuntimeOptions = runtimeOptions;
+
                 DontDestroyOnLoad(recorder.gameObject);
             }
             return recorder;
@@ -95,7 +97,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         public bool IsPausedOrRecording() => IsRecording() || (m_state == ScreenRecorderState.Pause);
 
-        public void Prepare(CompletionCallback callback = null, params ScreenRecorderOption[] prepareOptions)
+        public void Prepare(CompletionCallback callback = null)
         {
             // Guard condition
             if (!EnsureInterfaceIsSet())
@@ -114,7 +116,6 @@ namespace VoxelBusters.ScreenRecorderKit
             }
 
             // Cache values
-            PrepareOptions              = prepareOptions;
             m_prepareRecorderCallback   = callback;
 
             // Initiate native request
@@ -126,7 +127,7 @@ namespace VoxelBusters.ScreenRecorderKit
                     {
                         IsInitialised   = true;
 
-                        ApplyPrepareOptions();
+                        ApplyRuntimeSettingsOptions();
                         NativeInterface.PrepareRecording();
                     }
                     else
@@ -137,7 +138,7 @@ namespace VoxelBusters.ScreenRecorderKit
             }
             else
             {
-                ApplyPrepareOptions();
+                ApplyRuntimeSettingsOptions();
                 NativeInterface.PrepareRecording();
             }
         }
@@ -369,19 +370,19 @@ namespace VoxelBusters.ScreenRecorderKit
             return (State == 0);
         }
 
-        private void ApplyPrepareOptions()
+        private void ApplyRuntimeSettingsOptions()
         {
-            if (PrepareOptions.IsNullOrEmpty()) return;
+            if (RuntimeOptions.IsNullOrEmpty()) return;
 
-            foreach (var option in PrepareOptions)
+            foreach (var option in RuntimeOptions)
             {
                 switch (option.OptionType)
                 {
-                    case ScreenRecorderOption.ScreenRecorderOptionType.EnableMicrophone:
+                    case ReplayKitScreenRecorderRuntimeSettingsOption.ScreenRecorderOptionType.EnableMicrophone:
                         SetMicrophoneStatus(value: option.EnableMicrophone.Value);
                         break;
 
-                    case ScreenRecorderOption.ScreenRecorderOptionType.ShowControls:
+                    case ReplayKitScreenRecorderRuntimeSettingsOption.ScreenRecorderOptionType.ShowControls:
                         SetShowControls(value: option.ShowControls.Value);
                         break;
                 }
