@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace VoxelBusters.ScreenRecorderKit
 {
-    public enum ReplayKitVideoQuality
+    public enum VideoRecorderQuality
     {
         /// <summary>
         /// Quality setting for matching the screen resolution

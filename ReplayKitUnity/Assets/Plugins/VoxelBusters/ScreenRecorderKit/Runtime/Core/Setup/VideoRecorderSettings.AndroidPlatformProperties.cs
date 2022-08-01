@@ -3,7 +3,7 @@ using UnityEngine.Serialization;
 
 namespace VoxelBusters.ScreenRecorderKit
 {
-	public partial class ReplayKitSettings
+	public partial class VideoRecorderSettings
 	{
 		/// <summary>
 		/// Application Settings specific to Android platform.
@@ -16,7 +16,7 @@ namespace VoxelBusters.ScreenRecorderKit
             [FormerlySerializedAs("m_videoMaxQuality")]
             [SerializeField]
             [Tooltip("Set the resolution at which you want to record. Setting higher resolution will have larger final video sizes.")]
-            private     ReplayKitVideoQuality   m_videoQuality              = ReplayKitVideoQuality.QUALITY_720P;
+            private     VideoRecorderQuality    m_videoQuality              = VideoRecorderQuality.QUALITY_720P;
 
             [SerializeField]
             [Tooltip("Enabling custom bitrates lets you set recommended bitrates compared to default values which give very big file sizes")]
@@ -40,7 +40,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
             #region Properties
 
-            public ReplayKitVideoQuality VideoQuality => m_videoQuality;
+            public VideoRecorderQuality VideoQuality => m_videoQuality;
 
             public CustomBitRateSetting CustomBitrateSetting => m_customVideoBitrate;
 
@@ -54,7 +54,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
             #region Constructors
 
-            public AndroidPlatformProperties(ReplayKitVideoQuality videoQuality = ReplayKitVideoQuality.QUALITY_720P, CustomBitRateSetting customBitRate = null,
+            public AndroidPlatformProperties(VideoRecorderQuality videoQuality = VideoRecorderQuality.QUALITY_720P, CustomBitRateSetting customBitRate = null,
                 bool usesSavePreview = true, bool allowControllingAudio = true,
                 bool prioritiseAppAudioWhenUsingMicrophone = false)
             {

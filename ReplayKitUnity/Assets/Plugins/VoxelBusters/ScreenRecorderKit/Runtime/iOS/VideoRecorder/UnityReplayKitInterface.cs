@@ -45,12 +45,12 @@ namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.iOS
             bool    status  = UnityEngine.Apple.ReplayKit.ReplayKit.StartRecording(IsMicrophoneEnabled);
             if (status)
             {
-                SendRecordingStateChangeCallback(ReplayKitRecordingState.Started);
+                SendRecordingStateChangeCallback(VideoRecorderRecordingState.Started);
             }
             else
             {
                 Debug.LogError("Recording failed : " + UnityEngine.Apple.ReplayKit.ReplayKit.lastError);
-                SendRecordingStateChangeCallback(ReplayKitRecordingState.Failed, new Error(IsSupported() ? "START_RECORDING_FAILED"  : "API_UNAVAILABLE"));
+                SendRecordingStateChangeCallback(VideoRecorderRecordingState.Failed, new Error(IsSupported() ? "START_RECORDING_FAILED"  : "API_UNAVAILABLE"));
             }
         }
 
@@ -115,15 +115,15 @@ namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.iOS
 
             if (status && string.IsNullOrEmpty(UnityEngine.Apple.ReplayKit.ReplayKit.lastError))
             {
-                SendRecordingStateChangeCallback(ReplayKitRecordingState.Stopped);
+                SendRecordingStateChangeCallback(VideoRecorderRecordingState.Stopped);
                 m_cachedFilePath = replaykit_getPreviewFilePath();
-                SendRecordingStateChangeCallback(ReplayKitRecordingState.Available); //This is required as in future we may have some video processing (Audio+Video Mux)
+                SendRecordingStateChangeCallback(VideoRecorderRecordingState.Available); //This is required as in future we may have some video processing (Audio+Video Mux)
             }
             else
             {
                 DiscardRecording();
                 Debug.LogError("Recording failed : " + UnityEngine.Apple.ReplayKit.ReplayKit.lastError);
-                SendRecordingStateChangeCallback(ReplayKitRecordingState.Failed, new Error(IsSupported() ? "START_RECORDING_FAILED"  : "API_UNAVAILABLE"));
+                SendRecordingStateChangeCallback(VideoRecorderRecordingState.Failed, new Error(IsSupported() ? "START_RECORDING_FAILED"  : "API_UNAVAILABLE"));
             }
         }
 

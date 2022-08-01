@@ -6,7 +6,7 @@ using System;
 
 namespace VoxelBusters.ScreenRecorderKit.Editor
 {
-    [CustomPropertyDrawer(typeof(ReplayKitSettings.CustomBitRateSetting))]
+    [CustomPropertyDrawer(typeof(VideoRecorderSettings.CustomBitRateSetting))]
     public class CustomBitRateSettingDrawer : PropertyDrawer
     {
         #region Drawer Methods

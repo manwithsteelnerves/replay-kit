@@ -6,7 +6,7 @@ using VoxelBusters.CoreLibrary.NativePlugins;
 
 namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore
 {
-    public class NullReplayKitInterface : NativeReplayKitInterfaceBase
+    public class NullVideoRecorderInterface : NativeVideoRecorderInterfaceBase
     {
         #region Private static methods
 
@@ -65,13 +65,13 @@ namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore
         public override void PrepareRecording()
         {
             LogNotSupported();
-            SendPrepareRecordingStateChangeCallback(ReplayKitPrepareRecorderState.Failed, new Error("Not supported."));
+            SendPrepareRecordingStateChangeCallback(VideoRecorderPrepareRecorderState.Failed, new Error("Not supported."));
         }
 
         public override void StartRecording()
         {
             LogNotSupported();
-            SendRecordingStateChangeCallback(ReplayKitRecordingState.Failed, new Error("Not supported."));
+            SendRecordingStateChangeCallback(VideoRecorderRecordingState.Failed, new Error("Not supported."));
         }
 
         public override void StopRecording()

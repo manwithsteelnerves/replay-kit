@@ -6,7 +6,7 @@ using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.Android
 {
-	public partial class ReplayKitInterface : NativeReplayKitInterfaceBase
+	public partial class ReplayKitInterface : NativeVideoRecorderInterfaceBase
 	{
         #region Fields
 
@@ -186,20 +186,20 @@ namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.Android
             collection.Clear();
         }
 
-        private NativeVideoQualityType GetNativeVideoQualityType(ReplayKitVideoQuality videoQuality)
+        private NativeVideoQualityType GetNativeVideoQualityType(VideoRecorderQuality videoQuality)
         {
             switch(videoQuality)
             {
-                case ReplayKitVideoQuality.QUALITY_MATCH_SCREEN_SIZE:
+                case VideoRecorderQuality.QUALITY_MATCH_SCREEN_SIZE:
                     return NativeVideoQualityType.QUALITY_MATCH_SCREEN_SIZE;
 
-                case ReplayKitVideoQuality.QUALITY_1080P:
+                case VideoRecorderQuality.QUALITY_1080P:
                     return NativeVideoQualityType.QUALITY_1080P;
 
-                case ReplayKitVideoQuality.QUALITY_720P:
+                case VideoRecorderQuality.QUALITY_720P:
                     return NativeVideoQualityType.QUALITY_720P;
 
-                case ReplayKitVideoQuality.QUALITY_480P:
+                case VideoRecorderQuality.QUALITY_480P:
                     return NativeVideoQualityType.QUALITY_480P;
 
                 default:

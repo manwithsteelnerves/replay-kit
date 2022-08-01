@@ -5,11 +5,11 @@ using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore
 {
-    public interface INativeReplayKitInterface : INativeFeatureInterface
+    public interface INativeVideoRecorderInterface : INativeFeatureInterface
     {
         #region Properties
 
-        ReplayKitSettings Settings { get; }
+        VideoRecorderSettings Settings { get; }
 
         #endregion
 

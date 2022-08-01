@@ -7,7 +7,7 @@ namespace VoxelBusters.ScreenRecorderKit
 	{
 		#region Paths
 
-		public static string ExtrasPath => "Assets/Plugins/VoxelBusters/ReplayKit/Essentials";
+		public static string ExtrasPath => "Assets/Plugins/VoxelBusters/ScreenRecorderKit/Essentials";
 
         public static string EditorExtrasPath => $"{ExtrasPath}/Editor";
 

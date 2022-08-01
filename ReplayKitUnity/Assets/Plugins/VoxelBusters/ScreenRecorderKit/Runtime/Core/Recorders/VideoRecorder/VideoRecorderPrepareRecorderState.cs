@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore
 {
-    public enum ReplayKitPrepareRecorderState
+    public enum VideoRecorderPrepareRecorderState
     {
         /// <summary>
         /// State when prepare recording starts

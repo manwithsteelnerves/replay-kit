@@ -13,7 +13,7 @@ namespace VoxelBusters.ReplayKit.Demo
         [SerializeField]
         private     Text                        m_statusText    = null;
 
-        private     ReplayKitScreenRecorder     m_recorder;
+        private     VideoRecorder     m_recorder;
 
         #endregion
 
@@ -22,7 +22,7 @@ namespace VoxelBusters.ReplayKit.Demo
         private void Awake()
         {
             // Create instance
-            m_recorder  = ReplayKitScreenRecorder.Create();
+            m_recorder  = VideoRecorder.Create();
         }
 
         #endregion

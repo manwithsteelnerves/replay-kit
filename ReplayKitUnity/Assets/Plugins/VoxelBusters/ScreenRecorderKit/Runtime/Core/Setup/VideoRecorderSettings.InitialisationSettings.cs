@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace VoxelBusters.ScreenRecorderKit
 {
-    public partial class ReplayKitSettings
+    public partial class VideoRecorderSettings
     {
         [System.Serializable]
         public class InitialisationSettings

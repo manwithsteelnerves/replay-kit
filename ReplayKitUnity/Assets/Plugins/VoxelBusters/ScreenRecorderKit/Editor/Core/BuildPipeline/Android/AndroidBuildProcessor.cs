@@ -8,7 +8,7 @@ using UnityEditor.Build.Reporting;
 using VoxelBusters.CoreLibrary;
 using VoxelBusters.CoreLibrary.Editor;
 
-namespace VoxelBusters.RecorderKit.Editor.Build.Android
+namespace VoxelBusters.ScreenRecorderKit.Editor.Build.Android
 {
     public class AndroidBuildProcessor : IPreprocessBuildWithReport
     {
@@ -20,9 +20,9 @@ namespace VoxelBusters.RecorderKit.Editor.Build.Android
         {
             if (report.summary.platform != BuildTarget.Android) return;
 
-            if (!RecorderKitSettingsEditorUtility.SettingsExists) return;
+            if (!ScreenRecorderKitSettingsEditorUtility.SettingsExists) return;
 
-            var     defaultSettings = RecorderKitSettingsEditorUtility.DefaultSettings;
+            var     defaultSettings = ScreenRecorderKitSettingsEditorUtility.DefaultSettings;
 
             // Regenerate manifest with the latest settings
             AndroidManifestGenerator.GenerateManifest(defaultSettings);

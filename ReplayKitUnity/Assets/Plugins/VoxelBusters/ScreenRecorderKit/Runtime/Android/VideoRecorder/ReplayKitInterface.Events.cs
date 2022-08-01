@@ -9,17 +9,17 @@ namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.Android
     {
         public void OnReplayKitPrepareRecordingStarted(string message)
         {
-            SendPrepareRecordingStateChangeCallback(ReplayKitPrepareRecorderState.Started);
+            SendPrepareRecordingStateChangeCallback(VideoRecorderPrepareRecorderState.Started);
         }
 
         public void OnReplayKitPrepareRecordingFinished(string message)
         {
-            SendPrepareRecordingStateChangeCallback(ReplayKitPrepareRecorderState.Finished);
+            SendPrepareRecordingStateChangeCallback(VideoRecorderPrepareRecorderState.Finished);
         }
 
         public void OnReplayKitPrepareRecordingFailed(string message)
         {
-            SendPrepareRecordingStateChangeCallback(ReplayKitPrepareRecorderState.Failed, new Error(message));
+            SendPrepareRecordingStateChangeCallback(VideoRecorderPrepareRecorderState.Failed, new Error(message));
         }
 
         public void OnReplayKitInitialiseSuccess(string message)
@@ -38,7 +38,7 @@ namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.Android
             {
                 ResumeAudio();
             }
-            SendRecordingStateChangeCallback(ReplayKitRecordingState.Started);
+            SendRecordingStateChangeCallback(VideoRecorderRecordingState.Started);
         }
 
         public void OnReplayKitRecordingStopped(string message)
@@ -47,13 +47,13 @@ namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.Android
             {
                 ResumeAudio();
             }
-            SendRecordingStateChangeCallback(ReplayKitRecordingState.Stopped);
+            SendRecordingStateChangeCallback(VideoRecorderRecordingState.Stopped);
         }
 
         public void OnReplayKitRecordingAvailable(string message)
         {
             // This is required as in future we may have some video processing (Audio+Video Mux)
-            SendRecordingStateChangeCallback(ReplayKitRecordingState.Available);
+            SendRecordingStateChangeCallback(VideoRecorderRecordingState.Available);
         }
 
         public void OnReplayKitRecordingFailed(string message)
@@ -61,22 +61,22 @@ namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.Android
             if (m_allowControllingAudio)
                 ResumeAudio();
 
-            SendRecordingStateChangeCallback(ReplayKitRecordingState.Failed, new Error(message));
+            SendRecordingStateChangeCallback(VideoRecorderRecordingState.Failed, new Error(message));
         }
 
         public void OnReplayKitPreviewOpened(string message)
         {
-            SendPreviewStateChangeCallback(ReplayKitPreviewState.Opened);
+            SendPreviewStateChangeCallback(VideoRecorderPreviewState.Opened);
         }
 
         public void OnReplayKitPreviewClosed(string message)
         {
-            SendPreviewStateChangeCallback(ReplayKitPreviewState.Closed);
+            SendPreviewStateChangeCallback(VideoRecorderPreviewState.Closed);
         }
 
         public void OnReplayKitPreviewShared(string message)
         {
-            SendPreviewStateChangeCallback(ReplayKitPreviewState.Shared);
+            SendPreviewStateChangeCallback(VideoRecorderPreviewState.Shared);
         }
 
         public void OnReplayKitPreviewSaveSuccess(string message)

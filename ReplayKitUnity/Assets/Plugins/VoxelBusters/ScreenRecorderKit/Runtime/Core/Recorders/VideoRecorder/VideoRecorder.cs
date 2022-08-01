@@ -6,7 +6,7 @@ using VoxelBusters.ScreenRecorderKit.ReplayKitCore;
 
 namespace VoxelBusters.ScreenRecorderKit
 {
-    public class ReplayKitScreenRecorder : MonoBehaviour, IScreenRecorder
+    public class VideoRecorder : MonoBehaviour, IScreenRecorder
     {
         #region Fields
 
@@ -18,7 +18,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         private     CompletionCallback      m_stopRecordingCallback;
 
-        private     SuccessCallback<ReplayKitRecordingAvailableResult>  m_recordingAvailableCallback;
+        private     SuccessCallback<VideoRecorderRecordingAvailableResult>  m_recordingAvailableCallback;
 
         #endregion
 
@@ -47,26 +47,31 @@ namespace VoxelBusters.ScreenRecorderKit
 
         #region Properties
 
-        private INativeReplayKitInterface NativeInterface { get; set; }
+        private INativeVideoRecorderInterface NativeInterface { get; set; }
 
-        public ReplayKitSettings Settings { get; private set; }
+        public VideoRecorderSettings Settings { get; private set; }
 
         public bool IsInitialised { get; private set; }
 
-        public ReplayKitScreenRecorderRuntimeSettingsOption[] RuntimeOptions { get; private set; }
+        public VideoRecorderRuntimeSettingsOption[] RuntimeOptions { get; private set; }
 
         #endregion
 
         #region Create methods
 
-        public static ReplayKitScreenRecorder Create(ReplayKitSettings settings = null, params ReplayKitScreenRecorderRuntimeSettingsOption[] runtimeOptions)
+        public static VideoRecorder Create(params VideoRecorderRuntimeSettingsOption[] runtimeOptions)
         {
-            var     recorder            = FindObjectOfType<ReplayKitScreenRecorder>();
+            return Create(settings: null, runtimeOptions: runtimeOptions);
+        }
+
+        public static VideoRecorder Create(VideoRecorderSettings settings, params VideoRecorderRuntimeSettingsOption[] runtimeOptions)
+        {
+            var     recorder            = FindObjectOfType<VideoRecorder>();
             if (recorder == null)
             {
                 // create recorder object
-                recorder                = new GameObject(Name).AddComponent<ReplayKitScreenRecorder>();
-                recorder.Settings       = settings ?? ScreenRecorderKitSettings.Instance.ReplayKitSettings;
+                recorder                = new GameObject(Name).AddComponent<VideoRecorder>();
+                recorder.Settings       = settings ?? ScreenRecorderKitSettings.Instance.VideoRecorderSettings;
                 recorder.RuntimeOptions = runtimeOptions;
 
                 DontDestroyOnLoad(recorder.gameObject);
@@ -248,7 +253,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         #region Additional methods
 
-        public void SetOnRecordingAvailable(SuccessCallback<ReplayKitRecordingAvailableResult> callback = null)
+        public void SetOnRecordingAvailable(SuccessCallback<VideoRecorderRecordingAvailableResult> callback = null)
         {
             // Store reference
             m_recordingAvailableCallback    = callback;
@@ -349,7 +354,7 @@ namespace VoxelBusters.ScreenRecorderKit
                 // create interface object
                 var     targetPackage   = RuntimeConfiguration.ReplayKit.GetPackageForPlatform(Application.platform);
                 var     targetType      = ReflectionUtility.GetType(assemblyName: targetPackage.Assembly, typeName: targetPackage.NativeInterfaceType);
-                var     interfaceObj    = gameObject.AddComponent(targetType) as NativeReplayKitInterfaceBase;
+                var     interfaceObj    = gameObject.AddComponent(targetType) as NativeVideoRecorderInterfaceBase;
                 interfaceObj.Settings   = Settings;
                 DontDestroyOnLoad(gameObject);
 
@@ -378,11 +383,11 @@ namespace VoxelBusters.ScreenRecorderKit
             {
                 switch (option.OptionType)
                 {
-                    case ReplayKitScreenRecorderRuntimeSettingsOption.ScreenRecorderOptionType.EnableMicrophone:
+                    case VideoRecorderRuntimeSettingsOption.ScreenRecorderOptionType.EnableMicrophone:
                         SetMicrophoneStatus(value: option.EnableMicrophone.Value);
                         break;
 
-                    case ReplayKitScreenRecorderRuntimeSettingsOption.ScreenRecorderOptionType.ShowControls:
+                    case VideoRecorderRuntimeSettingsOption.ScreenRecorderOptionType.ShowControls:
                         SetShowControls(value: option.ShowControls.Value);
                         break;
                 }
@@ -411,7 +416,7 @@ namespace VoxelBusters.ScreenRecorderKit
             m_stopRecordingCallback         = null;
         }
 
-        private void SendRecordingAvailableCallback(ReplayKitRecordingAvailableResult result)
+        private void SendRecordingAvailableCallback(VideoRecorderRecordingAvailableResult result)
         {
             CallbackDispatcher.InvokeOnMainThread(m_recordingAvailableCallback, result);
             m_recordingAvailableCallback    = null;
@@ -421,38 +426,38 @@ namespace VoxelBusters.ScreenRecorderKit
 
         #region Event callback methods
 
-        private void HandleOnPrepareRecorderStateChange(ReplayKitPrepareRecorderState state, Error error)
+        private void HandleOnPrepareRecorderStateChange(VideoRecorderPrepareRecorderState state, Error error)
         {
-            if (state == ReplayKitPrepareRecorderState.Finished)
+            if (state == VideoRecorderPrepareRecorderState.Finished)
             {
                 SendPrepareRecorderCallback(success: true);
             }
-            else if (state == ReplayKitPrepareRecorderState.Failed)
+            else if (state == VideoRecorderPrepareRecorderState.Failed)
             {
                 SendPrepareRecorderCallback(success: false, error: error);
             }
         }
 
-        private void HandleOnRecordingStateChange(ReplayKitRecordingState state, Error error)
+        private void HandleOnRecordingStateChange(VideoRecorderRecordingState state, Error error)
         {
-            if (ReplayKitRecordingState.Started == state)
+            if (VideoRecorderRecordingState.Started == state)
             {
                 State               = ScreenRecorderState.Record;
 
                 SendStartRecordingCallback(success: true, error: null);
             }
-            else if (ReplayKitRecordingState.Stopped == state)
+            else if (VideoRecorderRecordingState.Stopped == state)
             {
                 State               = ScreenRecorderState.Stop;
 
                 SendStopRecordingCallback(success: true, error: null);
             }
-            else if (ReplayKitRecordingState.Available == state)
+            else if (VideoRecorderRecordingState.Available == state)
             {
-                var     result      = new ReplayKitRecordingAvailableResult(path: GetRecordingFilePath());
+                var     result      = new VideoRecorderRecordingAvailableResult(path: GetRecordingFilePath());
                 SendRecordingAvailableCallback(result: result);
             }
-            else if (ReplayKitRecordingState.Failed == state)
+            else if (VideoRecorderRecordingState.Failed == state)
             {
                 State               = ScreenRecorderState.Stop;
 
@@ -464,18 +469,18 @@ namespace VoxelBusters.ScreenRecorderKit
             }
         }
 
-        private void HandleOnPreviewStateChange(ReplayKitPreviewState state, Error error)
+        private void HandleOnPreviewStateChange(VideoRecorderPreviewState state, Error error)
         { }
 
-        private void HandleOnScreenControlsActionChange(ReplayKitScreenControlsAction action, Error error)
+        private void HandleOnScreenControlsActionChange(VideoRecorderScreenControlsAction action, Error error)
 		{
             switch (action)
 			{
-				case ReplayKitScreenControlsAction.Record:
+				case VideoRecorderScreenControlsAction.Record:
 					StartRecording();
 					break;
 
-				case ReplayKitScreenControlsAction.Stop:
+				case VideoRecorderScreenControlsAction.Stop:
 					StopRecording();
 					break;
 

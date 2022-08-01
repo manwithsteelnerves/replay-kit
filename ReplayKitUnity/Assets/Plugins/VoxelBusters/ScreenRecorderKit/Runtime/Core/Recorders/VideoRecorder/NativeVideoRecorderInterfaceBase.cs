@@ -5,7 +5,7 @@ using VoxelBusters.CoreLibrary.NativePlugins;
 
 namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore
 {
-    public abstract class NativeReplayKitInterfaceBase : MonoBehaviour, INativeReplayKitInterface
+    public abstract class NativeVideoRecorderInterfaceBase : MonoBehaviour, INativeVideoRecorderInterface
     {
         #region Fields
 
@@ -42,7 +42,7 @@ namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore
 
         #region INativeReportingKitInterface implementation
 
-        public ReplayKitSettings Settings { get; internal set; }
+        public VideoRecorderSettings Settings { get; internal set; }
 
         public event OnPrepareRecorderStateChangeInternalDelegate OnPrepareRecorderStateChange;
 
@@ -106,22 +106,22 @@ namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore
             m_initCallback?.Invoke(success, error);
         }
 
-        protected void SendPrepareRecordingStateChangeCallback(ReplayKitPrepareRecorderState state, Error error = null)
+        protected void SendPrepareRecordingStateChangeCallback(VideoRecorderPrepareRecorderState state, Error error = null)
         {
             OnPrepareRecorderStateChange?.Invoke(state, error);
         }
 
-        protected void SendRecordingStateChangeCallback(ReplayKitRecordingState state, Error error = null)
+        protected void SendRecordingStateChangeCallback(VideoRecorderRecordingState state, Error error = null)
         {
             OnRecordingStateChange?.Invoke(state, error);
         }
 
-        protected void SendPreviewStateChangeCallback(ReplayKitPreviewState state, Error error = null)
+        protected void SendPreviewStateChangeCallback(VideoRecorderPreviewState state, Error error = null)
         {
             OnPreviewStateChange?.Invoke(state, error);
         }
 
-        protected void SendScreenControlsActionChangeCallback(ReplayKitScreenControlsAction action, Error error = null)
+        protected void SendScreenControlsActionChangeCallback(VideoRecorderScreenControlsAction action, Error error = null)
         {
             OnScreenControlsActionChange?.Invoke(action, error);
         }

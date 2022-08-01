@@ -15,9 +15,9 @@ namespace VoxelBusters.ScreenRecorderKit
                 : CameraGifRecorder.Create(camera);
         }
 
-        public static IScreenRecorder CreateReplayRecorder(ReplayKitSettings settings = null, params ReplayKitScreenRecorderRuntimeSettingsOption[] options)
+        public static IScreenRecorder CreateReplayRecorder(VideoRecorderSettings settings = null, params VideoRecorderRuntimeSettingsOption[] options)
         {
-            return ReplayKitScreenRecorder.Create(
+            return VideoRecorder.Create(
                 settings: settings,
                 runtimeOptions: options);
         }

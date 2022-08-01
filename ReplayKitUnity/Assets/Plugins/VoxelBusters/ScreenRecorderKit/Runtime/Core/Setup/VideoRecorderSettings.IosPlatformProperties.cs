@@ -2,7 +2,7 @@
 
 namespace VoxelBusters.ScreenRecorderKit
 {
-	public partial class ReplayKitSettings
+	public partial class VideoRecorderSettings
 	{
 		/// <summary>
 		/// Application Settings specific to IOS platform.

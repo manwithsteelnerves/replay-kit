@@ -4,7 +4,7 @@ using System.Xml;
 using VoxelBusters.CoreLibrary;
 using VoxelBusters.CoreLibrary.Editor.NativePlugins.Build.Android;
 
-namespace VoxelBusters.RecorderKit.Editor.Build.Android
+namespace VoxelBusters.ScreenRecorderKit.Editor.Build.Android
 {
 	public class AndroidManifestGenerator
 	{
@@ -16,7 +16,7 @@ namespace VoxelBusters.RecorderKit.Editor.Build.Android
 
         #region Public methods
 
-        public static void GenerateManifest(RecorderKitSettings settings, string savePath = null)
+        public static void GenerateManifest(ScreenRecorderKitSettings settings, string savePath = null)
         {
             Manifest manifest = new Manifest();
             manifest.AddAttribute("xmlns:android", "http://schemas.android.com/apk/res/android");
@@ -25,22 +25,21 @@ namespace VoxelBusters.RecorderKit.Editor.Build.Android
             manifest.AddAttribute("android:versionCode", "1");
             manifest.AddAttribute("android:versionName", "1.0");
 
-            var     replayKitSettings   = settings.ReplayKitSettings;
-            AddQueries(manifest, replayKitSettings);
+            var     videoRecorderSettings   = settings.VideoRecorderSettings;
+            AddQueries(manifest, videoRecorderSettings);
 
 
-            Application application = new Application();
-
-            AddActivities(application, replayKitSettings);
-            AddProviders(application, replayKitSettings);
-            AddServices(application, replayKitSettings);
-            AddReceivers(application, replayKitSettings);
-            AddMetaData(application, replayKitSettings);
+            var     application = new Application();
+            AddActivities(application, videoRecorderSettings);
+            AddProviders(application, videoRecorderSettings);
+            AddServices(application, videoRecorderSettings);
+            AddReceivers(application, videoRecorderSettings);
+            AddMetaData(application, videoRecorderSettings);
 
             manifest.Add(application);
 
-            AddPermissions(manifest, replayKitSettings);
-            AddFeatures(manifest, replayKitSettings);
+            AddPermissions(manifest, videoRecorderSettings);
+            AddFeatures(manifest, videoRecorderSettings);
 
 
             XmlDocument xmlDocument = new XmlDocument();
@@ -61,35 +60,35 @@ namespace VoxelBusters.RecorderKit.Editor.Build.Android
 
         #region Private methods
 
-        private static void AddQueries(Manifest manifest, ReplayKitSettings settings)
+        private static void AddQueries(Manifest manifest, VideoRecorderSettings settings)
         {
         }
 
-        private static void AddActivities(Application application, ReplayKitSettings settings)
+        private static void AddActivities(Application application, VideoRecorderSettings settings)
         {
         }
 
-        private static void AddProviders(Application application, ReplayKitSettings settings)
+        private static void AddProviders(Application application, VideoRecorderSettings settings)
         {
         }
 
-        private static void AddServices(Application application, ReplayKitSettings settings)
+        private static void AddServices(Application application, VideoRecorderSettings settings)
         {
         }
 
-        private static void AddReceivers(Application application, ReplayKitSettings settings)
+        private static void AddReceivers(Application application, VideoRecorderSettings settings)
         {
         }
 
-        private static void AddMetaData(Application application, ReplayKitSettings settings)
+        private static void AddMetaData(Application application, VideoRecorderSettings settings)
         {
         }
 
-        private static void AddFeatures(Manifest manifest, ReplayKitSettings settings)
+        private static void AddFeatures(Manifest manifest, VideoRecorderSettings settings)
         {
         }
 
-        private static void AddPermissions(Manifest manifest, ReplayKitSettings settings)
+        private static void AddPermissions(Manifest manifest, VideoRecorderSettings settings)
         {
             Permission permission;
             if (settings.UsesMicrophone)

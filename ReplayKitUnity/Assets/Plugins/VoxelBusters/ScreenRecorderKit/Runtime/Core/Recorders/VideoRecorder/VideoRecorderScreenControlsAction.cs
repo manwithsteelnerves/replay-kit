@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore
 {
-    public enum ReplayKitScreenControlsAction
+    public enum VideoRecorderScreenControlsAction
     {
         Record,
 

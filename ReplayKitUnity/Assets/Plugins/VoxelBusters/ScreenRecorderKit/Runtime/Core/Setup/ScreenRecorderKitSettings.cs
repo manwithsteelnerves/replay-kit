@@ -19,7 +19,7 @@ namespace VoxelBusters.ScreenRecorderKit
         #region Fields
 
         [SerializeField]
-        private     ReplayKitSettings           m_replayKitSettings             = new ReplayKitSettings();
+        private     VideoRecorderSettings       m_videoRecorderSettings         = new VideoRecorderSettings();
 
         [SerializeField]
         private     GifRecorderSettings         m_gifRecorderSettings           = new GifRecorderSettings();
@@ -65,10 +65,10 @@ namespace VoxelBusters.ScreenRecorderKit
 
         #region Properties
 
-        public ReplayKitSettings ReplayKitSettings
+        public VideoRecorderSettings VideoRecorderSettings
         {
-            get => m_replayKitSettings;
-            internal set => m_replayKitSettings     = value;
+            get => m_videoRecorderSettings;
+            internal set => m_videoRecorderSettings = value;
         }
 
         public GifRecorderSettings GifRecorderSettings
@@ -81,11 +81,11 @@ namespace VoxelBusters.ScreenRecorderKit
 
         #region Static methods
 
-        public static ScreenRecorderKitSettings Create(ReplayKitSettings replayKitSettings = null, GifRecorderSettings gifRecorderSettings = null)
+        public static ScreenRecorderKitSettings Create(VideoRecorderSettings videoRecorderSettings = null, GifRecorderSettings gifRecorderSettings = null)
         {
-            var     newInstance             = CreateInstance<ScreenRecorderKitSettings>();
-            newInstance.ReplayKitSettings   = replayKitSettings ?? new ReplayKitSettings();
-            newInstance.GifRecorderSettings = gifRecorderSettings ?? new GifRecorderSettings();
+            var     newInstance                 = CreateInstance<ScreenRecorderKitSettings>();
+            newInstance.VideoRecorderSettings   = videoRecorderSettings ?? new VideoRecorderSettings();
+            newInstance.GifRecorderSettings     = gifRecorderSettings ?? new GifRecorderSettings();
 
             return newInstance;
         }

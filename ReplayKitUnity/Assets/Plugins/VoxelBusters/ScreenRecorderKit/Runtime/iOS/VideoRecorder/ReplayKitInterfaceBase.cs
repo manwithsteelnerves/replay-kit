@@ -7,7 +7,7 @@ using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.iOS
 {
-    public abstract partial class ReplayKitInterfaceBase : NativeReplayKitInterfaceBase
+    public abstract partial class ReplayKitInterfaceBase : NativeVideoRecorderInterfaceBase
     {
         #region Properties
 

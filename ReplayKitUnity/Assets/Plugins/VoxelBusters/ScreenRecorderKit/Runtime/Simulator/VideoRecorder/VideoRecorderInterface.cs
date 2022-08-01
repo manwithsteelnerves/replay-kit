@@ -4,7 +4,7 @@ using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.Simulator
 {
-	public class ReplayKitInterface : NativeReplayKitInterfaceBase
+	public class VideoRecorderInterface : NativeVideoRecorderInterfaceBase
 	{
         #region Fields
 
@@ -63,22 +63,22 @@ namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.Simulator
         public override void PrepareRecording()
         {
             Debug.Log("Preparing for recording...");
-            SendPrepareRecordingStateChangeCallback(ReplayKitPrepareRecorderState.Started);
-            SendPrepareRecordingStateChangeCallback(ReplayKitPrepareRecorderState.Finished);
+            SendPrepareRecordingStateChangeCallback(VideoRecorderPrepareRecorderState.Started);
+            SendPrepareRecordingStateChangeCallback(VideoRecorderPrepareRecorderState.Finished);
         }
 
         public override void StartRecording()
         {
             m_isRecording           = true;
-            SendRecordingStateChangeCallback(ReplayKitRecordingState.Started);
+            SendRecordingStateChangeCallback(VideoRecorderRecordingState.Started);
         }
 
         public override void StopRecording()
         {
             m_isRecording           = false;
-            SendRecordingStateChangeCallback(ReplayKitRecordingState.Stopped);
+            SendRecordingStateChangeCallback(VideoRecorderRecordingState.Stopped);
             m_isPreviewAvailable    = true;
-            SendRecordingStateChangeCallback(ReplayKitRecordingState.Available);
+            SendRecordingStateChangeCallback(VideoRecorderRecordingState.Available);
         }
 
         public override bool OpenPreview()
@@ -121,7 +121,7 @@ namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.Simulator
 
         public override void SharePreview(string text = null, string subject = null)
         {
-            SendPreviewStateChangeCallback(ReplayKitPreviewState.Shared);
+            SendPreviewStateChangeCallback(VideoRecorderPreviewState.Shared);
         }
 
         #endregion

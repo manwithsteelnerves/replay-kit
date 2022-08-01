@@ -4,7 +4,7 @@ using VoxelBusters.CoreLibrary;
 namespace VoxelBusters.ScreenRecorderKit
 {
     [System.Serializable]
-    public partial class ReplayKitSettings : SettingsPropertyGroup
+    public partial class VideoRecorderSettings : SettingsPropertyGroup
     {
         #region Fields
 
@@ -43,7 +43,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         #region Constructors
 
-        public ReplayKitSettings(bool isEnabled = true, bool usesMicrophone = true,
+        public VideoRecorderSettings(bool isEnabled = true, bool usesMicrophone = true,
             IosPlatformProperties iosProperties = null, AndroidPlatformProperties androidProperties = null)
             : base(name: "Replay Kit Settings", isEnabled: isEnabled)
         {

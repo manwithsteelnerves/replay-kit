@@ -9,27 +9,27 @@ namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.iOS
 	{
         public void OnReplayKitPrepareRecordingStarted(string message)
         {
-            SendPrepareRecordingStateChangeCallback(state: ReplayKitPrepareRecorderState.Started);
+            SendPrepareRecordingStateChangeCallback(state: VideoRecorderPrepareRecorderState.Started);
         }
 
         public void OnReplayKitPrepareRecordingFinished(string message)
         {
-            SendPrepareRecordingStateChangeCallback(state: ReplayKitPrepareRecorderState.Finished);
+            SendPrepareRecordingStateChangeCallback(state: VideoRecorderPrepareRecorderState.Finished);
         }
 
         public void OnReplayKitPrepareRecordingFailed(string message)
         {
-            SendPrepareRecordingStateChangeCallback(state: ReplayKitPrepareRecorderState.Failed, new Error(message ?? "Unknown error."));
+            SendPrepareRecordingStateChangeCallback(state: VideoRecorderPrepareRecorderState.Failed, new Error(message ?? "Unknown error."));
         }
 
         public void OnReplayKitRecordingStopped(string message)
         {
-            SendRecordingStateChangeCallback(ReplayKitRecordingState.Stopped);
+            SendRecordingStateChangeCallback(VideoRecorderRecordingState.Stopped);
         }
 
         public void OnReplayKitRecordingStarted(string message)
         {
-            SendRecordingStateChangeCallback(ReplayKitRecordingState.Started);
+            SendRecordingStateChangeCallback(VideoRecorderRecordingState.Started);
         }
 
         public void OnReplayKitSaveToGalleryFinished(string message)
@@ -40,22 +40,22 @@ namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.iOS
 
         public void OnReplayKitRecordingAvailable(string message)
         {
-            SendRecordingStateChangeCallback(ReplayKitRecordingState.Available);
+            SendRecordingStateChangeCallback(VideoRecorderRecordingState.Available);
         }
 
         public void OnReplayKitRecordingFailed(string message)
         {
-            SendRecordingStateChangeCallback(ReplayKitRecordingState.Failed, new Error(message ?? "Unknown error."));
+            SendRecordingStateChangeCallback(VideoRecorderRecordingState.Failed, new Error(message ?? "Unknown error."));
         }
 
         public void OnReplayKitRecordingUIStartAction(string message)
         {
-            SendScreenControlsActionChangeCallback(ReplayKitScreenControlsAction.Record);
+            SendScreenControlsActionChangeCallback(VideoRecorderScreenControlsAction.Record);
         }
 
         public void OnReplayKitRecordingUIStopAction(string message)
         {
-            SendScreenControlsActionChangeCallback(ReplayKitScreenControlsAction.Stop);
+            SendScreenControlsActionChangeCallback(VideoRecorderScreenControlsAction.Stop);
         }
     }
 }

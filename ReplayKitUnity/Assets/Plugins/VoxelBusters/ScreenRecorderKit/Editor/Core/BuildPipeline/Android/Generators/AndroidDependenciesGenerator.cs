@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Xml;
 using VoxelBusters.CoreLibrary;
 
-namespace VoxelBusters.RecorderKit.Editor.Build.Android
+namespace VoxelBusters.ScreenRecorderKit.Editor.Build.Android
 {
     /// <summary>
     /// Replay Kit Dependencies for Cross Platform Replay Kit.
@@ -54,10 +54,10 @@ namespace VoxelBusters.RecorderKit.Editor.Build.Android
 
         private static void Update()
 		{
-			if (!RecorderKitSettingsEditorUtility.SettingsExists) return;
+			if (!ScreenRecorderKitSettingsEditorUtility.SettingsExists) return;
 
-			RecorderKitSettings.Instance.OnSettingsUpdated	-= Create;
-			RecorderKitSettings.Instance.OnSettingsUpdated	+= Create;
+			ScreenRecorderKitSettings.Instance.OnSettingsUpdated	-= Create;
+			ScreenRecorderKitSettings.Instance.OnSettingsUpdated	+= Create;
 
 			//Unregister
 			EditorApplication.update -= Update;

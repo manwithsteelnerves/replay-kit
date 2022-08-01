@@ -29,7 +29,7 @@ namespace VoxelBusters.ScreenRecorderKit.Editor.Build.Xcode
             var     target          = System.Array.Find(exporters, (item) => string.Equals(item.name, AssetConstants.NativePluginsExporterName));
             if (target != null)
             {
-                target.IsEnabled    = settings.ReplayKitSettings.IsEnabled;
+                target.IsEnabled    = settings.VideoRecorderSettings.IsEnabled;
             }
         }
 
@@ -40,7 +40,7 @@ namespace VoxelBusters.ScreenRecorderKit.Editor.Build.Xcode
         public void OnPostprocessBuild(BuildReport report)
         {
             var     settings        = ScreenRecorderKitSettingsEditorUtility.DefaultSettings;
-            if ((report.summary.platform != BuildTarget.iOS) || (settings == null) || !settings.ReplayKitSettings.IsEnabled) return;
+            if ((report.summary.platform != BuildTarget.iOS) || (settings == null) || !settings.VideoRecorderSettings.IsEnabled) return;
 
             // update xcode configuration
             UpdateInfoPlist(report.summary.outputPath);

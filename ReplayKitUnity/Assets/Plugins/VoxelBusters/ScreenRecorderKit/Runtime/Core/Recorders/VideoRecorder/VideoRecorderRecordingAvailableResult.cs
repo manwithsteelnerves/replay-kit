@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace VoxelBusters.ScreenRecorderKit
 {
-    public class ReplayKitRecordingAvailableResult : ScreenRecorderRecordingAvailableResult
+    public class VideoRecorderRecordingAvailableResult : ScreenRecorderRecordingAvailableResult
     {
         #region Properties
 
@@ -17,7 +17,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         #region Constructors
 
-        public ReplayKitRecordingAvailableResult(string path)
+        public VideoRecorderRecordingAvailableResult(string path)
         {
             // set properties
             Path    = path;
