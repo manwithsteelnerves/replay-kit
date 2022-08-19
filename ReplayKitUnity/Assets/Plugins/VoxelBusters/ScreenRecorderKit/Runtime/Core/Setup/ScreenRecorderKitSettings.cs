@@ -38,7 +38,8 @@ namespace VoxelBusters.ScreenRecorderKit
                         name: "com.voxelbusters.screenrecorderKit",
                         displayName: "Screen Recorder Kit",
                         version: "1.0.0",
-                        defaultInstallPath: $"Assets/Plugins/VoxelBusters/ScreenRecorderKit");
+                        defaultInstallPath: $"Assets/Plugins/VoxelBusters/ScreenRecorderKit",
+                        dependencies: CoreLibrarySettings.Package);
                 }
                 return s_package;
             }

@@ -26,17 +26,6 @@ namespace VoxelBusters.ScreenRecorderKit.Editor
 
         #region Public methods
 
-        public static bool CanMigratePackagesToUPM()
-        {
-            return ScreenRecorderKitSettings.Package.IsInstalledWithinAssets();
-        }
-
-        public static void MigratePackagesToUPM()
-        {
-            CoreLibrarySettings.Package.MigrateToUPM();
-            ScreenRecorderKitSettings.Package.MigrateToUPM();
-        }
-
         #endregion
 
         #region Resource methods

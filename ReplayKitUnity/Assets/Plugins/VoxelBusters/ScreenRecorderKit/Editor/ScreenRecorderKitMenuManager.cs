@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using VoxelBusters.CoreLibrary;
+using VoxelBusters.CoreLibrary.Editor;
 
 namespace VoxelBusters.ScreenRecorderKit.Editor
 {
@@ -23,15 +24,15 @@ namespace VoxelBusters.ScreenRecorderKit.Editor
         }
 
         [MenuItem(kMenuItemPath + "/Migrate To UPM", priority = 2)]
-        public static void MigrateToUPM()
+        public static void MigrateToUpm()
         {
-            ScreenRecorderKitEditorUtility.MigratePackagesToUPM();
+            ScreenRecorderKitSettings.Package.MigrateToUpm();
         }
 
         [MenuItem(kMenuItemPath + "/Migrate To UPM", isValidateFunction: true, priority = 2)]
-        private static bool ValidateMigrateToUPM()
+        private static bool ValidateMigrateToUpm()
         {
-            return ScreenRecorderKitEditorUtility.CanMigratePackagesToUPM();
+            return ScreenRecorderKitSettings.Package.IsInstalledWithinAssets();
         }
 
         [MenuItem(kMenuItemPath + "/Uninstall", priority = 3)]

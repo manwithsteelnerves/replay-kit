@@ -48,12 +48,7 @@ namespace VoxelBusters.ScreenRecorderKit.Editor
             base.DrawFooter();
 
             GUILayout.Space(5f);
-            EditorLayoutUtility.Helpbox(
-                title: "UPM Support",
-                description: "You can install the package on UPM.",
-                actionLabel: "Migrate To UPM",
-                onClick: ScreenRecorderKitEditorUtility.MigratePackagesToUPM,
-                style: CustomEditorStyles.GroupBackground);
+            ShowMigrateToUpmOption();
         }
 
         #endregion
