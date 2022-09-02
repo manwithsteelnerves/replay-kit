@@ -3,7 +3,7 @@ using System.Collections;
 using VoxelBusters.CoreLibrary.NativePlugins;
 using VoxelBusters.CoreLibrary;
 
-namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore
+namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore
 {
     public interface INativeVideoRecorderInterface : INativeFeatureInterface
     {

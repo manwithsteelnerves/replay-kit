@@ -3,7 +3,7 @@ using UnityEngine;
 using System.Collections;
 using VoxelBusters.CoreLibrary;
 
-namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.Android
+namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore.Android
 {
 	public partial class ReplayKitInterface
     {

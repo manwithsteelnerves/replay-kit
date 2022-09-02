@@ -2,7 +2,7 @@
 using System.Collections;
 using VoxelBusters.CoreLibrary;
 
-namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.Simulator
+namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore.Simulator
 {
 	public class VideoRecorderInterface : NativeVideoRecorderInterfaceBase
 	{

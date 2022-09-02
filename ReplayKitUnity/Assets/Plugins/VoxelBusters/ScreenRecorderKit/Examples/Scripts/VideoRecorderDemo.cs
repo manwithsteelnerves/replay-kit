@@ -4,16 +4,16 @@ using UnityEngine.UI;
 using VoxelBusters.CoreLibrary;
 using VoxelBusters.ScreenRecorderKit;
 
-namespace VoxelBusters.ReplayKit.Demo
+namespace VoxelBusters.ScreenRecorderKit.Demo
 {
-    public class ReplayKitDemo : MonoBehaviour
+    public class VideoRecorderDemo : MonoBehaviour
     {
         #region Fields
 
         [SerializeField]
-        private     Text                        m_statusText    = null;
+        private     Text                m_statusText    = null;
 
-        private     VideoRecorder     m_recorder;
+        private     VideoRecorder       m_recorder;
 
         #endregion
 
@@ -136,7 +136,7 @@ namespace VoxelBusters.ReplayKit.Demo
 
         private void SetStatus(string message)
         {
-            Debug.Log("[ReplayKit] " + message);
+            Debug.Log("[VideoRecorder] " + message);
 			Debug.Log("[m_statusText] " + m_statusText);
 
 			if (m_statusText != null)

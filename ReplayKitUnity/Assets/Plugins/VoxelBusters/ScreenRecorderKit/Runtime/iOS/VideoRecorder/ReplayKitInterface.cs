@@ -2,7 +2,7 @@
 using UnityEngine;
 using System.IO;
 
-namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.iOS
+namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore.iOS
 {
     public class ReplayKitInterface : ReplayKitInterfaceBase
     {

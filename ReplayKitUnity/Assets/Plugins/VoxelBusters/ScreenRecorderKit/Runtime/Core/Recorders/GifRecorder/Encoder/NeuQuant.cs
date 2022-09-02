@@ -19,7 +19,7 @@
 
 using System;
 
-namespace VoxelBusters.ScreenRecorderKit.Encoders
+namespace VoxelBusters.ScreenRecorderKit.GifRecorderCore
 {
 	public class NeuQuant
 	{

@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using VoxelBusters.CoreLibrary;
 
-namespace VoxelBusters.ScreenRecorderKit
+namespace VoxelBusters.ScreenRecorderKit.GifRecorderCore
 {
     public class GifConverter
     {

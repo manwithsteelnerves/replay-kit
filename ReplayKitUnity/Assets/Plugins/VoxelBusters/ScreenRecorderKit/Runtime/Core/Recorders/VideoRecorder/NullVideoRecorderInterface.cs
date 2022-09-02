@@ -4,7 +4,7 @@ using UnityEngine;
 using VoxelBusters.CoreLibrary;
 using VoxelBusters.CoreLibrary.NativePlugins;
 
-namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore
+namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore
 {
     public class NullVideoRecorderInterface : NativeVideoRecorderInterfaceBase
     {
@@ -12,7 +12,7 @@ namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore
 
         private static void LogNotSupported()
         {
-            Diagnostics.LogNotSupported("ReplayKit");
+            Diagnostics.LogNotSupported("VideoRecorder");
         }
 
         #endregion

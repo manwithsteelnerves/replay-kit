@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore
+namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore
 {
     public enum VideoRecorderScreenControlsAction
     {

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using VoxelBusters.CoreLibrary;
-using VoxelBusters.ScreenRecorderKit.ReplayKitCore;
+using VoxelBusters.ScreenRecorderKit.VideoRecorderCore;
 
 namespace VoxelBusters.ScreenRecorderKit
 {
@@ -24,9 +24,24 @@ namespace VoxelBusters.ScreenRecorderKit
 
         #region Static properties
 
-        public static string ErrorDomain { get; private set; } = "ReplayKit";
+        public static string ErrorDomain { get; private set; } = "VideoRecorder";
 
-        public static string Name { get; private set; } = "ReplayKit";
+        public static string Name
+        {
+            get
+            {
+                switch (Application.platform)
+                {
+                    case RuntimePlatform.Android:
+                    case RuntimePlatform.IPhonePlayer:
+                    case RuntimePlatform.tvOS:
+                        return "ReplayKit";
+
+                    default:
+                        return "VideoRecorder";
+                }
+            }
+        }
 
         private static Error InterfaceError { get; set; } = new Error(
             domain: ErrorDomain,
@@ -182,9 +197,9 @@ namespace VoxelBusters.ScreenRecorderKit
             }
         }
 
-        void IScreenRecorder.PauseRecording(CompletionCallback callback = null)
+        void IScreenRecorder.PauseRecording(CompletionCallback callback)
         {
-            DebugLogger.LogWarning("[ReplayKit] The requested feature is not supported.");
+            DebugLogger.LogWarning("[VideoRecoder] The requested feature is not supported.");
 
             callback?.Invoke(success: false, error: UnsupportedFeatureError);
         }
@@ -238,7 +253,7 @@ namespace VoxelBusters.ScreenRecorderKit
                 });
         }
 
-        void IScreenRecorder.SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult> callback = null)
+        void IScreenRecorder.SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult> callback)
         {
             // Forward call
             SetOnRecordingAvailable((result) => callback?.Invoke(result));
@@ -246,7 +261,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         void IScreenRecorder.FlushMemory()
         {
-            DebugLogger.LogWarning("[ReplayKit] The requested feature is not supported.");
+            DebugLogger.LogWarning("[VideoRecorder] The requested feature is not supported.");
         }
 
         #endregion
@@ -342,17 +357,17 @@ namespace VoxelBusters.ScreenRecorderKit
                 // check whether we can create interface object
                 if (Settings == null)
                 {
-                    DebugLogger.LogWarning("[ReplayKit] The requested operation could not be completed. And the reason is that ReplayKitSettings file is not found. Please configure the plugin in order to use the functionalities.");
+                    DebugLogger.LogWarning("[VideoRecorder] The requested operation could not be completed. And the reason is that ScreenRecoderKitSettings file is not found. Please configure the plugin in order to use the functionalities.");
                     return false;
                 }
                 else if (!Settings.IsEnabled)
                 {
-                    DebugLogger.LogWarning("[ReplayKit] The requested operation could not be completed. And the reason is that the plugin is marked disabled. Please turn it ON in order to use the functionalities.");
+                    DebugLogger.LogWarning("[VideoRecorder] The requested operation could not be completed. And the reason is that the plugin is marked disabled. Please turn it ON in order to use the functionalities.");
                     return false;
                 }
 
                 // create interface object
-                var     targetPackage   = RuntimeConfiguration.ReplayKit.GetPackageForPlatform(Application.platform);
+                var     targetPackage   = RuntimeConfiguration.VideoRecorder.GetPackageForPlatform(Application.platform);
                 var     targetType      = ReflectionUtility.GetType(assemblyName: targetPackage.Assembly, typeName: targetPackage.NativeInterfaceType);
                 var     interfaceObj    = gameObject.AddComponent(targetType) as NativeVideoRecorderInterfaceBase;
                 interfaceObj.Settings   = Settings;

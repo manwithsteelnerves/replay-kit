@@ -1,7 +1,7 @@
 ﻿#if UNITY_ANDROID
 using UnityEngine;
 
-namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.Android
+namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore.Android
 {
 	public partial class ReplayKitInterface
 	{

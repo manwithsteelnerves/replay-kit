@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using VoxelBusters.CoreLibrary;
 
-namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore
+namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore
 {
     public delegate void OnPrepareRecorderStateChangeInternalDelegate(VideoRecorderPrepareRecorderState state, Error error);
 

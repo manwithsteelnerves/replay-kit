@@ -103,6 +103,7 @@ namespace VoxelBusters.ScreenRecorderKit
 			ThreadPriority threadPriority = ThreadPriority.BelowNormal)
 			: base(name: "Gif Recorder Settings", isEnabled: isEnabled)
 		{
+			// Set properties
 			Width			= width;
 			Height			= height;
 			AutoAspect		= autoAspect;
@@ -112,7 +113,7 @@ namespace VoxelBusters.ScreenRecorderKit
 			BufferSize		= bufferSize;
 			ThreadPriority	= threadPriority;
 
-			// derived properties
+			// Derived properties
 			MaxFrameCount	= Mathf.RoundToInt(FramePerSecond * BufferSize);
 			TimePerFrame	= 1f / FramePerSecond;
 		}

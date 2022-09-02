@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace VoxelBusters.ReplayKit.Demo
+namespace VoxelBusters.ScreenRecorderKit.Demo
 {
     public class ColorChange : MonoBehaviour
     {

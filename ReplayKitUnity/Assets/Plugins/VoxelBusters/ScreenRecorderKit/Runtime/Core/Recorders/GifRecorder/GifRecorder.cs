@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using VoxelBusters.CoreLibrary;
-using VoxelBusters.ScreenRecorderKit.Encoders;
+using VoxelBusters.ScreenRecorderKit.GifRecorderCore;
 
 namespace VoxelBusters.ScreenRecorderKit
 {
@@ -259,7 +259,7 @@ namespace VoxelBusters.ScreenRecorderKit
                 });
         }
 
-        void IScreenRecorder.SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult> callback = null)
+        void IScreenRecorder.SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult> callback)
         {
             // Forward call
             SetOnRecordingAvailable((result) => callback?.Invoke(result));

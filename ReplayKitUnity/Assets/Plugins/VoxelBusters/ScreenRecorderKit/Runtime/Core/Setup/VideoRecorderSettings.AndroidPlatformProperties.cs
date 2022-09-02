@@ -29,7 +29,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
             [SerializeField]
             [Header("Advanced Settings")]
-            [Tooltip("Enabling this will allow ReplayKit plugin to pause/resume audio sources to reduce load while starting/stopping recording. It is recommended to keep this setting on.")]
+            [Tooltip("Enabling this will allow VideoRecorder to pause/resume audio sources to reduce load while starting/stopping recording. It is recommended to keep this setting on.")]
             private     bool                    m_allowControllingAudio     = true;
 
             [SerializeField]

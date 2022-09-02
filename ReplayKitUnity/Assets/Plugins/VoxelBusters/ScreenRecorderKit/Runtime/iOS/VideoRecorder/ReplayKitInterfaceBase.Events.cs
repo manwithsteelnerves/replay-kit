@@ -3,7 +3,7 @@ using UnityEngine;
 using System.Collections;
 using VoxelBusters.CoreLibrary;
 
-namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.iOS
+namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore.iOS
 {
 	public partial class ReplayKitInterfaceBase
 	{

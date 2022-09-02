@@ -26,11 +26,10 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using VoxelBusters.CoreLibrary;
-using VoxelBusters.ScreenRecorderKit.Encoders;
 
 using ThreadPriority = System.Threading.ThreadPriority;
 
-namespace VoxelBusters.ScreenRecorderKit
+namespace VoxelBusters.ScreenRecorderKit.GifRecorderCore
 {
 	internal sealed class GifExportOperation
 	{

@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using System.IO;
 using VoxelBusters.CoreLibrary;
 
-namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.iOS
+namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore.iOS
 {
     public abstract partial class ReplayKitInterfaceBase : NativeVideoRecorderInterfaceBase
     {

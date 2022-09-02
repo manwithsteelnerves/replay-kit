@@ -38,8 +38,8 @@ namespace VoxelBusters.ScreenRecorderKit.Editor
         {
             return new PropertyGroupInfo[]
                 {
-                    new PropertyGroupInfo(reference: serializedObject.FindProperty("m_replayKitSettings"), displayName: "Replay Kit Settings"),
                     new PropertyGroupInfo(reference: serializedObject.FindProperty("m_videoRecorderSettings"), displayName: "Video Recorder Settings"),
+                    new PropertyGroupInfo(reference: serializedObject.FindProperty("m_gifRecorderSettings"), displayName: "GIF Recorder Settings"),
                 };
         }
 

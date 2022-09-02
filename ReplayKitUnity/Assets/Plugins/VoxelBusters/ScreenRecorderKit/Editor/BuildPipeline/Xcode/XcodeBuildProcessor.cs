@@ -48,7 +48,7 @@ namespace VoxelBusters.ScreenRecorderKit.Editor.Build.Xcode
 
         private void UpdateInfoPlist(string outputPath)
         {
-            DebugLogger.Log("[ReplayKit] Updating plist configuration.");
+            DebugLogger.Log("[ScreenRecorderKit] Updating plist configuration.");
 
             // open plist
             string  plistPath   = outputPath + "/Info.plist";

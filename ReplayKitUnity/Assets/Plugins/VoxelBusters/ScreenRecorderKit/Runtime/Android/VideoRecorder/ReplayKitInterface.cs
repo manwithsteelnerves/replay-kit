@@ -4,7 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using VoxelBusters.CoreLibrary;
 
-namespace VoxelBusters.ScreenRecorderKit.ReplayKitCore.Android
+namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore.Android
 {
 	public partial class ReplayKitInterface : NativeVideoRecorderInterfaceBase
 	{
