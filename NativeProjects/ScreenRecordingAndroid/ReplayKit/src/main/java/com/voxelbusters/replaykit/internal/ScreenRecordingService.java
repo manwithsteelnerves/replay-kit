@@ -1,5 +1,6 @@
 package com.voxelbusters.replaykit.internal;
 
+import android.app.Activity;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -110,7 +111,6 @@ public class ScreenRecordingService extends Service
                 try
                 {
                     RecorderProfile recorderProfile = RecorderProfile.getRecorderProfile(context, VideoQualityType.values()[quality], bitrateFactor);
-
                     setupMediaProjection(resultCode, captureIntent);
                     setupMediaRecorder(recorderProfile, filePath, isMicEnabled, prioritiseAppAudio);
                     setupVirtualDisplay(recorderProfile.width, recorderProfile.height, Helper.getDensityDpi(context));
@@ -129,13 +129,11 @@ public class ScreenRecordingService extends Service
                 }
             }
         };
-
         new Thread(runnable).start();
     }
 
     private void setupMediaProjection(int resultCode, Intent data)
     {
-        Log.d(TAG, "Setup media projection");
         mMediaProjectionCallback = new ScreenRecordingService.MediaProjectionCallback();
         MediaProjectionManager projectionManager = (MediaProjectionManager) this.getSystemService(Context.MEDIA_PROJECTION_SERVICE);
         mMediaProjection = projectionManager.getMediaProjection(resultCode, data);

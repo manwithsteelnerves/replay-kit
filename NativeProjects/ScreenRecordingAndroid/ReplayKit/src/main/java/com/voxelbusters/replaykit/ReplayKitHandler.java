@@ -3,12 +3,10 @@ package com.voxelbusters.replaykit;
 import android.Manifest;
 import android.Manifest.permission;
 import android.app.Activity;
-import android.app.FragmentTransaction;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
-import android.media.CamcorderProfile;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
@@ -25,6 +23,7 @@ import com.voxelbusters.replaykit.interfaces.IReplayKitListener;
 import com.voxelbusters.replaykit.interfaces.IScreenRecorderPermissionRequestCallback;
 import com.voxelbusters.replaykit.internal.Constants;
 import com.voxelbusters.replaykit.internal.Constants.ErrorCodes;
+import com.voxelbusters.replaykit.internal.MediaProjectionUtility;
 import com.voxelbusters.replaykit.internal.PermissionRequestFragment;
 import com.voxelbusters.replaykit.internal.ScreenRecorderController;
 import com.voxelbusters.replaykit.internal.ScreenRecorderPermissionFragment;
@@ -149,7 +148,7 @@ public class ReplayKitHandler implements IRecordingListener
             PermissionRequestFragment.requestPermissions(mContext, permissions, new IPermissionRequestCallback() {
                 @Override
                 public void onPermissionGrant() {
-                    requestScreenRecordingPermissionFragment(new IScreenRecorderPermissionRequestCallback() {
+                    requestScreenRecordingPermissionFragmentIfRequired(new IScreenRecorderPermissionRequestCallback() {
                         @Override
                         public void onScreenRecordingPermissionGranted(Intent result) {
                             screenRecordingPermissionIntentData = result;
@@ -375,21 +374,17 @@ public class ReplayKitHandler implements IRecordingListener
         }).start();
     }
 
-    private void requestScreenRecordingPermissionFragment(IScreenRecorderPermissionRequestCallback listener)
+    private void requestScreenRecordingPermissionFragmentIfRequired(IScreenRecorderPermissionRequestCallback listener)
     {
-        if (screenRecordingPermissionIntentData == null)
+        if (screenRecordingPermissionIntentData == null || !MediaProjectionUtility.isTokenReusable(mContext, (Intent)screenRecordingPermissionIntentData.clone()))
         {
-            screenRecorderPermissionFragment = new ScreenRecorderPermissionFragment();
-
-            FragmentTransaction fragmentTransaction =
-                    ((Activity) mContext).getFragmentManager().beginTransaction();
-            fragmentTransaction.add(android.R.id.content, screenRecorderPermissionFragment);
-
-            screenRecorderPermissionFragment.setListener(listener);
-            fragmentTransaction.commit();
+            Log.d("ReplayKitManager", "Requesting screen recording permission!");
+            ScreenRecorderPermissionFragment.requestScreenRecordingPermissionFragment((Activity) mContext, listener);
         }
         else
         {
+            Log.d("ReplayKitManager", "Permission token already exists!");
+
             if (listener != null)
             {
                 listener.onScreenRecordingPermissionGranted((Intent) screenRecordingPermissionIntentData.clone());
@@ -639,13 +634,12 @@ public class ReplayKitHandler implements IRecordingListener
 
     private void onPermissionGrantForRecording(final boolean isMicEnabled, final int preferredQuality, final float bitRateFactor)
     {
-        requestScreenRecordingPermissionFragment(new IScreenRecorderPermissionRequestCallback()
+        requestScreenRecordingPermissionFragmentIfRequired(new IScreenRecorderPermissionRequestCallback()
         {
             @Override
             public void onScreenRecordingPermissionGranted(Intent result)
             {
                 screenRecordingPermissionIntentData = result;
-
             }
 
             @Override

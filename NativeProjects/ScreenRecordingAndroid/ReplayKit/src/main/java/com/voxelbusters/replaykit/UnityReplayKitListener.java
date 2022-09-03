@@ -50,7 +50,7 @@ public class UnityReplayKitListener implements IReplayKitListener
     @Override
     public void onRecordingAvailable(String filePath)
     {
-        SendMessage("OnReplayKitRecordingAvailable", filePath);
+        SendMessage("OnReplayKitRecordingAvailable", filePath == null ? "" : filePath);
     }
 
     @Override

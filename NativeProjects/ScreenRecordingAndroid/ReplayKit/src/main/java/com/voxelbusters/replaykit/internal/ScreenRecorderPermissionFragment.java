@@ -77,4 +77,16 @@ public class ScreenRecorderPermissionFragment extends Fragment
             finish();
         }
     }
+
+    public static void requestScreenRecordingPermissionFragment(Activity context, IScreenRecorderPermissionRequestCallback listener)
+    {
+        ScreenRecorderPermissionFragment screenRecorderPermissionFragment = new ScreenRecorderPermissionFragment();
+
+        FragmentTransaction fragmentTransaction =
+                ((Activity) context).getFragmentManager().beginTransaction();
+        fragmentTransaction.add(android.R.id.content, screenRecorderPermissionFragment);
+
+        screenRecorderPermissionFragment.setListener(listener);
+        fragmentTransaction.commit();
+    }
 }
