@@ -2374,7 +2374,7 @@ MonoBehaviour:
       Data: Assets/AssetStoreTools
     - Name: 
       Entry: 1
-      Data: Assets/Plugins/VoxelBusters/ReplayKit
+      Data: Assets/Plugins/VoxelBusters/ScreenRecorderKit
     - Name: 
       Entry: 1
       Data: ProjectSettings
@@ -4192,7 +4192,7 @@ MonoBehaviour:
       Data: true
     - Name: Content
       Entry: 1
-      Data: '%AssetsDir%/Plugins/VoxelBusters/ReplayKit'
+      Data: '%AssetsDir%/Plugins/VoxelBusters/ScreenRecorderKit'
     - Name: 
       Entry: 8
       Data: 
