@@ -1,0 +1,25 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace VoxelBusters.ScreenRecorderKit
+{
+    public partial class ScreenRecorderBuilder
+    {
+        #region Create methods
+
+        /// <summary>
+        /// Creates an instance of GIF recorder.
+        /// </summary>
+        /// <param name="camera">Camera</param>
+        public static ScreenRecorderBuilder CreateGifRecorder(Camera camera = null)
+        {
+            var     instance    = (camera == null)
+                ? ScreenGifRecorder.Create() as GifRecorder
+                : CameraGifRecorder.Create(camera);
+            return new ScreenRecorderBuilder(instance);
+        }
+
+        #endregion
+    }
+}

@@ -8,23 +8,19 @@ namespace VoxelBusters.ScreenRecorderKit
     {
         #region Properties
 
-        public ScreenRecorderOptionType OptionType { get; private set; }
+        internal RuntimeSettingsOptionType OptionType { get; private set; }
 
-        public bool? EnableMicrophone { get; private set; }
-
-        public bool? ShowControls { get; private set; }
+        internal bool? BoolValue { get; private set; }
 
         #endregion
 
         #region Constructors
 
-        private VideoRecorderRuntimeSettingsOption(ScreenRecorderOptionType optionType, bool? enableMicrophone = null,
-            bool? showControls = null)
+        private VideoRecorderRuntimeSettingsOption(RuntimeSettingsOptionType optionType, bool? boolValue = null)
         {
             // Set properties
             OptionType          = optionType;
-            EnableMicrophone    = enableMicrophone;
-            ShowControls        = showControls;
+            BoolValue           = boolValue;
         }
 
         #endregion
@@ -32,18 +28,18 @@ namespace VoxelBusters.ScreenRecorderKit
         #region Static methods
 
         public VideoRecorderRuntimeSettingsOption Microphone(bool enabled) => new VideoRecorderRuntimeSettingsOption(
-            optionType: ScreenRecorderOptionType.EnableMicrophone,
-            enableMicrophone: enabled);
+            optionType: RuntimeSettingsOptionType.EnableMicrophone,
+            boolValue: enabled);
 
         public VideoRecorderRuntimeSettingsOption Controls(bool show) => new VideoRecorderRuntimeSettingsOption(
-            optionType: ScreenRecorderOptionType.ShowControls,
-            showControls: show);
+            optionType: RuntimeSettingsOptionType.ShowControls,
+            boolValue: show);
 
         #endregion
 
         #region Nested types
 
-        public enum ScreenRecorderOptionType
+        public enum RuntimeSettingsOptionType
         {
             EnableMicrophone = 1,
 

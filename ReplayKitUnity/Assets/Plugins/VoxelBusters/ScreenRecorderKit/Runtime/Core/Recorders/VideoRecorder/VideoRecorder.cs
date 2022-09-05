@@ -68,7 +68,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         public bool IsInitialised { get; private set; }
 
-        public VideoRecorderRuntimeSettingsOption[] RuntimeOptions { get; private set; }
+        private VideoRecorderRuntimeSettings RuntimeSettings { get; set; }
 
         #endregion
 
@@ -76,18 +76,23 @@ namespace VoxelBusters.ScreenRecorderKit
 
         public static VideoRecorder Create(params VideoRecorderRuntimeSettingsOption[] runtimeOptions)
         {
-            return Create(settings: null, runtimeOptions: runtimeOptions);
+            return Create(settings: null, runtimeSettings: runtimeOptions);
         }
 
-        public static VideoRecorder Create(VideoRecorderSettings settings, params VideoRecorderRuntimeSettingsOption[] runtimeOptions)
+        public static VideoRecorder Create(VideoRecorderSettings settings = null, params VideoRecorderRuntimeSettingsOption[] runtimeOptions)
         {
-            var     recorder            = FindObjectOfType<VideoRecorder>();
+            return Create(settings: settings, runtimeSettings: runtimeOptions);
+        }
+
+        public static VideoRecorder Create(VideoRecorderSettings settings = null, VideoRecorderRuntimeSettings runtimeSettings = null)
+        {
+            var     recorder                = FindObjectOfType<VideoRecorder>();
             if (recorder == null)
             {
                 // create recorder object
-                recorder                = new GameObject(Name).AddComponent<VideoRecorder>();
-                recorder.Settings       = settings ?? ScreenRecorderKitSettings.Instance.VideoRecorderSettings;
-                recorder.RuntimeOptions = runtimeOptions;
+                recorder                    = new GameObject(Name).AddComponent<VideoRecorder>();
+                recorder.Settings           = settings ?? ScreenRecorderKitSettings.Instance.VideoRecorderSettings;
+                recorder.RuntimeSettings    = runtimeSettings ?? new VideoRecorderRuntimeSettings();
 
                 DontDestroyOnLoad(recorder.gameObject);
             }
@@ -147,7 +152,7 @@ namespace VoxelBusters.ScreenRecorderKit
                     {
                         IsInitialised   = true;
 
-                        ApplyRuntimeSettingsOptions();
+                        ApplyRuntimeSettings();
                         NativeInterface.PrepareRecording();
                     }
                     else
@@ -158,7 +163,7 @@ namespace VoxelBusters.ScreenRecorderKit
             }
             else
             {
-                ApplyRuntimeSettingsOptions();
+                ApplyRuntimeSettings();
                 NativeInterface.PrepareRecording();
             }
         }
@@ -390,22 +395,18 @@ namespace VoxelBusters.ScreenRecorderKit
             return (State == 0);
         }
 
-        private void ApplyRuntimeSettingsOptions()
+        private void ApplyRuntimeSettings()
         {
-            if (RuntimeOptions.IsNullOrEmpty()) return;
+            if (RuntimeSettings == null) return;
 
-            foreach (var option in RuntimeOptions)
+            // Set specified properties
+            if (RuntimeSettings.EnableMicrophone != null)
             {
-                switch (option.OptionType)
-                {
-                    case VideoRecorderRuntimeSettingsOption.ScreenRecorderOptionType.EnableMicrophone:
-                        SetMicrophoneStatus(value: option.EnableMicrophone.Value);
-                        break;
-
-                    case VideoRecorderRuntimeSettingsOption.ScreenRecorderOptionType.ShowControls:
-                        SetShowControls(value: option.ShowControls.Value);
-                        break;
-                }
+                SetMicrophoneStatus(value: RuntimeSettings.EnableMicrophone.Value);
+            }
+            if (RuntimeSettings.ShowControls != null)
+            {
+                SetShowControls(value: RuntimeSettings.ShowControls.Value);
             }
         }
 
