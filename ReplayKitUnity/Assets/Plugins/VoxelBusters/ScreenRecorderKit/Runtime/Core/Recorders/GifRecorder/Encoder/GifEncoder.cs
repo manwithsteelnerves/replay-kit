@@ -9,6 +9,7 @@
 using System;
 using System.IO;
 using UnityEngine;
+using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.ScreenRecorderKit.GifRecorderCore
 {
@@ -146,10 +147,11 @@ namespace VoxelBusters.ScreenRecorderKit.GifRecorderCore
 		/// Initiates writing of a GIF file with the specified name. The stream will be handled for you.
 		/// </summary>
 		/// <param name="file">String containing output file name</param>
-		public void Start(String file)
+		public void Start(string file)
 		{
 			try
 			{
+				IOServices.CreateDirectory(IOServices.GetDirectoryName(file));
 				m_FileStream = new FileStream(file, FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
 				Start(m_FileStream);
 				m_ShouldCloseStream = true;

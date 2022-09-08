@@ -39,6 +39,11 @@ namespace VoxelBusters.ScreenRecorderKit
             code: ScreenRecorderErrorCode.kPauseFailed,
             description: "Not recording.");
 
+        private static Error StopError { get; set; } = new Error(
+           domain: ErrorDomain,
+           code: ScreenRecorderErrorCode.kStopFailed,
+           description: "Could not find active recordings.");
+
         private static Error DiscardError { get; set; } = new Error(
             domain: ErrorDomain,
             code: ScreenRecorderErrorCode.kDiscardFailed,
@@ -373,7 +378,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         protected virtual float AspectRatio()
         {
-            return Screen.width / Screen.height;
+            return Screen.width / (Screen.height * 1.0f);
         }
 
         #endregion
@@ -388,7 +393,13 @@ namespace VoxelBusters.ScreenRecorderKit
         private void StopRecordingInternal(bool discard, bool flushMemory,
             CompletionCallback callback = null)
         {
-            if (!IsRecording()) return;
+            // Gaurd case
+            if (!IsRecording())
+            {
+                Debug.LogError($"[GifRecorder] The requested stop operation could not be completed as there is no active recording.");
+                callback?.Invoke(success: false, error: StopError);
+                return;
+            }
 
             // update state
             SetStateInternal(newState: ScreenRecorderState.Stop);
@@ -433,6 +444,9 @@ namespace VoxelBusters.ScreenRecorderKit
                         // export
                         if (error == null)
                         {
+                            // Caching the current recording here
+                            LastPreview = gif;
+
                             var     readyResult     = new GifRecorderPreviewStateChangeResult(state: ScreenRecorderPreviewState.Ready, texture: gif);
                             SendPreviewStateChangeResult(readyResult);
 
