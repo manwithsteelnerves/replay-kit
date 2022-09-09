@@ -13,6 +13,9 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
         [SerializeField]
         private     Text                m_statusText    = null;
 
+        [SerializeField]
+        private     Image               m_canvasBg;
+
         private     VideoRecorder       m_recorder;
 
         #endregion
@@ -23,6 +26,34 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
         {
             // Create instance
             m_recorder  = VideoRecorder.Create();
+
+
+            var recorder = ScreenRecorderBuilder.CreateGifRecorder()
+                .Build();
+            recorder.StartRecording();
+            SurrogateCoroutine.Invoke(() => StopGif(recorder), 5f);
+            StartCoroutine(ChangeCanvasColor());
+        }
+
+        private IEnumerator ChangeCanvasColor()
+        {
+            while (true)
+            {
+                yield return new WaitForSeconds(.2f);
+                m_canvasBg.color = Random.ColorHSV();
+            }
+        }
+
+        private void StopGif(IScreenRecorder recorder)
+        {
+            recorder.StopRecording((stopStatus, stopError) =>
+            {
+                Debug.Log($"Stop status: {stopStatus} error: {stopError}");
+                recorder.SaveRecording((saveStatus, saveError) =>
+                {
+                    Debug.Log($"Save path: {saveStatus?.Path} error: {saveError}");
+                });
+            });
         }
 
         #endregion

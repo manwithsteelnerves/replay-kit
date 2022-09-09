@@ -77,7 +77,7 @@ namespace VoxelBusters.ScreenRecorderKit.GifRecorderCore
 
         public GifExportOperation(GifEncoder encoder, GifTexture texture, string savePath, ThreadPriority priority)
 		{
-			// set properties
+			// Set properties
 			m_id			= WorkerId++;
 			m_encoder		= encoder;
 			m_texture		= texture;
@@ -104,23 +104,26 @@ namespace VoxelBusters.ScreenRecorderKit.GifRecorderCore
 
         private void Run()
 		{
+			// Prepare encoder
 			m_encoder.Start(m_savePath);
 
+			// Serialize frames using encoder
 			int		width		= m_texture.Width;
 			int		height		= m_texture.Height;
 			int		frameCount	= m_texture.TotalFrames;
+			var		gifFrames	= m_texture.ToGifFrames();
 			for (int iter = 0; iter < frameCount; iter++)
 			{
-				var		frame	= new GifFrame(width: width, height: height, data: m_texture.GetFrameAt(iter).GetPixels32());
+				var		frame	= gifFrames[iter];
 				m_encoder.AddFrame(frame);
 
-				// send progres event
+				// Send progres event data
 				Progress		= (float)iter / (float)frameCount;
 				OnExportProgress?.Invoke(Progress);
 			}
 			m_encoder.Finish();
 
-			// send completion event
+			// Send completion event
 			OnExportComplete?.Invoke(true, null);
 		}
 

@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.ScreenRecorderKit
 {
@@ -14,12 +15,13 @@ namespace VoxelBusters.ScreenRecorderKit
 
         #region Static methods
 
-        internal static ScreenGifRecorder Create()
+        public static ScreenGifRecorder Create(GifRecorderSettings settings = null)
         {
-            var     gameObject  = new GameObject("ScreenGifRecorder");
-            DontDestroyOnLoad(gameObject);
+            var     instance    = GameObjectUtility.CreateGameObjectWithComponent<ScreenGifRecorder>("ScreenGifRecorder");
+            instance.Settings   = settings;
+            DontDestroyOnLoad(instance.gameObject);
 
-            return gameObject.AddComponent<ScreenGifRecorder>();
+            return instance;
         }
 
         #endregion
@@ -57,16 +59,17 @@ namespace VoxelBusters.ScreenRecorderKit
             {
                 yield return new WaitForEndOfFrame();
 
-                // check whether we are allowed to record
-                if (State != ScreenRecorderState.Record)
+                // Capture screen frame
+                if (State == ScreenRecorderState.Record)
                 {
-                    yield break;
+			        UpdateFrameCaptureTimer(out bool canRecord);
+			        if (canRecord)
+                    {
+                        var     newFrame    = GetOrCreateFrame();
+                        ScreenCapture.CaptureScreenshotIntoRenderTexture(newFrame);
+                        AddFrame(newFrame);
+                    }
                 }
-
-                // capture screen frame
-                var     newFrame    = GetOrCreateFrame();
-                ScreenCapture.CaptureScreenshotIntoRenderTexture(newFrame);
-                AddFrame(newFrame);
             } while (true);
         }
 

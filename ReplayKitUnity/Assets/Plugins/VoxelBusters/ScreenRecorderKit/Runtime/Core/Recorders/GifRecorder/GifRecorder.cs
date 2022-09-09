@@ -12,7 +12,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         private     ObjectPool<RenderTexture>   m_renderTexturePool;
 
-        private     Queue<RenderTexture>        m_frames;
+        private     List<RenderTexture>         m_frames;
 
         private     ScreenRecorderState         m_state;
 
@@ -23,6 +23,10 @@ namespace VoxelBusters.ScreenRecorderKit
         private     int                         m_width;
 
         private     int                         m_height;
+
+        private     float                       m_timePerFrame;
+
+        private     float                       m_timeSinceLastFrame;
 
         private     SuccessCallback<GifRecordingAvailableResult>    m_recordingAvailableCallback;
 
@@ -69,7 +73,9 @@ namespace VoxelBusters.ScreenRecorderKit
             }
             set
             {
-                if (!IsRecording())
+                EnsureInitialized();
+
+                if (IsPausedOrRecording())
                 {
                     DebugLogger.LogWarning("[GifRecorder] The requested operation could not be completed.");
                     return;
@@ -117,8 +123,9 @@ namespace VoxelBusters.ScreenRecorderKit
             m_renderTexturePool = new ObjectPool<RenderTexture>(
                 createFunc: CreateRenderTexture,
                 actionOnRelease: DestroyTexture);
-            m_frames            = new Queue<RenderTexture>(capacity: 16);
-            m_state             = 0; 
+            m_frames            = new List<RenderTexture>(capacity: 16);
+            m_state             = 0;
+            CallbackDispatcher.Initialize();
             SetDirty();
         }
 
@@ -222,7 +229,15 @@ namespace VoxelBusters.ScreenRecorderKit
         {
             StopRecordingInternal(
                 discard: false,
-                flushMemory: true,
+                flushMemory: false,
+                callback: callback);
+        }
+
+        public void StopRecording(bool flushMemory, CompletionCallback callback = null)
+        {
+            StopRecordingInternal(
+                discard: false,
+                flushMemory: flushMemory,
                 callback: callback);
         }
 
@@ -242,25 +257,30 @@ namespace VoxelBusters.ScreenRecorderKit
                 callback: callback);
         }
 
-        public void SaveRecording(string fileName = null, CompletionCallback callback = null)
+        public void SaveRecording(CompletionCallback<ScreenRecorderSaveRecordingResult> callback = null)
+        {
+            SaveRecording(fileName: null, callback: callback);
+        }
+
+        public void SaveRecording(string fileName, CompletionCallback<ScreenRecorderSaveRecordingResult> callback = null)
         {
             // Gaurd case
             if (LastPreview == null)
             {
-                callback?.Invoke(success: false, error: SaveError);
+                callback?.Invoke(result: null, error: SaveError);
                 return;
             }
 
             // Perform save action
-            SavePreview(
+            SaveRecording(
                 texture: LastPreview,
                 fileName: fileName,
-                callback: (success, error) =>
+                callback: (result, error) =>
                 {
                     LastPreview = null;
 
                     // send callback
-                    callback?.Invoke(success, error);
+                    callback?.Invoke(result, error);
                 });
         }
 
@@ -283,7 +303,7 @@ namespace VoxelBusters.ScreenRecorderKit
             m_renderTexturePool.Reset();
             while (m_frames.Count != 0)
             {
-                var     item    = m_frames.Dequeue();
+                var     item    = m_frames.PopLast();
                 DestroyTexture(item);
             }
         }
@@ -302,24 +322,20 @@ namespace VoxelBusters.ScreenRecorderKit
 
         #region Public methods
 
-        public void StopRecording(bool flushMemory, CompletionCallback callback = null)
+        public void SaveRecording(GifTexture texture, string fileName = null, CompletionCallback<ScreenRecorderSaveRecordingResult> callback = null)
         {
-            StopRecordingInternal(
-                discard: false,
-                flushMemory: flushMemory,
-                callback: callback);
-        }
-
-        public void SavePreview(GifTexture texture, string fileName = null, CompletionCallback callback = null)
-        {
-            // check whether filename is provided
+            // Check whether filename is provided
             if (string.IsNullOrEmpty(fileName))
             {
                 fileName        = GenerateFileName();
             }
 
-            // initiate export process
-            string  savePath    = $"{ScreenRecorderKitSettings.PersistentDataPath}/GifImages/{fileName}.gif";
+            // Ensure save directory is available
+            string  saveFolder  = $"{ScreenRecorderKitSettings.PersistentDataPath}/GifImages";
+            IOServices.CreateDirectory(saveFolder, overwrite: false);
+
+            // Initiate export process
+            string  savePath    = $"{saveFolder}/{fileName}.gif";
 			var     encoder     = new GifEncoder(repeat: m_settings.Repeat, quality: m_settings.Quality);
 			encoder.SetDelay(Mathf.RoundToInt(m_settings.TimePerFrame * 1000f));
 			var     exportOp    = new GifExportOperation(
@@ -336,16 +352,23 @@ namespace VoxelBusters.ScreenRecorderKit
             };
             exportOp.OnExportComplete   += (success, error) =>
             {
-                // update information
+                // Check operation status
                 if (success)
                 {
+                    // Update information
                     texture.Name    = fileName;
                     texture.Path    = savePath;
                     LastPreview     = texture;
+
+                    // Send result to the callback function
+                    CallbackDispatcher.InvokeOnMainThread(callback, new ScreenRecorderSaveRecordingResult(savePath), null);
+                }
+                else
+                {
+                    // Send result to the callback function
+                    CallbackDispatcher.InvokeOnMainThread(callback, null, error);
                 }
 
-                // send callback
-                CallbackDispatcher.InvokeOnMainThread(callback, success, error);
                 SendSavePreviewStateChangeResult(
                     state: ScreenRecorderSavePreviewState.Done,
                     path: savePath,
@@ -362,10 +385,10 @@ namespace VoxelBusters.ScreenRecorderKit
 
         public virtual bool CanRecord(out Error error)
         {
-            // set default value
+            // Set default value
             error = null;
 
-            // check whether recorder is available
+            // Check whether recorder is available
             if (State == ScreenRecorderState.Record)
             {
                 error   = new Error("Recorder is already recording.");
@@ -378,7 +401,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         protected virtual float AspectRatio()
         {
-            return Screen.width / (Screen.height * 1.0f);
+            return ((float)Screen.width / Screen.height);
         }
 
         #endregion
@@ -390,21 +413,35 @@ namespace VoxelBusters.ScreenRecorderKit
             return (State == 0);
         }
 
+        protected void UpdateFrameCaptureTimer(out bool canRecord)
+        {
+            // Set default value
+            canRecord   = false;
+
+            // Update ticker value
+			m_timeSinceLastFrame       += Time.unscaledDeltaTime;
+            if (m_timeSinceLastFrame >= m_timePerFrame)
+			{
+				m_timeSinceLastFrame   -= m_timePerFrame;
+                canRecord               = true;
+            }
+        }
+
         private void StopRecordingInternal(bool discard, bool flushMemory,
             CompletionCallback callback = null)
         {
             // Gaurd case
-            if (!IsRecording())
+            if (!IsPausedOrRecording())
             {
                 Debug.LogError($"[GifRecorder] The requested stop operation could not be completed as there is no active recording.");
                 callback?.Invoke(success: false, error: StopError);
                 return;
             }
 
-            // update state
+            // Update state
             SetStateInternal(newState: ScreenRecorderState.Stop);
 
-            // define stop actions
+            // Define stop actions
             System.Action<Error> stopAction = (anyError) =>
             {
                 RecycleFrames();
@@ -413,24 +450,24 @@ namespace VoxelBusters.ScreenRecorderKit
                     FlushMemory();
                 }
 
-                // send callback data
+                // Send callback data
                 callback?.Invoke(success: (anyError == null), error: anyError);
             };
 
-            // execute associated actions
+            // Execute associated actions
             if (discard)
             {
                 stopAction(null);
             }
             else
             {
-                // Send event
+                // Send prepare event
                 var     prepareResult   = new GifRecorderPreviewStateChangeResult(state: ScreenRecorderPreviewState.Prepare);
                 SendPreviewStateChangeResult(prepareResult);
 
                 // Start convertion
                 GifConverter.ConvertFramesToGifAsync(
-                    frames: m_frames.ToArray(),
+                    frameTextures: m_frames.ToArray(),
                     name: GenerateFileName(),
                     width: m_width,
                     height: m_height,
@@ -439,14 +476,16 @@ namespace VoxelBusters.ScreenRecorderKit
                     quality: m_settings.Quality,
                     callback: (gif, error) =>
                     {
-                        stopAction(error);
-
-                        // export
+                        // Handle according to the operation result
                         if (error == null)
                         {
-                            // Caching the current recording here
-                            LastPreview = gif;
+                            // Store recently saved recording
+                            LastPreview     = gif;
 
+                            // Send result to the completion handler method
+                            stopAction(null);
+
+                            // Send event data
                             var     readyResult     = new GifRecorderPreviewStateChangeResult(state: ScreenRecorderPreviewState.Ready, texture: gif);
                             SendPreviewStateChangeResult(readyResult);
 
@@ -455,6 +494,13 @@ namespace VoxelBusters.ScreenRecorderKit
                         }
                         else
                         {
+                            // Update preview reference to null
+                            LastPreview     = null;
+
+                            // Send result to the completion handler method
+                            stopAction(error);
+
+                            // Send error event data
                             var     errorResult     = new GifRecorderPreviewStateChangeResult(state: ScreenRecorderPreviewState.Error);
                             SendPreviewStateChangeResult(errorResult, error);
                         }
@@ -496,9 +542,11 @@ namespace VoxelBusters.ScreenRecorderKit
         private void SetDirty()
         {
             // Update settings properties
+            float   aspectRatio = AspectRatio();
             m_settings          = m_customSettings ?? ScreenRecorderKitSettings.Instance.GifRecorderSettings;
             m_width             = m_settings.Width;
-            m_height            = m_settings.AutoAspect ? Mathf.RoundToInt(m_settings.Width * AspectRatio()) : m_settings.Height;
+            m_height            = m_settings.AutoAspect ? Mathf.RoundToInt(m_width / aspectRatio) : m_settings.Height;
+            m_timePerFrame      = m_settings.TimePerFrame;
 
             // Reset cache
             if (m_frames != null)
@@ -511,10 +559,10 @@ namespace VoxelBusters.ScreenRecorderKit
         {
             if (m_state == newState) return;
 
-            // store new value
+            // Store new value
             m_state     = newState;
 
-            // invoke state handle methods
+            // Invoke state handle methods
             OnStateChange(newState);
             if (sendEvent)
             {
@@ -524,7 +572,13 @@ namespace VoxelBusters.ScreenRecorderKit
         }
 
         protected virtual void OnStateChange(ScreenRecorderState state)
-        { }
+        {
+            if (state == ScreenRecorderState.Record)
+            {
+                // hack to capture frames since, camera was set to record mode
+                m_timeSinceLastFrame    = m_timePerFrame - Time.unscaledDeltaTime;
+            }
+        }
 
         #endregion
 
@@ -532,11 +586,11 @@ namespace VoxelBusters.ScreenRecorderKit
 
         protected RenderTexture GetOrCreateFrame()
         {
-            // check whether we have reusable texture
+            // Check whether we have reusable texture
             RenderTexture   targetTexture;
             if (m_frames.Count == m_settings.MaxFrameCount)
             {
-                targetTexture   = m_frames.Dequeue();
+                targetTexture   = m_frames.PopFirst();
             }
             else
             {
@@ -547,7 +601,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         protected void AddFrame(RenderTexture texture)
         {
-            m_frames.Enqueue(texture);
+            m_frames.AddLast(texture);
         }
 
         private RenderTexture CreateRenderTexture()
@@ -564,7 +618,7 @@ namespace VoxelBusters.ScreenRecorderKit
         {
             while (m_frames.Count > 0)
             {
-                var     item    = m_frames.Dequeue();
+                var     item    = m_frames.PopLast();
                 m_renderTexturePool.Add(item);
             }
         }

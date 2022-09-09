@@ -23,7 +23,7 @@
 
 using UnityEngine;
 
-namespace VoxelBusters.ScreenRecorderKit.GifRecorderCore
+namespace VoxelBusters.ScreenRecorderKit
 {
 	public class GifFrame
 	{

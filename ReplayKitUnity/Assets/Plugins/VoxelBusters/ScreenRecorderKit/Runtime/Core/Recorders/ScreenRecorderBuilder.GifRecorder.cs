@@ -12,11 +12,11 @@ namespace VoxelBusters.ScreenRecorderKit
         /// Creates an instance of GIF recorder.
         /// </summary>
         /// <param name="camera">Camera</param>
-        public static ScreenRecorderBuilder CreateGifRecorder(Camera camera = null)
+        public static ScreenRecorderBuilder CreateGifRecorder(Camera camera = null, GifRecorderSettings settings = null)
         {
             var     instance    = (camera == null)
-                ? ScreenGifRecorder.Create() as GifRecorder
-                : CameraGifRecorder.Create(camera);
+                ? ScreenGifRecorder.Create(settings) as GifRecorder
+                : CameraGifRecorder.Create(camera, settings);
             return new ScreenRecorderBuilder(instance);
         }
 

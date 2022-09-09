@@ -225,6 +225,11 @@ namespace VoxelBusters.ScreenRecorderKit
             NativeInterface.StopRecording();
         }
 
+        void IScreenRecorder.StopRecording(bool flushMemory, CompletionCallback callback)
+        {
+            StopRecording(callback);
+        }
+
         public void DiscardRecording(CompletionCallback callback = null)
         {
             // Guard condition
@@ -240,12 +245,17 @@ namespace VoxelBusters.ScreenRecorderKit
             callback?.Invoke(success: success, error: error);
         }
 
-        public void SaveRecording(string fileName = null, CompletionCallback callback = null)
+        public void SaveRecording(CompletionCallback<ScreenRecorderSaveRecordingResult> callback = null)
+        {
+            SaveRecording(fileName: null, callback: callback);
+        }
+
+        public void SaveRecording(string fileName, CompletionCallback<ScreenRecorderSaveRecordingResult> callback = null)
         {
             // Guard condition
             if (!EnsureInterfaceIsSet())
             {
-                callback?.Invoke(success: false, error: InterfaceError);
+                callback?.Invoke(result: null, error: InterfaceError);
                 return;
             }
 
@@ -254,7 +264,8 @@ namespace VoxelBusters.ScreenRecorderKit
                 filename: fileName,
                 callback: (success, error) =>
                 {
-                    CallbackDispatcher.InvokeOnMainThread(callback, success, error);
+                    //TODO
+                    //CallbackDispatcher.InvokeOnMainThread(callback, success, error);
                 });
         }
 

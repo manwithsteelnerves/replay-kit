@@ -12,17 +12,18 @@ namespace VoxelBusters.ScreenRecorderKit
 
         private     Camera      m_camera;
 
-        protected   float       m_timeSinceLastFrame;
-
         #endregion
 
         #region Static methods
 
-        internal static CameraGifRecorder Create(Camera camera)
+        public static CameraGifRecorder Create(Camera camera, GifRecorderSettings settings = null)
         {
             Assert.IsArgNotNull(camera, nameof(camera));
 
-            return camera.gameObject.AddComponentIfNotFound<CameraGifRecorder>();
+            var     instance    = camera.gameObject.AddComponentIfNotFound<CameraGifRecorder>();
+            instance.Settings   = settings;
+
+            return instance;
         }
 
         #endregion
@@ -52,32 +53,19 @@ namespace VoxelBusters.ScreenRecorderKit
             return m_camera.aspect;
         }
 
-        protected override void OnStateChange(ScreenRecorderState state)
-        {
-            base.OnStateChange(state);
-
-            if (state == ScreenRecorderState.Record)
-            {
-                // hack to capture frames since, camera was set to record mode
-                m_timeSinceLastFrame    = Settings.TimePerFrame - Time.unscaledDeltaTime;
-            }
-        }
-
         #endregion
 
         #region Unity callback methods
 
         private void OnRenderImage(RenderTexture source, RenderTexture destination)
 		{
-            // in record mode, we need to capture the frame
+            // In record mode, we need to capture the frame
 			if (State == ScreenRecorderState.Record)
 			{
-			    m_timeSinceLastFrame       += Time.unscaledDeltaTime;
-			    if (m_timeSinceLastFrame >= Settings.TimePerFrame)
+				// Copy current frame data and add it to cache
+			    UpdateFrameCaptureTimer(out bool canRecord);
+			    if (canRecord)
 			    {
-				    m_timeSinceLastFrame   -= Settings.TimePerFrame;
-
-				    // copy current frame data and add it to cache
 				    var     rt  = GetOrCreateFrame();
 				    Graphics.Blit(source, rt);
 				    AddFrame(rt);
