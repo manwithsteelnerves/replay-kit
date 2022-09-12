@@ -623,9 +623,12 @@ namespace VoxelBusters.ScreenRecorderKit
             }
         }
 
-        private void DestroyTexture(Texture obj)
+        protected void DestroyTexture(Texture obj)
         {
-            Destroy(obj);
+            if (obj)
+            {
+                Destroy(obj);
+            }
         }
 
         #endregion

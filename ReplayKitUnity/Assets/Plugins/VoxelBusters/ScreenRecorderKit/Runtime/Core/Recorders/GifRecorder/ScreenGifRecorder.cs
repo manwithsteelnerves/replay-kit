@@ -9,7 +9,9 @@ namespace VoxelBusters.ScreenRecorderKit
     {
         #region Fields
 
-        private    IEnumerator  m_recordCoroutine; 
+        private     RenderTexture   m_fullScreenRenderTexture;
+
+        private     IEnumerator     m_recordCoroutine; 
 
         #endregion
 
@@ -17,8 +19,9 @@ namespace VoxelBusters.ScreenRecorderKit
 
         public static ScreenGifRecorder Create(GifRecorderSettings settings = null)
         {
-            var     instance    = GameObjectUtility.CreateGameObjectWithComponent<ScreenGifRecorder>("ScreenGifRecorder");
-            instance.Settings   = settings;
+            var     instance            = FindObjectOfType<ScreenGifRecorder>() ?? GameObjectUtility.CreateGameObjectWithComponent<ScreenGifRecorder>("");
+            instance.gameObject.name    = "ScreenGifRecorder";
+            instance.Settings           = settings;
             DontDestroyOnLoad(instance.gameObject);
 
             return instance;
@@ -27,6 +30,27 @@ namespace VoxelBusters.ScreenRecorderKit
         #endregion
 
         #region Base class implementation
+
+        protected override void Init()
+        {
+            base.Init();
+
+            // Create render texture
+            m_fullScreenRenderTexture   = new RenderTexture(Screen.width, Screen.height, 0, RenderTextureFormat.ARGB32)
+            {
+                wrapMode    = TextureWrapMode.Clamp,
+                filterMode  = FilterMode.Bilinear,
+                anisoLevel  = 0,
+            }; 
+        }
+
+        protected override void OnDestroy()
+        {
+            base.OnDestroy();
+
+            // Release render texture
+            DestroyTexture(m_fullScreenRenderTexture);
+        }
 
         protected override void OnStateChange(ScreenRecorderState state)
         {
@@ -65,8 +89,10 @@ namespace VoxelBusters.ScreenRecorderKit
 			        UpdateFrameCaptureTimer(out bool canRecord);
 			        if (canRecord)
                     {
+                        ScreenCapture.CaptureScreenshotIntoRenderTexture(m_fullScreenRenderTexture);
+
                         var     newFrame    = GetOrCreateFrame();
-                        ScreenCapture.CaptureScreenshotIntoRenderTexture(newFrame);
+                        Graphics.Blit(m_fullScreenRenderTexture, newFrame);
                         AddFrame(newFrame);
                     }
                 }
