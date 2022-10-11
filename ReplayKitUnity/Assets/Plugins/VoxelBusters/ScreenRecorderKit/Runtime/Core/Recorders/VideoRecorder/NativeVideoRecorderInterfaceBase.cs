@@ -2,16 +2,13 @@
 using System;
 using VoxelBusters.CoreLibrary;
 using VoxelBusters.CoreLibrary.NativePlugins;
+using VoxelBusters.ScreenRecorderKit.VideoRecorderCore.Internal;
 
 namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore
 {
-    public abstract class NativeVideoRecorderInterfaceBase : MonoBehaviour, INativeVideoRecorderInterface
+    public abstract class NativeVideoRecorderInterfaceBase : INativeVideoRecorderInterface
     {
         #region Fields
-
-        private CompletionCallback m_initCallback;    
-
-        private CompletionCallback m_savePreviewCallback;
 
         #endregion
 
@@ -42,94 +39,24 @@ namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore
 
         #region INativeReportingKitInterface implementation
 
-        public VideoRecorderSettings Settings { get; internal set; }
-
-        public event OnPrepareRecorderStateChangeInternalDelegate OnPrepareRecorderStateChange;
-
-        public event OnRecordingStateChangeInternalDelegate OnRecordingStateChange;
-
-        public event OnPreviewStateChangeInternalDelegate OnPreviewStateChange;
-
-        public event OnScreenControlsActionChangeInternalDelegate OnScreenControlsActionChange;
-
-        public void Initialise(CompletionCallback callback)
-        {
-            m_initCallback  = callback;
-
-            InitialiseInternal();
-        }
-
-        protected abstract void InitialiseInternal();
-
-        public abstract bool IsSupported();
+        public abstract bool CanRecord();
 
         public abstract bool IsRecording();
 
-        public abstract bool IsPreviewAvailable();
+        public abstract bool IsRecordingAvailable();
 
-        public abstract bool IsCameraEnabled();
-
-        public abstract void SetMicrophoneStatus(bool enable);
-
-        public abstract void SetShowControls(bool show);
-
-        public abstract void PrepareRecording();
-
-        public abstract void StartRecording();
-
-        public abstract void StopRecording();
-
-        public abstract bool DiscardRecording();
-
-        public abstract bool OpenPreview();
-
-        public abstract string GetPreviewFilePath();
-
-        public void SavePreview(string filename, CompletionCallback callback)
-        {
-            // cache callback
-            m_savePreviewCallback   = callback;
-
-            SavePreviewInternal(filename);
-        }
-
-        protected abstract void SavePreviewInternal(string filename);
-
-        public abstract void SharePreview(string text = null, string subject = null);
-
-        #endregion
-
-        #region Event dispatch methods
-
-        protected void SendInitialiseCompleteCallback(bool success, Error error = null)
-        {
-            m_initCallback?.Invoke(success, error);
-        }
-
-        protected void SendPrepareRecordingStateChangeCallback(VideoRecorderPrepareRecorderState state, Error error = null)
-        {
-            OnPrepareRecorderStateChange?.Invoke(state, error);
-        }
-
-        protected void SendRecordingStateChangeCallback(VideoRecorderRecordingState state, Error error = null)
-        {
-            OnRecordingStateChange?.Invoke(state, error);
-        }
-
-        protected void SendPreviewStateChangeCallback(VideoRecorderPreviewState state, Error error = null)
-        {
-            OnPreviewStateChange?.Invoke(state, error);
-        }
-
-        protected void SendScreenControlsActionChangeCallback(VideoRecorderScreenControlsAction action, Error error = null)
-        {
-            OnScreenControlsActionChange?.Invoke(action, error);
-        }
-
-        protected void SendSavePreviewCompleteCallback(bool success, Error error = null)
-        {
-            m_savePreviewCallback?.Invoke(success, error);
-        }
+        public abstract void PrepareRecording(CompletionCallback callback);
+        public abstract void StartRecording(CompletionCallback callback);
+        public abstract void PauseRecording(CompletionCallback callback);
+        public abstract void ResumeRecording(CompletionCallback callback);
+        public abstract void StopRecording(CompletionCallback callback);
+        public abstract void DiscardRecording(CompletionCallback callback);
+        public abstract void OpenRecording(CompletionCallback callback);
+        public abstract void ShareRecording(string text, string subject, CompletionCallback callback);
+        public abstract void SaveRecording(string filename, CompletionCallback<ScreenRecorderSaveRecordingResult> callback);
+        public abstract void SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult> callback);
+        public abstract void SetRecordingStateChangeListener(IRecorderStateChangeListener listener);
+        public abstract void Flush();
 
         #endregion
     }

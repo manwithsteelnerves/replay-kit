@@ -11,6 +11,12 @@ namespace VoxelBusters.ScreenRecorderKit
         /// </summary>
         Started = 0,
 
+
+        /// <summary>
+        /// State when recording pauses
+        /// </summary>
+        Paused,
+
         /// <summary>
         /// State when recording ends
         /// </summary>

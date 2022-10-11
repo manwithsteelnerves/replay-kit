@@ -1,13 +1,18 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using VoxelBusters.CoreLibrary;
-using VoxelBusters.CoreLibrary.NativePlugins;
+﻿using VoxelBusters.CoreLibrary.NativePlugins;
 
 namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore
 {
+    using Internal;
+    using VoxelBusters.CoreLibrary;
+
     public class NullVideoRecorderInterface : NativeVideoRecorderInterfaceBase
     {
+        #region Private Fields
+
+        private static string kFeatureNotSupported = "Feature not supported";
+
+        #endregion
+
         #region Private static methods
 
         private static void LogNotSupported()
@@ -17,24 +22,18 @@ namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore
 
         #endregion
 
+        #region Constructors
+
+        public NullVideoRecorderInterface(VideoRecorderSettings settings, VideoRecorderRuntimeSettings runtimeSettings)
+        { }
+
+        #endregion
+
         #region Base class implementation
 
         protected override bool GetIsAvailableInternal() => false;
 
-        protected override void InitialiseInternal()
-		{
-            LogNotSupported();
-
-            SendInitialiseCompleteCallback(success: false, error: new Error("Replay kit is not supported."));
-        }
-
-        public override bool IsCameraEnabled()
-        {
-            LogNotSupported();
-            return false;
-        }
-
-        public override bool IsPreviewAvailable()
+        public override bool IsRecordingAvailable()
         {
             LogNotSupported();
             return false;
@@ -46,64 +45,78 @@ namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore
             return false;
         }
 
-        public override bool IsSupported()
+        public override bool CanRecord()
         {
             LogNotSupported();
             return false;
         }
 
-        public override void SetMicrophoneStatus(bool enable)
+        public override void PrepareRecording(CompletionCallback callback)
+        {
+            LogNotSupported();
+            callback?.Invoke(false, ScreenRecorderError.FeatureUnsupported(VideoRecorder.ErrorDomain, kFeatureNotSupported));
+        }
+
+        public override void StartRecording(CompletionCallback callback)
+        {
+            LogNotSupported();
+            callback?.Invoke(false, ScreenRecorderError.FeatureUnsupported(VideoRecorder.ErrorDomain, kFeatureNotSupported));
+        }
+
+        public override void PauseRecording(CompletionCallback callback)
+        {
+            LogNotSupported();
+            callback?.Invoke(false, ScreenRecorderError.FeatureUnsupported(VideoRecorder.ErrorDomain, kFeatureNotSupported));
+        }
+
+        public override void ResumeRecording(CompletionCallback callback)
+        {
+            LogNotSupported();
+            callback?.Invoke(false, ScreenRecorderError.FeatureUnsupported(VideoRecorder.ErrorDomain, kFeatureNotSupported));
+        }
+
+        public override void StopRecording(CompletionCallback callback)
+        {
+            LogNotSupported();
+            callback?.Invoke(false, ScreenRecorderError.FeatureUnsupported(VideoRecorder.ErrorDomain, kFeatureNotSupported));
+        }
+
+        public override void OpenRecording(CompletionCallback callback)
+        {
+            LogNotSupported();
+            callback?.Invoke(false, ScreenRecorderError.FeatureUnsupported(VideoRecorder.ErrorDomain, kFeatureNotSupported));
+        }
+
+        public override void DiscardRecording(CompletionCallback callback)
+        {
+            LogNotSupported();
+            callback?.Invoke(false, ScreenRecorderError.FeatureUnsupported(VideoRecorder.ErrorDomain, kFeatureNotSupported));
+        }
+
+
+        public override void SaveRecording(string filename, CompletionCallback<ScreenRecorderSaveRecordingResult> callback)
+        {
+            LogNotSupported();
+            callback?.Invoke(null, ScreenRecorderError.FeatureUnsupported(VideoRecorder.ErrorDomain, kFeatureNotSupported));
+        }
+
+        public override void ShareRecording(string text, string subject, CompletionCallback callback)
+        {
+            LogNotSupported();
+            callback?.Invoke(false, ScreenRecorderError.FeatureUnsupported(VideoRecorder.ErrorDomain, kFeatureNotSupported));
+        }
+
+        public override void SetRecordingStateChangeListener(IRecorderStateChangeListener listener)
         {
             LogNotSupported();
         }
 
-        public override void SetShowControls(bool show)
+        public override void SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult> callback)
         {
             LogNotSupported();
         }
 
-        public override void PrepareRecording()
-        {
-            LogNotSupported();
-            SendPrepareRecordingStateChangeCallback(VideoRecorderPrepareRecorderState.Failed, new Error("Not supported."));
-        }
-
-        public override void StartRecording()
-        {
-            LogNotSupported();
-            SendRecordingStateChangeCallback(VideoRecorderRecordingState.Failed, new Error("Not supported."));
-        }
-
-        public override void StopRecording()
-        {
-            LogNotSupported();
-        }
-
-        public override bool OpenPreview()
-        {
-            LogNotSupported();
-            return false;
-        }
-
-        public override bool DiscardRecording()
-        {
-            LogNotSupported();
-            return false;
-        }
-
-        public override string GetPreviewFilePath()
-        {
-            LogNotSupported();
-            return null;
-        }
-
-        protected override void SavePreviewInternal(string filename)
-        {
-            LogNotSupported();
-            SendSavePreviewCompleteCallback(success: false, error: new Error("Not supported."));
-        }
-
-        public override void SharePreview(string text = null, string subject = null)
+        public override void Flush()
         {
             LogNotSupported();
         }

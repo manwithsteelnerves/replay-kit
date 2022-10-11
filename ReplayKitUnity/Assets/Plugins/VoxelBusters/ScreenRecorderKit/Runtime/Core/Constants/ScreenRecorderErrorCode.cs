@@ -15,7 +15,7 @@ namespace VoxelBusters.ScreenRecorderKit
         public  const   int     kInitializationFailed   = 1;
 
         /// <summary> Error code indicating that system failed to prepare recorder. </summary>
-        public  const   int     kPrepareRecorderFailed  = 2;
+        public  const   int     kPrepareFailed          = 2;
         
         /// <summary> Error code indicating that system failed instantiate downloaded resources. </summary>
         public  const   int     kRecordFailed           = 3;
@@ -30,7 +30,7 @@ namespace VoxelBusters.ScreenRecorderKit
         public  const   int     kUserCancelled          = 6;
 
         /// <summary> Error code indicating that user cancelled the requested operation. </summary>
-        public  const   int     kPreviewNotFound        = 7;
+        public  const   int     kOpenFailed        = 7;
 
         /// <summary> Error code indicating that system doesn't have required permissions. </summary>
         public  const   int     kSaveFailed             = 8;
@@ -44,7 +44,12 @@ namespace VoxelBusters.ScreenRecorderKit
         /// <summary> Error code indicating that system doesn't have required permissions. </summary>
         public  const   int     kNotSupported           = 11;
 
-        /// <summary> Error code indicating that system doesn't have required permissions. </summary>
-        public  const   int     kNativeInterfaceError   = 12;
+        //Added for Android & iOS
+        public const int kApiUnavailable                = kNotSupported + 1;
+        public const int kRecordingInProgress           = kApiUnavailable + 1;
+        public const int kPermissionUnavailable         = kRecordingInProgress + 1;
+        public const int kActiveRecordingUnavailable    = kPermissionUnavailable + 1;
+        public const int kFeatureUnsupported            = kActiveRecordingUnavailable + 1;
+        public const int kShareServiceUnavailable       = kFeatureUnsupported + 1;
     }
 }

@@ -10,7 +10,7 @@ namespace VoxelBusters.ScreenRecorderKit.Editor.Build.Android
 	{
         #region Static fields
 
-        private static string s_androidLibraryRootPackageName = "com.voxelbusters.replaykit";
+        private static string s_androidLibraryRootPackageName = "com.voxelbusters.screenrecorderkit";
 
         #endregion
 

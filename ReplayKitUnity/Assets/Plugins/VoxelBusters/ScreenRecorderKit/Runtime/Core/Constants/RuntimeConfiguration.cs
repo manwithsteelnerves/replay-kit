@@ -20,9 +20,9 @@ namespace VoxelBusters.ScreenRecorderKit
         public static NativeFeatureRuntimeConfiguration VideoRecorder { get; private set; } = new NativeFeatureRuntimeConfiguration(
             packages: new NativeFeatureRuntimePackage[]
             {
-                new NativeFeatureRuntimePackage(platform: RuntimePlatform.IPhonePlayer, assembly: $"{kMainAssembly}.iOSModule",     ns: $"{kRootNamespaceVideoRecorder}.iOS",        nativeInterfaceType: "ReplayKitInterface"),
-                new NativeFeatureRuntimePackage(platform: RuntimePlatform.tvOS,         assembly: $"{kMainAssembly}.iOSModule",     ns: $"{kRootNamespaceVideoRecorder}.iOS",        nativeInterfaceType: "ReplayKitInterface"),
-                new NativeFeatureRuntimePackage(platform: RuntimePlatform.Android,      assembly: $"{kMainAssembly}.AndroidModule", ns: $"{kRootNamespaceVideoRecorder}.Android",    nativeInterfaceType: "ReplayKitInterface"),
+                new NativeFeatureRuntimePackage(platform: RuntimePlatform.IPhonePlayer, assembly: $"{kMainAssembly}.iOSModule",     ns: $"{kRootNamespaceVideoRecorder}.iOS",        nativeInterfaceType: "VideoRecorderInterface"),
+                new NativeFeatureRuntimePackage(platform: RuntimePlatform.tvOS,         assembly: $"{kMainAssembly}.iOSModule",     ns: $"{kRootNamespaceVideoRecorder}.iOS",        nativeInterfaceType: "VideoRecorderInterface"),
+                new NativeFeatureRuntimePackage(platform: RuntimePlatform.Android,      assembly: $"{kMainAssembly}.AndroidModule", ns: $"{kRootNamespaceVideoRecorder}.Android",    nativeInterfaceType: "VideoRecorderInterface"),
             },
             simulatorPackage: new NativeFeatureRuntimePackage(assembly: $"{kMainAssembly}.SimulatorModule", ns: $"{kRootNamespaceVideoRecorder}.Simulator", nativeInterfaceType: "VideoRecorderInterface"),
             fallbackPackage: new NativeFeatureRuntimePackage(assembly: kMainAssembly, ns: kRootNamespaceVideoRecorder, nativeInterfaceType: "NullVideoRecorderInterface"));

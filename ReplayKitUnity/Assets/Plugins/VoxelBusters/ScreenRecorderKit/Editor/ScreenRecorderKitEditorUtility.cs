@@ -18,7 +18,7 @@ namespace VoxelBusters.ScreenRecorderKit.Editor
 
 		private 	const   string      kSupportUrl			            = "https://discord.gg/jegTXvqPKQ";
 
-		private		const   string      kTutorialUrl		            = "https://assetstore.replaykit.voxelbusters.com";		
+		private		const   string      kTutorialUrl		            = "https://assetstore.screenrecorderkit.voxelbusters.com";		
 
 		private		const   string	    kSubscribePageUrl	            = "http://bit.ly/2ESQfAg";
 

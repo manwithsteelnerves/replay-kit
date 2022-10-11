@@ -1,24 +1,17 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System;
 using UnityEngine;
 using VoxelBusters.CoreLibrary;
+using VoxelBusters.CoreLibrary.NativePlugins;
 using VoxelBusters.ScreenRecorderKit.VideoRecorderCore;
+using VoxelBusters.ScreenRecorderKit.VideoRecorderCore.Internal;
 
 namespace VoxelBusters.ScreenRecorderKit
 {
-    public class VideoRecorder : MonoBehaviour, IScreenRecorder
+    public class VideoRecorder : MonoBehaviourZ, IScreenRecorder
     {
         #region Fields
 
         private     ScreenRecorderState     m_state;
-
-        private     CompletionCallback      m_prepareRecorderCallback;
-
-        private     CompletionCallback      m_startRecordingCallback;
-
-        private     CompletionCallback      m_stopRecordingCallback;
-
-        private     SuccessCallback<VideoRecorderRecordingAvailableResult>  m_recordingAvailableCallback;
 
         #endregion
 
@@ -30,45 +23,15 @@ namespace VoxelBusters.ScreenRecorderKit
         {
             get
             {
-                switch (Application.platform)
-                {
-                    case RuntimePlatform.Android:
-                    case RuntimePlatform.IPhonePlayer:
-                    case RuntimePlatform.tvOS:
-                        return "ReplayKit";
-
-                    default:
-                        return "VideoRecorder";
-                }
+                return "VideoRecorder";
             }
         }
-
-        private static Error InterfaceError { get; set; } = new Error(
-            domain: ErrorDomain,
-            code: ScreenRecorderErrorCode.kNativeInterfaceError,
-            description: "Native interface not found.");
-
-        private static Error UnsupportedFeatureError { get; set; } = new Error(
-            domain: ErrorDomain,
-            code: ScreenRecorderErrorCode.kNotSupported,
-            description: "Not supported.");
-
-        private static Error DiscardError { get; set; } = new Error(
-            domain: ErrorDomain,
-            code: ScreenRecorderErrorCode.kDiscardFailed,
-            description: "Could not find any recordings to discard.");
 
         #endregion
 
         #region Properties
 
         private INativeVideoRecorderInterface NativeInterface { get; set; }
-
-        public VideoRecorderSettings Settings { get; private set; }
-
-        public bool IsInitialised { get; private set; }
-
-        private VideoRecorderRuntimeSettings RuntimeSettings { get; set; }
 
         #endregion
 
@@ -90,9 +53,8 @@ namespace VoxelBusters.ScreenRecorderKit
             if (recorder == null)
             {
                 // create recorder object
-                recorder                    = new GameObject(Name).AddComponent<VideoRecorder>();
-                recorder.Settings           = settings ?? ScreenRecorderKitSettings.Instance.VideoRecorderSettings;
-                recorder.RuntimeSettings    = runtimeSettings ?? new VideoRecorderRuntimeSettings();
+                recorder                                    = new GameObject(Name).AddComponent<VideoRecorder>();
+                recorder.CreateNativeInterface(settings ?? ScreenRecorderKitSettings.Instance.VideoRecorderSettings, runtimeSettings ?? new VideoRecorderRuntimeSettings());
 
                 DontDestroyOnLoad(recorder.gameObject);
             }
@@ -113,409 +75,160 @@ namespace VoxelBusters.ScreenRecorderKit
 
         public bool CanRecord()
         {
-            if (!EnsureInterfaceIsSet()) return false;
-
-            return NativeInterface.IsSupported();
+            return NativeInterface != null && NativeInterface.CanRecord();
         }
 
-        public bool IsRecording() => !EnsureInterfaceIsSet() && NativeInterface.IsRecording();
+        public bool IsRecording() => NativeInterface != null && NativeInterface.IsRecording();
 
         public bool IsPausedOrRecording() => IsRecording() || (m_state == ScreenRecorderState.Pause);
 
         public void Prepare(CompletionCallback callback = null)
         {
-            // Guard condition
-            if (!EnsureInterfaceIsSet())
-            {
-                callback?.Invoke(success: false, error: InterfaceError);
-                return;
-            }
-            else if (IsRecording())
-            {
-                var     alreadyRecordingError   = new Error(
-                    domain: ErrorDomain,
-                    code: ScreenRecorderErrorCode.kPrepareRecorderFailed,
-                    description: "The recorder is busy.");
-                callback?.Invoke(success: false, error: alreadyRecordingError);
-                return;
-            }
-
-            // Cache values
-            m_prepareRecorderCallback   = callback;
-
-            // Initiate native request
-            if (!IsInitialised)
-            {
-                NativeInterface.Initialise((initSuccess, initError) =>
-                {
-                    if (initSuccess)
-                    {
-                        IsInitialised   = true;
-
-                        ApplyRuntimeSettings();
-                        NativeInterface.PrepareRecording();
-                    }
-                    else
-                    {
-                        CallbackDispatcher.InvokeOnMainThread(callback, success: false, error: initError);
-                    }
-                });
-            }
-            else
-            {
-                ApplyRuntimeSettings();
-                NativeInterface.PrepareRecording();
-            }
+            NativeInterface.PrepareRecording((success, error) => CallbackDispatcher.InvokeOnMainThread(callback, success, error));
         }
 
         public void StartRecording(CompletionCallback callback = null)
         {
-            // Guard condition
-            if (!EnsureInterfaceIsSet())
+            if (State == ScreenRecorderState.Pause)
             {
-                callback?.Invoke(success: false, error: InterfaceError);
-                return;
-            }
-
-            // Cache callback reference
-            m_startRecordingCallback    = callback;
-
-            // Start native request
-            if (IsPrepareRecorderPending())
-            {
-                Prepare(
-                    callback: (prepareSuccess, prepareError) =>
-                    {
-                        if (prepareSuccess)
-                        {
-                            NativeInterface.StartRecording();
-                        }
-                        else
-                        {
-                            callback?.Invoke(success: false, error: prepareError);
-                        }
-                    });
+                NativeInterface.ResumeRecording((success, error) => CallbackDispatcher.InvokeOnMainThread(callback, success, error));
             }
             else
             {
-                NativeInterface.StartRecording();
+                NativeInterface.StartRecording((success, error) => CallbackDispatcher.InvokeOnMainThread(callback, success, error));
             }
         }
 
-        void IScreenRecorder.PauseRecording(CompletionCallback callback)
+        public void PauseRecording(CompletionCallback callback)
         {
-            DebugLogger.LogWarning("[VideoRecoder] The requested feature is not supported.");
-
-            callback?.Invoke(success: false, error: UnsupportedFeatureError);
+            NativeInterface.PauseRecording((success, error) => CallbackDispatcher.InvokeOnMainThread(callback, success, error));
         }
 
         public void StopRecording(CompletionCallback callback = null)
         {
-            // Guard condition
-            if (!EnsureInterfaceIsSet())
-            {
-                callback?.Invoke(success: false, error: InterfaceError);
-                return;
-            }
-
-            // Cache callback reference
-            m_stopRecordingCallback = callback;
-
             // Send native request
-            NativeInterface.StopRecording();
+            NativeInterface.StopRecording((success, error) => CallbackDispatcher.InvokeOnMainThread(callback, success, error));
         }
 
-        void IScreenRecorder.StopRecording(bool flushMemory, CompletionCallback callback)
+        public void StopRecording(bool flushMemory, CompletionCallback callback = null)
         {
+            if(flushMemory)
+            {
+                FlushMemory();
+            }
+
             StopRecording(callback);
         }
 
         public void DiscardRecording(CompletionCallback callback = null)
         {
-            // Guard condition
-            if (!EnsureInterfaceIsSet())
-            {
-                callback?.Invoke(success: false, error: InterfaceError);
-                return;
-            }
-
-            // Check request status
-            bool    success = NativeInterface.DiscardRecording();
-            var     error   = success ? null : DiscardError;
-            callback?.Invoke(success: success, error: error);
+            NativeInterface.DiscardRecording((success, error) => CallbackDispatcher.InvokeOnMainThread(callback, success, error));
         }
 
         public void SaveRecording(CompletionCallback<ScreenRecorderSaveRecordingResult> callback = null)
         {
-            SaveRecording(fileName: null, callback: callback);
+            SaveRecording(null, callback);
         }
 
         public void SaveRecording(string fileName, CompletionCallback<ScreenRecorderSaveRecordingResult> callback = null)
         {
-            // Guard condition
-            if (!EnsureInterfaceIsSet())
-            {
-                callback?.Invoke(result: null, error: InterfaceError);
-                return;
-            }
-
             // Native call
-            NativeInterface.SavePreview(
+            NativeInterface.SaveRecording(
                 filename: fileName,
-                callback: (success, error) =>
-                {
-                    //TODO
-                    //CallbackDispatcher.InvokeOnMainThread(callback, success, error);
-                });
+                (result, error) => CallbackDispatcher.InvokeOnMainThread<ScreenRecorderSaveRecordingResult>(callback, result, error));
         }
 
-        void IScreenRecorder.SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult> callback)
+        public void SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult> callback)
         {
-            // Forward call
-            SetOnRecordingAvailable((result) => callback?.Invoke(result));
+            NativeInterface.SetOnRecordingAvailable((result) => callback?.Invoke(result));
         }
 
-        void IScreenRecorder.FlushMemory()
+        public void FlushMemory()
         {
-            DebugLogger.LogWarning("[VideoRecorder] The requested feature is not supported.");
+            NativeInterface.Flush();
         }
 
         #endregion
 
         #region Additional methods
 
-        public void SetOnRecordingAvailable(SuccessCallback<VideoRecorderRecordingAvailableResult> callback = null)
-        {
-            // Store reference
-            m_recordingAvailableCallback    = callback;
-        }
-        
-        public void SetMicrophoneStatus(bool value)
-        {
-            if (!EnsureInterfaceIsSet()) return;
-
-            NativeInterface.SetMicrophoneStatus(value);
-        }
-
         public bool IsRecordingAvailable()
         {
-            if (!EnsureInterfaceIsSet()) return false;
-
-            return NativeInterface.IsPreviewAvailable();
+            return NativeInterface.IsRecordingAvailable();
         }
 
-        public string GetRecordingFilePath()
+        public void OpenRecording(CompletionCallback callback = null)
         {
-            if (!EnsureInterfaceIsSet()) return null;
-
-            return NativeInterface.GetPreviewFilePath();
-        }
-
-        public bool OpenRecording()
-        {
-            if (!EnsureInterfaceIsSet()) return false;
-
-            return NativeInterface.OpenPreview();
+            NativeInterface.OpenRecording((success, error) => CallbackDispatcher.InvokeOnMainThread(callback, success, error));
         }
 
         public void ShareRecording(string text = null, string subject = null, CompletionCallback callback = null)
         {
-            // Guard case
-            if (!EnsureInterfaceIsSet())
-            {
-                callback?.Invoke(success: false, error: InterfaceError);
-                return;
-            }
-            else if (IsRecording())
-            {
-                var     alreadyRecordingError   = new Error(
-                    domain: ErrorDomain,
-                    code: ScreenRecorderErrorCode.kShareFailed,
-                    description: "The recorder is busy.");
-                callback?.Invoke(success: false, error: alreadyRecordingError);
-                return;
-            }
-            else if (!IsRecordingAvailable())
-            {
-                var     alreadyRecordingError   = new Error(
-                    domain: ErrorDomain,
-                    code: ScreenRecorderErrorCode.kShareFailed,
-                    description: "Could not find recordings.");
-                callback?.Invoke(success: false, error: alreadyRecordingError);
-                return;
-            }
-
-            NativeInterface.SharePreview(text, subject);
+            NativeInterface.ShareRecording(text, subject, (success, error) => CallbackDispatcher.InvokeOnMainThread(callback, success, error));
         }
 
         #endregion
 
-        #region UI methods
+        #region Base class methods
 
-        internal void SetShowControls(bool value)
+        protected override void Init()
         {
-            NativeInterface.SetShowControls(value);
+            base.Init();
+            CallbackDispatcher.Initialize();
         }
 
-        internal bool IsCameraEnabled()
+        protected virtual void OnDisable()
         {
-            return NativeInterface.IsCameraEnabled();
+            if (IsPausedOrRecording())
+            {
+                DiscardRecording();
+            }
+        }
+
+        protected virtual void OnDestroy()
+        {
+            if (IsPausedOrRecording())
+            {
+                DiscardRecording();
+            }
         }
 
         #endregion
 
         #region Private methods
 
-        private bool EnsureInterfaceIsSet()
+        private void CreateNativeInterface(VideoRecorderSettings settings, VideoRecorderRuntimeSettings runtimeSettings)
         {
             if (NativeInterface == null)
             {
+
                 // check whether we can create interface object
-                if (Settings == null)
+                if (settings == null)
                 {
-                    DebugLogger.LogWarning("[VideoRecorder] The requested operation could not be completed. And the reason is that ScreenRecoderKitSettings file is not found. Please configure the plugin in order to use the functionalities.");
-                    return false;
+                    throw new Exception("[VideoRecorder] The requested operation could not be completed. And the reason is that ScreenRecoderKitSettings file is not found. Please configure the plugin in order to use the functionalities.");
                 }
-                else if (!Settings.IsEnabled)
+                else if (!settings.IsEnabled)
                 {
-                    DebugLogger.LogWarning("[VideoRecorder] The requested operation could not be completed. And the reason is that the plugin is marked disabled. Please turn it ON in order to use the functionalities.");
-                    return false;
+                    throw new Exception("[VideoRecorder] The requested operation could not be completed. And the reason is that the plugin is marked disabled. Please turn it ON in order to use the functionalities.");
                 }
+
 
                 // create interface object
-                var     targetPackage   = RuntimeConfiguration.VideoRecorder.GetPackageForPlatform(Application.platform);
-                var     targetType      = ReflectionUtility.GetType(assemblyName: targetPackage.Assembly, typeName: targetPackage.NativeInterfaceType);
-                var     interfaceObj    = gameObject.AddComponent(targetType) as NativeVideoRecorderInterfaceBase;
-                interfaceObj.Settings   = Settings;
-                DontDestroyOnLoad(gameObject);
+                var targetPackage   = RuntimeConfiguration.VideoRecorder.GetPackageForPlatform(Application.platform);
+                var     targetType  = ReflectionUtility.GetType(assemblyName: targetPackage.Assembly, typeName: targetPackage.NativeInterfaceType);
 
-                // store reference
-                NativeInterface         = interfaceObj;
+                NativeInterface = NativeFeatureActivator.CreateInterface<INativeVideoRecorderInterface>(RuntimeConfiguration.VideoRecorder, settings.IsEnabled, settings, runtimeSettings);
 
-                // register for events
-                NativeInterface.OnPrepareRecorderStateChange    += HandleOnPrepareRecorderStateChange;
-                NativeInterface.OnRecordingStateChange          += HandleOnRecordingStateChange;
-                NativeInterface.OnPreviewStateChange            += HandleOnPreviewStateChange;
-			    NativeInterface.OnScreenControlsActionChange    += HandleOnScreenControlsActionChange;
-            }
-            return true;
-        }
-
-        private bool IsPrepareRecorderPending()
-        {
-            return (State == 0);
-        }
-
-        private void ApplyRuntimeSettings()
-        {
-            if (RuntimeSettings == null) return;
-
-            // Set specified properties
-            if (RuntimeSettings.EnableMicrophone != null)
-            {
-                SetMicrophoneStatus(value: RuntimeSettings.EnableMicrophone.Value);
-            }
-            if (RuntimeSettings.ShowControls != null)
-            {
-                SetShowControls(value: RuntimeSettings.ShowControls.Value);
+                NativeInterface.SetRecordingStateChangeListener(new NativeRecorderStateChangeListener()
+                {
+                    onPrepare   = () => m_state = ScreenRecorderState.Prepare,
+                    onRecord    = () => m_state = ScreenRecorderState.Record,
+                    onPause     = () => m_state = ScreenRecorderState.Pause,
+                    onStop      = () => m_state = ScreenRecorderState.Stop,
+                    onInvalid   = () => m_state = ScreenRecorderState.Invalid,
+                });
             }
         }
-
-        #endregion
-
-        #region Handle callback methods
-
-        private void SendPrepareRecorderCallback(bool success, Error error = null)
-        {
-            CallbackDispatcher.InvokeOnMainThread(m_prepareRecorderCallback, success, error);
-            m_prepareRecorderCallback       = null;
-        }
-
-        private void SendStartRecordingCallback(bool success, Error error = null)
-        {
-            CallbackDispatcher.InvokeOnMainThread(m_startRecordingCallback, success, error);
-            m_startRecordingCallback        = null;
-        }
-
-        private void SendStopRecordingCallback(bool success, Error error = null)
-        {
-            CallbackDispatcher.InvokeOnMainThread(m_stopRecordingCallback, success, error);
-            m_stopRecordingCallback         = null;
-        }
-
-        private void SendRecordingAvailableCallback(VideoRecorderRecordingAvailableResult result)
-        {
-            CallbackDispatcher.InvokeOnMainThread(m_recordingAvailableCallback, result);
-            m_recordingAvailableCallback    = null;
-        }
-
-        #endregion
-
-        #region Event callback methods
-
-        private void HandleOnPrepareRecorderStateChange(VideoRecorderPrepareRecorderState state, Error error)
-        {
-            if (state == VideoRecorderPrepareRecorderState.Finished)
-            {
-                SendPrepareRecorderCallback(success: true);
-            }
-            else if (state == VideoRecorderPrepareRecorderState.Failed)
-            {
-                SendPrepareRecorderCallback(success: false, error: error);
-            }
-        }
-
-        private void HandleOnRecordingStateChange(VideoRecorderRecordingState state, Error error)
-        {
-            if (VideoRecorderRecordingState.Started == state)
-            {
-                State               = ScreenRecorderState.Record;
-
-                SendStartRecordingCallback(success: true, error: null);
-            }
-            else if (VideoRecorderRecordingState.Stopped == state)
-            {
-                State               = ScreenRecorderState.Stop;
-
-                SendStopRecordingCallback(success: true, error: null);
-            }
-            else if (VideoRecorderRecordingState.Available == state)
-            {
-                var     result      = new VideoRecorderRecordingAvailableResult(path: GetRecordingFilePath());
-                SendRecordingAvailableCallback(result: result);
-            }
-            else if (VideoRecorderRecordingState.Failed == state)
-            {
-                State               = ScreenRecorderState.Stop;
-
-                var     stopError   = new Error(
-                    domain: ErrorDomain,
-                    code: ScreenRecorderErrorCode.kRecordFailed,
-                    description: "Failed while stopping video.");
-                SendStopRecordingCallback(success: false, error: stopError);
-            }
-        }
-
-        private void HandleOnPreviewStateChange(VideoRecorderPreviewState state, Error error)
-        { }
-
-        private void HandleOnScreenControlsActionChange(VideoRecorderScreenControlsAction action, Error error)
-		{
-            switch (action)
-			{
-				case VideoRecorderScreenControlsAction.Record:
-					StartRecording();
-					break;
-
-				case VideoRecorderScreenControlsAction.Stop:
-					StopRecording();
-					break;
-
-				default:
-					Debug.LogError("Not implemented");
-					break;
-			}
-		}
 
         #endregion
     }

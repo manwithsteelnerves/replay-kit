@@ -1,23 +1,7 @@
 fileFormatVersion: 2
-guid: d9a6f3a578b0f44429ab8110ef0bbaf7
-labels:
-- Android
-- Capture
-- Commentry
-- Corder
-- Everyplay
-- Gif
-- Ios
-- Record
-- Replay
-- Replaykit
-- Screen
-- Screenrecording
-- Social
-- Video
-timeCreated: 1531998293
-licenseType: Free
+guid: f256a7f61097d433db74be669cce570e
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0

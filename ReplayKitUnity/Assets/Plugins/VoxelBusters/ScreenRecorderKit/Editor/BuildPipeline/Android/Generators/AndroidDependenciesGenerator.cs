@@ -19,7 +19,7 @@ namespace VoxelBusters.ScreenRecorderKit.Editor.Build.Android
 		/// The name of your plugin.  This is used to create a settings file
 		/// which contains the dependencies specific to your plugin.
 		/// </summary>
-		private		const	string kDependencyName 		        = "ReplayKitDependencies.xml";
+		private		const	string kDependencyName 		        = "ScreenRecorderKitDependencies.xml";
 
         private		const	string kAndroidXLibsVersionString	= "1.3.0+";
 
@@ -27,10 +27,10 @@ namespace VoxelBusters.ScreenRecorderKit.Editor.Build.Android
 
 		#region Constructors
 
-        /// <summary>
-        /// Initializes static members of the <see cref="ReplayKitAndroidDependencies"/> class.
-        /// </summary>
-        static AndroidDependenciesGenerator()
+		/// <summary>
+		/// Initializes static members of the <see cref="AndroidDependenciesGenerator"/> class.
+		/// </summary>
+		static AndroidDependenciesGenerator()
 		{
 			EditorApplication.update -= Update;
 			EditorApplication.update += Update;
@@ -80,7 +80,7 @@ namespace VoxelBusters.ScreenRecorderKit.Editor.Build.Android
 			{
 				xmlWriter.WriteStartDocument();
 				{
-                    xmlWriter.WriteComment("DONT MODIFY HERE. AUTO GENERATED DEPENDENCIES FROM ReplayKit's AndroidDependenciesGenerator.cs.");
+                    xmlWriter.WriteComment("DONT MODIFY HERE. AUTO GENERATED DEPENDENCIES FROM ScreenRecorderKit's AndroidDependenciesGenerator.cs.");
 
 					xmlWriter.WriteStartElement("dependencies");
 					{

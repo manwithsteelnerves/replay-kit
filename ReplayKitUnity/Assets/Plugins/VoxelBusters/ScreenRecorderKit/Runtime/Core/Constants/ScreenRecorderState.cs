@@ -6,7 +6,9 @@ namespace VoxelBusters.ScreenRecorderKit
 {
     public enum ScreenRecorderState
     {
-        Prepare = 1,
+        Invalid = 0,
+
+        Prepare,
 
         Record,
 

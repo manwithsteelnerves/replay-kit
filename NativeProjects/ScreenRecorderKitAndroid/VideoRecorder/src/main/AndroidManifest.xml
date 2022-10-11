@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.voxelbusters.screenrecorderkit.videorecorder">
+    <application>
+        <provider android:name="com.voxelbusters.screenrecorderkit.videorecorder.extensions.FileProviderExtended" android:authorities="${applicationId}.screenrecorderkit.fileprovider" android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/screen_recorder_kit_file_paths" />
+        </provider>
+        <service android:name="com.voxelbusters.screenrecorderkit.videorecorder.internal.ScreenRecordingService" android:enabled="true" android:foregroundServiceType="mediaProjection" />
+    </application>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+</manifest>

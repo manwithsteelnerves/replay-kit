@@ -3,7 +3,8 @@
     "references": [
         "VoxelBusters.CoreLibrary",
         "VoxelBusters.CoreLibrary.NativePlugins",
-        "VoxelBusters.ScreenRecorderKit"
+        "VoxelBusters.ScreenRecorderKit",
+        "VoxelBusters.CoreLibrary.NativePlugins.AndroidModule"
     ],
     "includePlatforms": [
         "Android",

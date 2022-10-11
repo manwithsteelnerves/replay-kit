@@ -6,6 +6,6 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Plugins/VoxelBusters/ReplayKit/Examples/Scenes/ReplayKitDemo.unity
+    path: Assets/Plugins/VoxelBusters/ScreenRecorderKit/Examples/Scenes/ScreenRecorderDemo.unity
     guid: 0baf40b51f7f14da78c33398c41dfbfe
   m_configObjects: {}

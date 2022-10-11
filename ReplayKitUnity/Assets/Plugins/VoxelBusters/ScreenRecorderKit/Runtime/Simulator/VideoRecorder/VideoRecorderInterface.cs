@@ -4,15 +4,26 @@ using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore.Simulator
 {
+    using Internal;
 	public class VideoRecorderInterface : NativeVideoRecorderInterfaceBase
 	{
         #region Fields
 
-        private     bool    m_isRecording           = false;
+        private     ScreenRecorderState m_state     = ScreenRecorderState.Invalid;
 
         private     bool    m_isPreviewAvailable    = false;
 
         private     string  m_previewVideoFile      = "https://www.youtube.com/watch?v=aqz-KE-bpKQ";
+
+        private IRecorderStateChangeListener m_stateChangeListener;
+        private SuccessCallback<ScreenRecorderRecordingAvailableResult> m_availabilityListener;
+
+        #endregion
+
+        #region Constructors
+
+        public VideoRecorderInterface(VideoRecorderSettings settings, VideoRecorderRuntimeSettings runtimeSettings)
+        { }
 
         #endregion
 
@@ -20,108 +31,172 @@ namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore.Simulator
 
         protected override bool GetIsAvailableInternal() => true;
 
-        protected override void InitialiseInternal()
-		{
-            if (IsSupported())
-            {
-                SendInitialiseCompleteCallback(success: true);
-            }
-            else
-            {
-                SendInitialiseCompleteCallback(success: false, error: new Error("Replay kit API not available"));
-            }
-        }
-
-        public override bool IsCameraEnabled()
-        {
-            return false;
-        }
-
-        public override bool IsPreviewAvailable()
+        public override bool IsRecordingAvailable()
         {
             return m_isPreviewAvailable;
         }
 
         public override bool IsRecording()
         {
-            return m_isRecording;
+            return m_state == ScreenRecorderState.Record;
         }
 
-        public override bool IsSupported()
+        public override bool CanRecord()
         {
             return true;
         }
 
-        public override void SetMicrophoneStatus(bool enable)
-        { }
-
-        public override void SetShowControls(bool show)
+        public override void SetRecordingStateChangeListener(IRecorderStateChangeListener listener)
         {
-            DebugLogger.LogWarning("Not implemented on editor. Please check on device for the UI");
+            m_stateChangeListener = listener;
         }
 
-        public override void PrepareRecording()
+        public override void SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult> listener)
         {
-            Debug.Log("Preparing for recording...");
-            SendPrepareRecordingStateChangeCallback(VideoRecorderPrepareRecorderState.Started);
-            SendPrepareRecordingStateChangeCallback(VideoRecorderPrepareRecorderState.Finished);
+            m_availabilityListener = listener;
         }
 
-        public override void StartRecording()
+        public override void PrepareRecording(CompletionCallback callback)
         {
-            m_isRecording           = true;
-            SendRecordingStateChangeCallback(VideoRecorderRecordingState.Started);
+            if (m_state == ScreenRecorderState.Record)
+            {
+                callback?.Invoke(false, ScreenRecorderError.RecorderIsBusy(VideoRecorder.ErrorDomain));
+                return;
+            }
+
+            m_state = ScreenRecorderState.Prepare;
+            m_stateChangeListener?.OnPrepare();
+            callback?.Invoke(true, null);
         }
 
-        public override void StopRecording()
+        public override void StartRecording(CompletionCallback callback)
         {
-            m_isRecording           = false;
-            SendRecordingStateChangeCallback(VideoRecorderRecordingState.Stopped);
+
+            if (m_state == ScreenRecorderState.Record)
+            {
+                callback?.Invoke(false, ScreenRecorderError.RecorderIsBusy(VideoRecorder.ErrorDomain));
+                return;
+            }
+
+            if (m_state != ScreenRecorderState.Prepare)
+            {
+                PrepareRecording((success, error) =>
+                {
+                    if(success)
+                    {
+                        StartRecordingInternal(callback);
+                    }
+                    else
+                    {
+                        callback?.Invoke(false, error);
+                    }
+                });
+                return;
+            }
+            else
+            {
+                StartRecordingInternal(callback);
+            }
+        }
+
+        public override void PauseRecording(CompletionCallback callback)
+        {
+            if (m_state == ScreenRecorderState.Record)
+            {
+                callback?.Invoke(false, ScreenRecorderError.ActiveRecordingUnavailable(VideoRecorder.ErrorDomain));
+                return;
+            }
+
+            m_state = ScreenRecorderState.Pause;
+            m_stateChangeListener?.OnPause();
+            callback?.Invoke(true, null);
+        }
+
+        public override void ResumeRecording(CompletionCallback callback)
+        {
+            if (m_state != ScreenRecorderState.Record || m_state != ScreenRecorderState.Pause)
+            {
+                callback?.Invoke(false, ScreenRecorderError.ActiveRecordingUnavailable(VideoRecorder.ErrorDomain));
+                return;
+            }
+
+            m_state = ScreenRecorderState.Record;
+            m_stateChangeListener?.OnRecord();
+            callback?.Invoke(true, null);
+        }
+
+        public override void StopRecording(CompletionCallback callback)
+        {
+            if (m_state != ScreenRecorderState.Record || m_state != ScreenRecorderState.Pause)
+            {
+                callback?.Invoke(false, ScreenRecorderError.ActiveRecordingUnavailable(VideoRecorder.ErrorDomain));
+            }
+
             m_isPreviewAvailable    = true;
-            SendRecordingStateChangeCallback(VideoRecorderRecordingState.Available);
+
+            m_state = ScreenRecorderState.Stop;
+            m_stateChangeListener?.OnStop();
+            callback?.Invoke(true, null);
+            m_availabilityListener?.Invoke(new VideoRecorderRecordingAvailableResult(m_previewVideoFile));
         }
 
-        public override bool OpenPreview()
+        public override void OpenRecording(CompletionCallback callback)
         {
-#if UNITY_EDITOR
             if(m_isPreviewAvailable)
             {
                 Application.OpenURL(m_previewVideoFile);
-                return true;
+                callback?.Invoke(true, null);
             }
             else
-#endif
             {
-                return false;
+                callback?.Invoke(false, ScreenRecorderError.ActiveRecordingUnavailable(VideoRecorder.ErrorDomain));
             }
         }
 
-        public override bool DiscardRecording()
+        public override void DiscardRecording(CompletionCallback callback)
         {
+            if (m_state != ScreenRecorderState.Record || m_state != ScreenRecorderState.Pause)
+            {
+                callback?.Invoke(false, ScreenRecorderError.ActiveRecordingUnavailable(VideoRecorder.ErrorDomain));
+            }
+            m_state = ScreenRecorderState.Invalid;
             m_isPreviewAvailable    = false;
-            return true;
+            callback?.Invoke(true, null);
         }
 
-        public override string GetPreviewFilePath()
+        public override void ShareRecording(string text, string subject, CompletionCallback callback)
+        {
+            if(!m_isPreviewAvailable)
+            {
+                callback?.Invoke(false, ScreenRecorderError.ActiveRecordingUnavailable(VideoRecorder.ErrorDomain));
+                return;
+            }
+
+            callback?.Invoke(true, null);
+        }
+
+        public override void Flush()
+        {
+            m_stateChangeListener.OnInvalid();
+        }
+
+        public override void SaveRecording(string filename, CompletionCallback<ScreenRecorderSaveRecordingResult> callback)
         {
             if (!m_isPreviewAvailable)
             {
-                return null;
+                callback?.Invoke(new ScreenRecorderSaveRecordingResult(null), ScreenRecorderError.ActiveRecordingUnavailable(VideoRecorder.ErrorDomain));
+                return;
             }
-            else
-            {
-                return m_previewVideoFile;
-            }
+
+
+            callback?.Invoke(null, ScreenRecorderError.FeatureUnsupported(VideoRecorder.ErrorDomain));
         }
 
-        protected override void SavePreviewInternal(string filename)
+        private void StartRecordingInternal(CompletionCallback callback)
         {
-            SendSavePreviewCompleteCallback(true, null);
-        }
-
-        public override void SharePreview(string text = null, string subject = null)
-        {
-            SendPreviewStateChangeCallback(VideoRecorderPreviewState.Shared);
+            m_state = ScreenRecorderState.Record;
+            m_stateChangeListener?.OnRecord();
+            callback?.Invoke(true, null);
         }
 
         #endregion

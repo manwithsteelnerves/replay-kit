@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using VoxelBusters.CoreLibrary;
@@ -37,27 +37,6 @@ namespace VoxelBusters.ScreenRecorderKit
         public static string ErrorDomain { get; private set; } = "GifRecorder";
 
         public static string Name { get; private set; } = "GifRecorder";
-
-        private static Error PauseError { get; set; } = new Error(
-            domain: ErrorDomain,
-            code: ScreenRecorderErrorCode.kPauseFailed,
-            description: "Not recording.");
-
-        private static Error StopError { get; set; } = new Error(
-           domain: ErrorDomain,
-           code: ScreenRecorderErrorCode.kStopFailed,
-           description: "Could not find active recordings.");
-
-        private static Error DiscardError { get; set; } = new Error(
-            domain: ErrorDomain,
-            code: ScreenRecorderErrorCode.kDiscardFailed,
-            description: "Could not find active recordings.");
-
-        private static Error SaveError { get; set; } = new Error(
-            domain: ErrorDomain,
-            code: ScreenRecorderErrorCode.kSaveFailed,
-            description: "Could not find active recordings.");
-
 
         #endregion
 
@@ -166,11 +145,7 @@ namespace VoxelBusters.ScreenRecorderKit
             // Gaurd case
             if (IsRecording())
             {
-                var     alreadyRecordingError   = new Error(
-                    domain: ErrorDomain,
-                    code: ScreenRecorderErrorCode.kPrepareRecorderFailed,
-                    description: "The recorder is busy.");
-                callback?.Invoke(success: false, error: alreadyRecordingError);
+                callback?.Invoke(success: false, error: ScreenRecorderError.RecorderIsBusy(ErrorDomain));
                 return;
             }
 
@@ -214,7 +189,7 @@ namespace VoxelBusters.ScreenRecorderKit
             // Gaurd case
             if (!IsRecording())
             {
-                callback?.Invoke(success: false, error: PauseError);
+                callback?.Invoke(success: false, error: ScreenRecorderError.ActiveRecordingUnavailable(ErrorDomain));
                 return;
             }
 
@@ -246,7 +221,7 @@ namespace VoxelBusters.ScreenRecorderKit
             // Gaurd case
             if (!IsPausedOrRecording())
             {
-                callback?.Invoke(success: false, error: DiscardError);
+                callback?.Invoke(success: false, error: ScreenRecorderError.ActiveRecordingUnavailable(ErrorDomain));
                 return;
             }
 
@@ -267,7 +242,7 @@ namespace VoxelBusters.ScreenRecorderKit
             // Gaurd case
             if (LastPreview == null)
             {
-                callback?.Invoke(result: null, error: SaveError);
+                callback?.Invoke(result: null, error: ScreenRecorderError.ActiveRecordingUnavailable(ErrorDomain));
                 return;
             }
 
@@ -379,6 +354,22 @@ namespace VoxelBusters.ScreenRecorderKit
 			exportOp.Start();
         }
 
+        public void ShareRecording(string text = null, string subject = null, CompletionCallback callback = null)
+        {
+            if (callback != null)
+            {
+                callback(false, ScreenRecorderError.FeatureUnsupported(ErrorDomain));
+            }
+        }
+
+        public void OpenRecording(CompletionCallback callback = null)
+        {
+            if (callback != null)
+            {
+                callback(false, ScreenRecorderError.FeatureUnsupported(ErrorDomain));
+            }
+        }
+
         #endregion
 
         #region Behaviour methods
@@ -391,7 +382,7 @@ namespace VoxelBusters.ScreenRecorderKit
             // Check whether recorder is available
             if (State == ScreenRecorderState.Record)
             {
-                error   = new Error("Recorder is already recording.");
+                error = ScreenRecorderError.RecorderIsBusy(ErrorDomain);
                 return false;
             }
             return true;
@@ -434,7 +425,7 @@ namespace VoxelBusters.ScreenRecorderKit
             if (!IsPausedOrRecording())
             {
                 Debug.LogError($"[GifRecorder] The requested stop operation could not be completed as there is no active recording.");
-                callback?.Invoke(success: false, error: StopError);
+                callback?.Invoke(success: false, error: ScreenRecorderError.ActiveRecordingUnavailable(ErrorDomain, "No active recording available"));
                 return;
             }
 

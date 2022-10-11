@@ -2,53 +2,37 @@
 using System.Collections;
 using VoxelBusters.CoreLibrary.NativePlugins;
 using VoxelBusters.CoreLibrary;
+using VoxelBusters.ScreenRecorderKit.VideoRecorderCore.Internal;
 
 namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore
 {
     public interface INativeVideoRecorderInterface : INativeFeatureInterface
     {
-        #region Properties
-
-        VideoRecorderSettings Settings { get; }
-
-        #endregion
-
-        #region Events
-
-        event OnPrepareRecorderStateChangeInternalDelegate OnPrepareRecorderStateChange;
-
-        event OnRecordingStateChangeInternalDelegate OnRecordingStateChange;
-
-        event OnPreviewStateChangeInternalDelegate OnPreviewStateChange;
-
-        event OnScreenControlsActionChangeInternalDelegate OnScreenControlsActionChange;
-
-        #endregion
-
         #region Methods
 
-        // Init
-        void Initialise(CompletionCallback callback = null);
-
         // Query
-        bool IsSupported();
+        bool CanRecord();
         bool IsRecording();
-        bool IsPreviewAvailable();
-        bool IsCameraEnabled();
+        bool IsRecordingAvailable();
+
+        // Setup listeners
+        void SetRecordingStateChangeListener(IRecorderStateChangeListener listener);
+        void SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult> callback);
 
         // Actions
-        void SetMicrophoneStatus(bool enable);
-        void SetShowControls(bool show);
+        void PrepareRecording(CompletionCallback callback);
+        void StartRecording(CompletionCallback callback);
+        void PauseRecording(CompletionCallback callback);
+        void ResumeRecording(CompletionCallback callback);
+        void StopRecording(CompletionCallback callback);
+        void DiscardRecording(CompletionCallback callback);
 
-        void PrepareRecording();
-        void StartRecording();
-        void StopRecording();
-        bool DiscardRecording();
-
-        bool OpenPreview();
-        string GetPreviewFilePath();
-        void SavePreview(string filename, CompletionCallback callback);
-        void SharePreview(string text = null, string subject = null);
+        
+        // Utilities
+        void OpenRecording(CompletionCallback callback);
+        void SaveRecording(string filename, CompletionCallback<ScreenRecorderSaveRecordingResult> callback);
+        void ShareRecording(string text, string subject, CompletionCallback callback);
+        void Flush();
 
         #endregion
     }

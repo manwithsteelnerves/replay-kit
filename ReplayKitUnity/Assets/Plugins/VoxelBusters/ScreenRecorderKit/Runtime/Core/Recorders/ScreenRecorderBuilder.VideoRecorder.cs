@@ -34,6 +34,28 @@ namespace VoxelBusters.ScreenRecorderKit
             return new ScreenRecorderBuilder(instance);
         }
 
+        /// <summary>
+        /// Creates an instance of the video recorder.
+        /// </summary>
+        /// <param name="runtimeSettings">Runtime configurable properties.</param>
+        public static ScreenRecorderBuilder CreateVideoRecorder(VideoRecorderRuntimeSettings runtimeSettings = null)
+        {
+            var instance = VideoRecorder.Create(
+                runtimeSettings: runtimeSettings);
+            return new ScreenRecorderBuilder(instance);
+        }
+
+        /// <summary>
+        /// Creates an instance of the video recorder.
+        /// </summary>
+        /// <param name="runtimeSettingsOptions">Runtime configurable properties.</param>
+        public static ScreenRecorderBuilder CreateVideoRecorder(params VideoRecorderRuntimeSettingsOption[] runtimeSettingsOptions)
+        {
+            var instance = VideoRecorder.Create(
+                runtimeSettings: runtimeSettingsOptions);
+            return new ScreenRecorderBuilder(instance);
+        }
+
         #endregion
     }
 }
