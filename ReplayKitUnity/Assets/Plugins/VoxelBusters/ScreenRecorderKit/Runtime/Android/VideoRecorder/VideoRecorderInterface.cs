@@ -16,8 +16,6 @@ namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore.Android
         private bool                            m_allowControllingAudio;
 
         private Dictionary<AudioSource, float> collection = new Dictionary<AudioSource, float>();
-
-        private NativeVideoRecorderSettings    m_nativeSettings;
         
         #endregion
 
@@ -28,29 +26,14 @@ namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore.Android
             try
             {
                 m_allowControllingAudio = settings.AndroidProperties.AllowControllingAudio;
-
-                m_nativeSettings = CreateNativeSettings(settings, runtimeSettings);
                 var classObj = new AndroidJavaClass(Native.Class.NAME);
-                Plugin = classObj.CallStatic<AndroidJavaObject>("getInstance", NativeUnityPluginUtility.GetContext().NativeObject, m_nativeSettings.NativeObject);
+                Plugin = classObj.CallStatic<AndroidJavaObject>("getInstance", NativeUnityPluginUtility.GetContext().NativeObject, new NativeVideoRecorderSettings(settings, runtimeSettings).NativeObject);
             } catch(Exception e)
             {
                 Debug.LogError("VideoRecorderInterface Exception Message : " + e.Message);
                 Debug.LogError("VideoRecorderInterface Exception : " + e.StackTrace);
             }
 
-        }
-
-        private NativeVideoRecorderSettings CreateNativeSettings(VideoRecorderSettings settings, VideoRecorderRuntimeSettings runtimeSettings)
-        {
-            NativeVideoRecorderSettings nativeSettings = new NativeVideoRecorderSettings()
-            {
-                EnableMicrophone = runtimeSettings.EnableMicrophone ?? false,
-                CustomBitrateFactor = settings.AndroidProperties.CustomBitrateSetting.AllowCustomBitrates ? settings.AndroidProperties.CustomBitrateSetting.BitrateFactor : -1,
-                PrioritiseAppAudioWhenUsingMicrophone = settings.AndroidProperties.PrioritiseAppAudioWhenUsingMicrophone,
-                VideoQuality = (int)GetNativeVideoQualityType(settings.AndroidProperties.VideoQuality)
-            };
-
-            return nativeSettings;
         }
 
         #endregion
@@ -248,45 +231,7 @@ namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore.Android
             collection.Clear();
         }
 
-        private NativeVideoQualityType GetNativeVideoQualityType(VideoRecorderQuality videoQuality)
-        {
-            switch(videoQuality)
-            {
-                case VideoRecorderQuality.QUALITY_MATCH_SCREEN_SIZE:
-                    return NativeVideoQualityType.QUALITY_MATCH_SCREEN_SIZE;
-
-                case VideoRecorderQuality.QUALITY_1080P:
-                    return NativeVideoQualityType.QUALITY_1080P;
-
-                case VideoRecorderQuality.QUALITY_720P:
-                    return NativeVideoQualityType.QUALITY_720P;
-
-                case VideoRecorderQuality.QUALITY_480P:
-                    return NativeVideoQualityType.QUALITY_480P;
-
-                default:
-                    throw new System.Exception("Not implemented on native : " + videoQuality);
-
-            }
-        }
-
         #endregion
-
-        /*void OnApplicationPause(bool pauseStatus)
-        {
-            if (pauseStatus && IsRecording())
-            {
-                CompletionCallback callback = (success, error) =>
-                {
-                    if(!success)
-                    {
-                        Plugin.Call(Native.Methods.STOP_RECORDING, new NativeActionCompleteListener(null));
-                    }
-                };
-
-                Plugin.Call(Native.Methods.PAUSE_RECORDING, new NativeActionCompleteListener(callback));
-            }
-        }*/
     }
 }
 #endif

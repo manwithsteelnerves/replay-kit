@@ -8,17 +8,17 @@ namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore.Android
 
             switch (nativeErrorCode)
             {
-                case NativeError.UNKNOWN:
+                case NativeErrorCode.UNKNOWN:
                     return ScreenRecorderErrorCode.kUnknown;
-                case NativeError.API_UNAVAILABLE:
+                case NativeErrorCode.API_UNAVAILABLE:
                     return ScreenRecorderErrorCode.kApiUnavailable;
-                case NativeError.RECORDING_IN_PROGRESS:
+                case NativeErrorCode.RECORDING_IN_PROGRESS:
                     return ScreenRecorderErrorCode.kRecordingInProgress;
-                case NativeError.PERMISSION_UNAVAILABLE:
+                case NativeErrorCode.PERMISSION_UNAVAILABLE:
                     return ScreenRecorderErrorCode.kPermissionUnavailable;
-                case NativeError.RECORDING_UNAVAILABLE:
+                case NativeErrorCode.ACTIVE_RECORDING_UNAVAILABLE:
                     return ScreenRecorderErrorCode.kActiveRecordingUnavailable;
-                case NativeError.FEATURE_UNAVAILABLE:
+                case NativeErrorCode.FEATURE_UNAVAILABLE:
                     return ScreenRecorderErrorCode.kFeatureUnsupported;
                 default:
                     return ScreenRecorderErrorCode.kUnknown;

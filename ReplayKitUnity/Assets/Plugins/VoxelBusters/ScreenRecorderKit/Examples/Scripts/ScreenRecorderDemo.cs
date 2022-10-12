@@ -23,8 +23,8 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
         {
             //Dispose if any recorder instance created earlier
             Cleanup();
-
-            ScreenRecorderBuilder builder = ScreenRecorderBuilder.CreateVideoRecorder(runtimeSettings: null);
+            VideoRecorderRuntimeSettings settings = new VideoRecorderRuntimeSettings(enableMicrophone: true);
+            ScreenRecorderBuilder builder = ScreenRecorderBuilder.CreateVideoRecorder(settings);
             m_recorder = builder.Build();
 
             //Register for recording path
@@ -113,7 +113,7 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
                     m_recorder.StopRecording();
                 }
 
-                m_recorder.FlushMemory();
+                m_recorder.Flush();
             }
 
             m_recorder = null;
@@ -130,7 +130,7 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
 
         public void PrepareRecording()
         {
-            m_recorder.Prepare(callback: (success, error) =>
+            m_recorder.PrepareRecording(callback: (success, error) =>
             {
                 if (success)
                 {
@@ -230,6 +230,11 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
                     SetStatus($"Discard recording failed [{error}]");
                 }
             });
+        }
+
+        public void Flush()
+        {
+            m_recorder.Flush();
         }
 
         #endregion

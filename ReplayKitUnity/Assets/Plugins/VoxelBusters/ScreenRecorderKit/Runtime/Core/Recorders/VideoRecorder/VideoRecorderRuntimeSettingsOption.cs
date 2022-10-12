@@ -31,9 +31,9 @@ namespace VoxelBusters.ScreenRecorderKit
             optionType: RuntimeSettingsOptionType.EnableMicrophone,
             boolValue: enabled);
 
-        public VideoRecorderRuntimeSettingsOption Controls(bool show) => new VideoRecorderRuntimeSettingsOption(
+        /*public VideoRecorderRuntimeSettingsOption Controls(bool show) => new VideoRecorderRuntimeSettingsOption(
             optionType: RuntimeSettingsOptionType.ShowControls,
-            boolValue: show);
+            boolValue: show);*/
 
         #endregion
 
@@ -43,7 +43,7 @@ namespace VoxelBusters.ScreenRecorderKit
         {
             EnableMicrophone = 1,
 
-            ShowControls,
+            //ShowControls,
         }
 
         #endregion

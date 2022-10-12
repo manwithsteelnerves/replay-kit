@@ -82,7 +82,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         public bool IsPausedOrRecording() => IsRecording() || (m_state == ScreenRecorderState.Pause);
 
-        public void Prepare(CompletionCallback callback = null)
+        public void PrepareRecording(CompletionCallback callback = null)
         {
             NativeInterface.PrepareRecording((success, error) => CallbackDispatcher.InvokeOnMainThread(callback, success, error));
         }
@@ -114,7 +114,7 @@ namespace VoxelBusters.ScreenRecorderKit
         {
             if(flushMemory)
             {
-                FlushMemory();
+                Flush();
             }
 
             StopRecording(callback);
@@ -143,7 +143,7 @@ namespace VoxelBusters.ScreenRecorderKit
             NativeInterface.SetOnRecordingAvailable((result) => callback?.Invoke(result));
         }
 
-        public void FlushMemory()
+        public void Flush()
         {
             NativeInterface.Flush();
         }

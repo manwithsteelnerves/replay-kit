@@ -138,7 +138,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         public bool IsPausedOrRecording() => (State == ScreenRecorderState.Pause) || (State == ScreenRecorderState.Record);
 
-        public void Prepare(CompletionCallback callback = null)
+        public void PrepareRecording(CompletionCallback callback = null)
         {
             EnsureInitialized();
 
@@ -160,7 +160,6 @@ namespace VoxelBusters.ScreenRecorderKit
             // So we are mimicking this behaviour
             SetStateInternal(newState: ScreenRecorderState.Prepare);
             callback?.Invoke(success: true, error: null);
-            SetStateInternal(newState: ScreenRecorderState.Stop);
         }
 
         public void StartRecording(CompletionCallback callback = null)
@@ -265,7 +264,7 @@ namespace VoxelBusters.ScreenRecorderKit
             SetOnRecordingAvailable((result) => callback?.Invoke(result));
         }
 
-        public void FlushMemory()
+        public void Flush()
         {
             // Gaurd case
             if (IsPausedOrRecording())
@@ -438,7 +437,7 @@ namespace VoxelBusters.ScreenRecorderKit
                 RecycleFrames();
                 if (flushMemory)
                 {
-                    FlushMemory();
+                    Flush();
                 }
 
                 // Send callback data
@@ -542,7 +541,7 @@ namespace VoxelBusters.ScreenRecorderKit
             // Reset cache
             if (m_frames != null)
             {
-                FlushMemory();
+                Flush();
             }
         }
 

@@ -23,7 +23,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         bool IsPausedOrRecording();
 
-        void Prepare(CompletionCallback callback = null);
+        void PrepareRecording(CompletionCallback callback = null);
 
         void StartRecording(CompletionCallback callback = null);
 
@@ -40,7 +40,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         void SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult> callback = null);
 
-        void FlushMemory();
+        void Flush();
 
         //void OpenRecording(CompletionCallback callback = null);
         //void ShareRecording(string text = null, string subject = null, CompletionCallback callback = null);
