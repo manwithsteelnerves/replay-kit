@@ -11,21 +11,13 @@ namespace VoxelBusters.ScreenRecorderKit
         #region Fields
 
         private     ObjectPool<RenderTexture>   m_renderTexturePool;
-
         private     List<RenderTexture>         m_frames;
-
         private     ScreenRecorderState         m_state;
 
         private     GifRecorderSettings         m_customSettings;
-
         private     GifRecorderSettings         m_settings;
-
         private     int                         m_width;
-
         private     int                         m_height;
-
-        private     float                       m_timePerFrame;
-
         private     float                       m_timeSinceLastFrame;
 
         private     SuccessCallback<GifRecordingAvailableResult>    m_recordingAvailableCallback;
@@ -89,6 +81,43 @@ namespace VoxelBusters.ScreenRecorderKit
         internal static event EventCallback<GifRecorderPreviewStateChangeResult> OnPreviewStateChange;
 
         internal static event EventCallback<ScreenRecorderSavePreviewStateChangeResult> OnSavePreviewStateChange;
+
+        #endregion
+
+        #region Static methods
+
+        public static void ShareRecording(string text = null, string subject = null,
+            CompletionCallback callback = null)
+        {
+            callback?.Invoke(false, ScreenRecorderError.FeatureUnsupported(ErrorDomain));
+        }
+
+        public static void OpenRecording(GifTexture source, CompletionCallback callback = null)
+        {
+            // Gaurd case
+            if (source == null)
+            {
+                callback?.Invoke(false, new Error(ErrorDomain, ScreenRecorderErrorCode.kUnknown, "Source is null."));
+                return;
+            }
+
+            // Create renderer object
+            var     renderer    = GifTextureRenderer.CreateFullScreenRenderer(closeButtonAction: (reference) =>
+            {
+                // Send completion information
+                callback?.Invoke(true, null);
+
+                // Destroy object
+                reference.gameObject.SetActive(false);
+                DestroyImmediate(reference.gameObject);
+            });
+            renderer.Texture    = source;
+        }
+
+        private static string GenerateFileName()
+        {
+            return $"Gif{System.DateTime.Now.ToString("yyyyMMddHHmmssffff")}";
+        }
 
         #endregion
 
@@ -258,6 +287,11 @@ namespace VoxelBusters.ScreenRecorderKit
                 });
         }
 
+        void IScreenRecorder.OpenRecording(CompletionCallback callback)
+        {
+            OpenRecording(LastPreview, callback);
+        }
+
         void IScreenRecorder.SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult> callback)
         {
             // Forward call
@@ -292,11 +326,8 @@ namespace VoxelBusters.ScreenRecorderKit
             m_recordingAvailableCallback    = callback;
         }
 
-        #endregion
-
-        #region Public methods
-
-        public void SaveRecording(GifTexture texture, string fileName = null, CompletionCallback<ScreenRecorderSaveRecordingResult> callback = null)
+        public void SaveRecording(GifTexture texture, string fileName = null,
+            CompletionCallback<ScreenRecorderSaveRecordingResult> callback = null)
         {
             // Check whether filename is provided
             if (string.IsNullOrEmpty(fileName))
@@ -353,22 +384,6 @@ namespace VoxelBusters.ScreenRecorderKit
 			exportOp.Start();
         }
 
-        public void ShareRecording(string text = null, string subject = null, CompletionCallback callback = null)
-        {
-            if (callback != null)
-            {
-                callback(false, ScreenRecorderError.FeatureUnsupported(ErrorDomain));
-            }
-        }
-
-        public void OpenRecording(CompletionCallback callback = null)
-        {
-            if (callback != null)
-            {
-                callback(false, ScreenRecorderError.FeatureUnsupported(ErrorDomain));
-            }
-        }
-
         #endregion
 
         #region Behaviour methods
@@ -389,7 +404,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         protected virtual bool IsVirtualRecorder() => false;
 
-        protected virtual float AspectRatio()
+        protected virtual float GetAspectRatio()
         {
             return ((float)Screen.width / Screen.height);
         }
@@ -410,9 +425,9 @@ namespace VoxelBusters.ScreenRecorderKit
 
             // Update ticker value
 			m_timeSinceLastFrame       += Time.unscaledDeltaTime;
-            if (m_timeSinceLastFrame >= m_timePerFrame)
+            if (m_timeSinceLastFrame >= m_settings.TimePerFrame)
 			{
-				m_timeSinceLastFrame   -= m_timePerFrame;
+				m_timeSinceLastFrame   -= m_settings.TimePerFrame;
                 canRecord               = true;
             }
         }
@@ -500,11 +515,6 @@ namespace VoxelBusters.ScreenRecorderKit
 
         private GifRecorder GetReference() => IsVirtualRecorder() ? null : this;
 
-        private string GenerateFileName()
-        {
-            return $"Gif{System.DateTime.Now.ToString("yyyyMMddHHmmssffff")}";
-        }
-
         private void SendPreviewStateChangeResult(GifRecorderPreviewStateChangeResult result, Error error = null)
         {
             CallbackDispatcher.InvokeOnMainThread(OnPreviewStateChange, result, error);
@@ -532,16 +542,25 @@ namespace VoxelBusters.ScreenRecorderKit
         private void SetDirty()
         {
             // Update settings properties
-            float   aspectRatio = AspectRatio();
+            float   aspectRatio = GetAspectRatio();
             m_settings          = m_customSettings ?? ScreenRecorderKitSettings.Instance.GifRecorderSettings;
             m_width             = m_settings.Width;
             m_height            = m_settings.AutoAspect ? Mathf.RoundToInt(m_width / aspectRatio) : m_settings.Height;
-            m_timePerFrame      = m_settings.TimePerFrame;
 
+            // Update service settings
+            var     giphySettings   = m_settings.GiphyService;
+            GiphyService.Init(
+                apiKey: Debug.isDebugBuild ? giphySettings.DebugApiKey : giphySettings.ApiKey,
+                username: giphySettings.Username);
+ 
             // Reset cache
             if (m_frames != null)
             {
                 Flush();
+                if (m_frames.Capacity < m_settings.MaxFrameCount)
+                {
+                    m_frames.Capacity   = m_settings.MaxFrameCount;
+                }
             }
         }
 
@@ -566,7 +585,7 @@ namespace VoxelBusters.ScreenRecorderKit
             if (state == ScreenRecorderState.Record)
             {
                 // hack to capture frames since, camera was set to record mode
-                m_timeSinceLastFrame    = m_timePerFrame - Time.unscaledDeltaTime;
+                m_timeSinceLastFrame    = m_settings.TimePerFrame - Time.unscaledDeltaTime;
             }
         }
 

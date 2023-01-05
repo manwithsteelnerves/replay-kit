@@ -12,7 +12,6 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
 
         [SerializeField]
         private     Text                m_statusText    = null;
-
         private     IScreenRecorder     m_recorder;
 
         #endregion
@@ -181,25 +180,17 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
 
         public void OpenRecording()
         {
-            if (m_recorder is VideoRecorder)
+            m_recorder.OpenRecording((success, error) =>
             {
-                VideoRecorder recorder = m_recorder as VideoRecorder;
-                recorder.OpenRecording((success, error) =>
+                if (success)
                 {
-                    if (success)
-                    {
-                        SetStatus($"Open recording successful");
-                    }
-                    else
-                    {
-                        SetStatus($"Open recording failed with error [{error}]");
-                    }
-                });
-            }
-            else
-            {
-                SetStatus("GifRecorder currently doesn't support open recording");
-            }
+                    SetStatus($"Open recording successful");
+                }
+                else
+                {
+                    SetStatus($"Open recording failed with error [{error}]");
+                }
+            });
         }
 
         public void SaveRecording()

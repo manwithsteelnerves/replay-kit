@@ -11,7 +11,6 @@ namespace VoxelBusters.ScreenRecorderKit
         #region Static fields
 
         private     static      ScreenRecorderKitSettings   s_sharedInstance;
-
         private     static      UnityPackageDefinition      s_package;
 
         #endregion
@@ -20,7 +19,6 @@ namespace VoxelBusters.ScreenRecorderKit
 
         [SerializeField]
         private     VideoRecorderSettings       m_videoRecorderSettings         = new VideoRecorderSettings();
-
         [SerializeField]
         private     GifRecorderSettings         m_gifRecorderSettings           = new GifRecorderSettings();
 

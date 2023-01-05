@@ -97,6 +97,7 @@ namespace VoxelBusters.ScreenRecorderKit
                     hideFlags       = HideFlags.HideAndDontSave,
                 };
                 newTexture.SetPixels32(RawFrames[iter].Data);
+                newTexture.Apply();
 
                 // Add to array
                 frameTextures[iter] = newTexture;

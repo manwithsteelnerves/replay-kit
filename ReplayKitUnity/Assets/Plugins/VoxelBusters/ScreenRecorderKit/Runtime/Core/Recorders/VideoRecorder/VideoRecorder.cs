@@ -19,13 +19,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         public static string ErrorDomain { get; private set; } = "VideoRecorder";
 
-        public static string Name
-        {
-            get
-            {
-                return "VideoRecorder";
-            }
-        }
+        public static string Name => "VideoRecorder";
 
         #endregion
 

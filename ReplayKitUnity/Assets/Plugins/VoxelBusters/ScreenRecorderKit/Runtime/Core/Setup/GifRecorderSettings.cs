@@ -13,28 +13,21 @@ namespace VoxelBusters.ScreenRecorderKit
 		#region Fields
 
         [SerializeField, Min(8)]
-		private		int				m_width;
-
+		private		int						m_width;
 		[SerializeField, Min(8)]
-		private		int				m_height;
-
+		private		int						m_height;
 		[SerializeField]
-		private		bool			m_autoAspect;
-
+		private		bool					m_autoAspect;
 		[SerializeField, Range(1, 30)]
-		private		int				m_framePerSecond;
-
+		private		int						m_framePerSecond;
 		[SerializeField, Min(-1)]
-		private		int				m_repeat;
-
+		private		int						m_repeat;
 		[SerializeField, Range(1, 100)]
-		private		int				m_quality;
-
+		private		int						m_quality;
 		[SerializeField, Min(0.1f)]
-		private		float			m_bufferSize;
-
+		private		float					m_bufferSize;
 		[SerializeField]
-		private		ThreadPriority	m_threadPriority;
+		private		ThreadPriority			m_threadPriority;
 
         #endregion
 
@@ -82,9 +75,9 @@ namespace VoxelBusters.ScreenRecorderKit
 			private set => m_bufferSize	= value;
 		}
 
-		public int MaxFrameCount { get; private set; }
+		public int MaxFrameCount => Mathf.RoundToInt(FramePerSecond * BufferSize);
 
-		public float TimePerFrame { get; private set; }
+		public float TimePerFrame => 1f / FramePerSecond;
 
 		public ThreadPriority ThreadPriority
 		{
@@ -104,20 +97,16 @@ namespace VoxelBusters.ScreenRecorderKit
 			: base(name: "Gif Recorder Settings", isEnabled: isEnabled)
 		{
 			// Set properties
-			Width			= width;
-			Height			= height;
-			AutoAspect		= autoAspect;
-			FramePerSecond	= fps;
-			Repeat			= repeat;
-			Quality			= quality;
-			BufferSize		= bufferSize;
-			ThreadPriority	= threadPriority;
-
-			// Derived properties
-			MaxFrameCount	= Mathf.RoundToInt(FramePerSecond * BufferSize);
-			TimePerFrame	= 1f / FramePerSecond;
+			Width					= width;
+			Height					= height;
+			AutoAspect				= autoAspect;
+			FramePerSecond			= fps;
+			Repeat					= repeat;
+			Quality					= quality;
+			BufferSize				= bufferSize;
+			ThreadPriority			= threadPriority;
 		}
 
-        #endregion
+		#endregion
     }
 }
