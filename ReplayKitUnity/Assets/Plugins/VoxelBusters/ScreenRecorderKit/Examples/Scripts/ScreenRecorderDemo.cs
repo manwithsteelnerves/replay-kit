@@ -12,7 +12,6 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
 
         [SerializeField]
         private     Text                m_statusText    = null;
-
         private     IScreenRecorder     m_recorder;
 
         #endregion

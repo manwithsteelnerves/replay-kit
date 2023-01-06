@@ -7,116 +7,78 @@ using ThreadPriority = System.Threading.ThreadPriority;
 
 namespace VoxelBusters.ScreenRecorderKit
 {
-	[IncludeInDocs]
-	[System.Serializable]
+    [System.Serializable]
     public class GifRecorderSettings : SettingsPropertyGroup
     {
 		#region Fields
 
         [SerializeField, Min(8)]
-		private		int				m_width;
-
+		private		int						m_width;
 		[SerializeField, Min(8)]
-		private		int				m_height;
-
+		private		int						m_height;
 		[SerializeField]
-		private		bool			m_autoAspect;
-
+		private		bool					m_autoAspect;
 		[SerializeField, Range(1, 30)]
-		private		int				m_framePerSecond;
-
+		private		int						m_framePerSecond;
 		[SerializeField, Min(-1)]
-		private		int				m_repeat;
-
+		private		int						m_repeat;
 		[SerializeField, Range(1, 100)]
-		private		int				m_quality;
-
+		private		int						m_quality;
 		[SerializeField, Min(0.1f)]
-		private		float			m_bufferSize;
-
+		private		float					m_bufferSize;
 		[SerializeField]
-		private		ThreadPriority	m_threadPriority;
+		private		ThreadPriority			m_threadPriority;
 
         #endregion
 
         #region Properties
-		/// <summary>
-        /// Width of the recording.
-        /// </summary>
+
 		public int Width
 		{
 			get => m_width;
 			private set => m_width = value;
 		}
 
-		/// <summary>
-        /// Height of the recording.
-        /// </summary>
 		public int Height
 		{
 			get => m_height;
 			private set => m_height = value;
 		}
 
-		/// <summary>
-        /// Enabling this will adjust the aspect automatically.
-        /// </summary>
 		public bool AutoAspect
 		{
 			get => m_autoAspect;
 			private set => m_autoAspect	= value;
 		}
 
-		/// <summary>
-        /// Number of frames to capture per second
-        /// </summary>
 		public int FramePerSecond
 		{
 			get => m_framePerSecond;
 			private set => m_framePerSecond	= value;
 		}
 
-		/// <summary>
-        /// Enable to loop the gif
-        /// </summary>
 		public int Repeat
 		{
 			get => m_repeat;
 			private set => m_repeat	= value;
 		}
 
-		/// <summary>
-        /// Quality of the recording.
-        /// </summary>
 		public int Quality
 		{
 			get => m_quality;
 			private set => m_quality	= value;
 		}
 
-		/// <summary>
-        /// Size of the buffer used.
-        /// </summary>
 		public float BufferSize
 		{
 			get => m_bufferSize;
 			private set => m_bufferSize	= value;
 		}
 
-		/// <summary>
-        /// Max frames allowed per recording.
-        /// </summary>
-		public int MaxFrameCount { get; private set; }
+		public int MaxFrameCount => Mathf.RoundToInt(FramePerSecond * BufferSize);
 
+		public float TimePerFrame => 1f / FramePerSecond;
 
-		/// <summary>
-        /// Time per each frame.
-        /// </summary>
-		public float TimePerFrame { get; private set; }
-
-		/// <summary>
-        /// Priority of the recording thread.
-        /// </summary>
 		public ThreadPriority ThreadPriority
 		{
 			get => m_threadPriority;
@@ -135,20 +97,16 @@ namespace VoxelBusters.ScreenRecorderKit
 			: base(name: "Gif Recorder Settings", isEnabled: isEnabled)
 		{
 			// Set properties
-			Width			= width;
-			Height			= height;
-			AutoAspect		= autoAspect;
-			FramePerSecond	= fps;
-			Repeat			= repeat;
-			Quality			= quality;
-			BufferSize		= bufferSize;
-			ThreadPriority	= threadPriority;
-
-			// Derived properties
-			MaxFrameCount	= Mathf.RoundToInt(FramePerSecond * BufferSize);
-			TimePerFrame	= 1f / FramePerSecond;
+			Width					= width;
+			Height					= height;
+			AutoAspect				= autoAspect;
+			FramePerSecond			= fps;
+			Repeat					= repeat;
+			Quality					= quality;
+			BufferSize				= bufferSize;
+			ThreadPriority			= threadPriority;
 		}
 
-        #endregion
+		#endregion
     }
 }
