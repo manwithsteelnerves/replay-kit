@@ -72,7 +72,7 @@ METHOD(void, PauseRecording, void* owner, void* listener,  ActionCompleteListene
     ActionCompleteListenerWrapper *listenerWrapper = [[ActionCompleteListenerWrapper alloc] initWithTag:listener];
     listenerWrapper.onSuccessCallback = onSuccess;
     listenerWrapper.onFailureCallback = onFailure;
-    [recorder startRecording:listenerWrapper];
+    [recorder pauseRecording:listenerWrapper];
 }
 METHOD(void, ResumeRecording, void* owner, void* listener, ActionCompleteListenerOnSuccessCallback onSuccess, ActionCompleteListenerOnFailureCallback onFailure)
 {

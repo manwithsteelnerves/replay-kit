@@ -16,7 +16,9 @@ namespace VoxelBusters.ScreenRecorderKit.Editor
 		// URL
         private     const   string      kProductUrl                     = "http://u3d.as/1nN3";
 
-		private 	const   string      kSupportUrl			            = "https://discord.gg/jegTXvqPKQ";
+        private     const   string      kDocumentationUrl               = "https://voxelbusters.com/products/cross-platform-screen-recorder-kit/documentation";
+
+        private const   string          kSupportUrl			            = "https://discord.gg/jegTXvqPKQ";
 
 		private		const   string      kTutorialUrl		            = "https://assetstore.screenrecorderkit.voxelbusters.com";		
 
@@ -33,6 +35,11 @@ namespace VoxelBusters.ScreenRecorderKit.Editor
         public static void OpenTutorialsPage()
         {
             Application.OpenURL(kTutorialUrl);
+        }
+
+        public static void OpenDocumentationPage()
+        {
+            Application.OpenURL(kDocumentationUrl);
         }
 
         public static void OpenSupportPage()

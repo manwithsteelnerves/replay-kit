@@ -7,7 +7,8 @@ using ThreadPriority = System.Threading.ThreadPriority;
 
 namespace VoxelBusters.ScreenRecorderKit
 {
-    [System.Serializable]
+	[IncludeInDocs]
+	[System.Serializable]
     public class GifRecorderSettings : SettingsPropertyGroup
     {
 		#region Fields
@@ -39,53 +40,83 @@ namespace VoxelBusters.ScreenRecorderKit
         #endregion
 
         #region Properties
-
+		/// <summary>
+        /// Width of the recording.
+        /// </summary>
 		public int Width
 		{
 			get => m_width;
 			private set => m_width = value;
 		}
 
+		/// <summary>
+        /// Height of the recording.
+        /// </summary>
 		public int Height
 		{
 			get => m_height;
 			private set => m_height = value;
 		}
 
+		/// <summary>
+        /// Enabling this will adjust the aspect automatically.
+        /// </summary>
 		public bool AutoAspect
 		{
 			get => m_autoAspect;
 			private set => m_autoAspect	= value;
 		}
 
+		/// <summary>
+        /// Number of frames to capture per second
+        /// </summary>
 		public int FramePerSecond
 		{
 			get => m_framePerSecond;
 			private set => m_framePerSecond	= value;
 		}
 
+		/// <summary>
+        /// Enable to loop the gif
+        /// </summary>
 		public int Repeat
 		{
 			get => m_repeat;
 			private set => m_repeat	= value;
 		}
 
+		/// <summary>
+        /// Quality of the recording.
+        /// </summary>
 		public int Quality
 		{
 			get => m_quality;
 			private set => m_quality	= value;
 		}
 
+		/// <summary>
+        /// Size of the buffer used.
+        /// </summary>
 		public float BufferSize
 		{
 			get => m_bufferSize;
 			private set => m_bufferSize	= value;
 		}
 
+		/// <summary>
+        /// Max frames allowed per recording.
+        /// </summary>
 		public int MaxFrameCount { get; private set; }
 
+
+		/// <summary>
+        /// Time per each frame.
+        /// </summary>
 		public float TimePerFrame { get; private set; }
 
+		/// <summary>
+        /// Priority of the recording thread.
+        /// </summary>
 		public ThreadPriority ThreadPriority
 		{
 			get => m_threadPriority;

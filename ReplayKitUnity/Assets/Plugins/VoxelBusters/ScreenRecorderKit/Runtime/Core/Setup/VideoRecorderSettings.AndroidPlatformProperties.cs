@@ -40,14 +40,29 @@ namespace VoxelBusters.ScreenRecorderKit
 
             #region Properties
 
+            /// <summary>
+            /// Set the resolution at which you want to record. Setting higher resolution will have larger final video sizes.
+            /// </summary>
             public VideoRecorderQuality VideoQuality => m_videoQuality;
 
+            /// <summary>
+            /// Enabling custom bitrates lets you set recommended bitrates compared to default values which give very big file sizes
+            /// </summary>
             public CustomBitRateSetting CustomBitrateSetting => m_customVideoBitrate;
 
+            /// <summary>
+            /// Enable this if you want to use SavePreview feature. This adds external storage permission to the manifest. Default is true.
+            /// </summary>
             public bool UsesSavePreview => m_usesSavePreview;
 
+            /// <summary>
+            /// Enabling this will allow VideoRecorder to pause/resume audio sources to reduce load while starting/stopping recording. It is recommended to keep this setting on.
+            /// </summary>
             public bool AllowControllingAudio => m_allowControllingAudio;
 
+            /// <summary>
+            /// Enabling this captures app audio better through microphone when enabled
+            /// </summary>
             public bool PrioritiseAppAudioWhenUsingMicrophone => m_prioritiseAppAudioWhenUsingMicrophone;
 
             #endregion

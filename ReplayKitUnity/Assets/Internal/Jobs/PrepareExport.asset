@@ -2371,9 +2371,6 @@ MonoBehaviour:
       Data: 6
     - Name: 
       Entry: 1
-      Data: Assets/AssetStoreTools
-    - Name: 
-      Entry: 1
       Data: Assets/Plugins/VoxelBusters/ScreenRecorderKit
     - Name: 
       Entry: 1
@@ -2386,7 +2383,10 @@ MonoBehaviour:
       Data: Packages/manifest.json
     - Name: 
       Entry: 1
-      Data: Assets/Plugins/Android/com.voxelbusters.replaykit.androidlib
+      Data: Assets/Plugins/Android/com.voxelbusters.screenrecorderkit.androidlib
+    - Name: 
+      Entry: 1
+      Data: Assets/ExternalDependencyManager
     - Name: 
       Entry: 13
       Data: 

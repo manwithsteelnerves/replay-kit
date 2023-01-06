@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace VoxelBusters.ScreenRecorderKit
 {
-    public class ScreenRecorderStateChangeResult
+    internal class ScreenRecorderStateChangeResult
     {
         #region Properties
 

@@ -42,6 +42,8 @@ namespace VoxelBusters.ScreenRecorderKit
 
         #region Properties
 
+        internal ScreenRecorderState State => m_state;
+
         public GifRecorderSettings Settings
         {
             get
@@ -127,10 +129,6 @@ namespace VoxelBusters.ScreenRecorderKit
         #endregion
 
         #region IScreenRecorder implementation
-
-        string IScreenRecorder.Name => Name;
-
-        public ScreenRecorderState State => m_state;
 
         public bool CanRecord() => CanRecord(out Error error);
 
@@ -561,7 +559,7 @@ namespace VoxelBusters.ScreenRecorderKit
             }
         }
 
-        protected virtual void OnStateChange(ScreenRecorderState state)
+        internal virtual void OnStateChange(ScreenRecorderState state)
         {
             if (state == ScreenRecorderState.Record)
             {

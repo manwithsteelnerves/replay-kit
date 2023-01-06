@@ -28,6 +28,7 @@ namespace VoxelBusters.ScreenRecorderKit.Editor
             return new ButtonInfo[]
             {
                 new ButtonInfo(label: "Tutorials",      onClick: ScreenRecorderKitEditorUtility.OpenTutorialsPage),
+                new ButtonInfo(label: "Documentation",  onClick: ScreenRecorderKitEditorUtility.OpenDocumentationPage),
                 new ButtonInfo(label: "Discord",        onClick: ScreenRecorderKitEditorUtility.OpenSupportPage),
                 new ButtonInfo(label: "Write Review",	onClick: ScreenRecorderKitEditorUtility.OpenProductPage),
                 new ButtonInfo(label: "Subscribe",		onClick: ScreenRecorderKitEditorUtility.OpenSubscribePage),
@@ -51,6 +52,6 @@ namespace VoxelBusters.ScreenRecorderKit.Editor
             ShowMigrateToUpmOption();
         }
 
-        #endregion
+#endregion
 	}
 }

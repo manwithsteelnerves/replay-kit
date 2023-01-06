@@ -5,6 +5,10 @@ using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.ScreenRecorderKit
 {
+    /// <summary>
+    /// Builder for creating an instance of IScreenRecorder for Video or Gif.
+    /// </summary>
+    [IncludeInDocs]
     public partial class ScreenRecorderBuilder
     {
         #region Fields

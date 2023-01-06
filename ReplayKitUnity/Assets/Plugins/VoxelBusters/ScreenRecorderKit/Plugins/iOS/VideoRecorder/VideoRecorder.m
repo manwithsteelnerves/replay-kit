@@ -127,11 +127,9 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
 
 - (void)startRecording:(nonnull id<IActionCompleteListener>)listener {
     
-    NSLog(@"Start recording : %ld", _recordingState);
     if(_recordingState == Invalid)
     {
         [self prepareRecording:[[ActionCompleteListenerImpl alloc] initWithCallbacks:^{
-            NSLog(@"Prepare finished in start : %ld", _recordingState);
             [self startRecordingInternal: listener];
         } withFailureCallback:^(NSError * _Nonnull error) {
             [self reportError:error forwardTo: listener];
@@ -255,7 +253,7 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
         [listener onSuccess];
     } withFailureCallback:^(NSError * _Nonnull error) {
         [self flush];
-        [listener onSuccess];
+        [listener onFailure:error];
     }]];
 }
 
@@ -420,8 +418,10 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
         //2. Check if microphone is required. If so request for it.
         if(_settings.enableMicrophone)
         {
+            NSLog(@"Enable Microphone...");
             AVAudioSession *audioSession = [AVAudioSession sharedInstance];
             [audioSession requestRecordPermission:^(BOOL granted) {
+                NSLog(@"Enable Microphone... %d", granted ? 1 : 0 );
                 if(!granted)
                 {
                     callback([NSError microphonePermissionUnavailable]);
@@ -482,9 +482,7 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
         if(captureHandler == nil)
         {
             captureHandler = ^(CMSampleBufferRef  _Nonnull sampleBuffer, RPSampleBufferType bufferType, NSError * _Nullable error)
-            {
-                NSLog(@"captureHandler : %ld", _recordingState);
-                
+            {                
                 if(self.writer == nil)
                     return;
                 
@@ -818,6 +816,7 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
 
 - (void) reportError:(NSError*) error forwardTo:(_Nullable id<IActionCompleteListener>) forwardTo
 {
+    NSLog(@"Error : %@", error);
     if(forwardTo != nil)
     {
         [forwardTo onFailure:error];

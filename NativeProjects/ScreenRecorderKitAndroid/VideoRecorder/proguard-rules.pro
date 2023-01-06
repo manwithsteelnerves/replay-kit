@@ -4,5 +4,5 @@
 -keepattributes *Annotation*
 -keepattributes EnclosingMethod
 
-# Replay Kit
--keep public class com.voxelbusters.screenrecorderkit.videorecorder.VideoRecorder {*; }
+# Video Recorder
+-keep public class com.voxelbusters.screenrecorderkit.videorecorder.** {*; }

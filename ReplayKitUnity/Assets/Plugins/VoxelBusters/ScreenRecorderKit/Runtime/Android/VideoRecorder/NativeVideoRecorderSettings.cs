@@ -1,7 +1,5 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿#if UNITY_ANDROID
 using UnityEngine;
-using VoxelBusters.ScreenRecorderKit.VideoRecorderCore.Internal;
 
 namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore.Android
 {
@@ -117,3 +115,4 @@ namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore.Android
         }
     }
 }
+#endif

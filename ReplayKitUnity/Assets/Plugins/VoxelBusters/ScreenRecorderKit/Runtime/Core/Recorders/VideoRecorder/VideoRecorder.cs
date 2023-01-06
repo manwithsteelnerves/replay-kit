@@ -33,6 +33,12 @@ namespace VoxelBusters.ScreenRecorderKit
 
         private INativeVideoRecorderInterface NativeInterface { get; set; }
 
+        internal ScreenRecorderState State
+        {
+            get => m_state;
+            private set => m_state = value;
+        }
+
         #endregion
 
         #region Create methods
@@ -64,14 +70,6 @@ namespace VoxelBusters.ScreenRecorderKit
         #endregion
 
         #region IScreenRecorder implementation
-
-        string IScreenRecorder.Name => Name;
-
-        public ScreenRecorderState State
-        {
-            get => m_state;
-            private set => m_state = value;
-        }
 
         public bool CanRecord()
         {

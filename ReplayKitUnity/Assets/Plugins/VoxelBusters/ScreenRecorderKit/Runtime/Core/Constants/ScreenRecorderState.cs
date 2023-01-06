@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace VoxelBusters.ScreenRecorderKit
 {
-    public enum ScreenRecorderState
+    internal enum ScreenRecorderState
     {
         Invalid = 0,
 

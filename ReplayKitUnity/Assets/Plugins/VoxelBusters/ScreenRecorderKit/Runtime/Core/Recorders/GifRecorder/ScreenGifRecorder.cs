@@ -52,7 +52,7 @@ namespace VoxelBusters.ScreenRecorderKit
             DestroyTexture(m_fullScreenRenderTexture);
         }
 
-        protected override void OnStateChange(ScreenRecorderState state)
+        internal override void OnStateChange(ScreenRecorderState state)
         {
             base.OnStateChange(state);
 

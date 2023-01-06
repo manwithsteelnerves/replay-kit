@@ -23,7 +23,7 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
         {
             //Dispose if any recorder instance created earlier
             Cleanup();
-            VideoRecorderRuntimeSettings settings = new VideoRecorderRuntimeSettings(enableMicrophone: true);
+            VideoRecorderRuntimeSettings settings = new VideoRecorderRuntimeSettings(enableMicrophone: false);
             ScreenRecorderBuilder builder = ScreenRecorderBuilder.CreateVideoRecorder(settings);
             m_recorder = builder.Build();
 
@@ -83,25 +83,17 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
 
         public void ShareRecording()
         {
-            if(m_recorder is VideoRecorder)
+            m_recorder.ShareRecording(callback: (success, error) =>
             {
-                VideoRecorder recorder = m_recorder as VideoRecorder;
-                recorder.ShareRecording(callback: (success, error) =>
+                if (success)
                 {
-                    if (success)
-                    {
-                        SetStatus("Shared recording");
-                    }
-                    else
-                    {
-                        SetStatus($"Failed to share recording [{error}]");
-                    }
-                });
-            }
-            else
-            {
-                SetStatus("GifRecorder currently doesn't support Sharing");
-            }
+                    SetStatus("Shared recording");
+                }
+                else
+                {
+                    SetStatus($"Failed to share recording [{error}]");
+                }
+            });
         }
 
         private void Cleanup()
@@ -121,7 +113,10 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
 
         private string GetRecorderName()
         {
-            return m_recorder?.Name;
+            if (m_recorder is VideoRecorder)
+                return VideoRecorder.Name;
+            else
+                return GifRecorder.Name;
         }
 
         #endregion
@@ -145,8 +140,17 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
 
         public void StartRecording()
         {
-            m_recorder.StartRecording();
-            SetStatus("Started Recording");
+            m_recorder.StartRecording(callback: (success, error) =>
+            {
+                if (success)
+                {
+                    SetStatus("Started Recording");
+                }
+                else
+                {
+                    SetStatus($"Start recording failed with error [{error}]");
+                }
+            });
         }
 
         public void PauseRecording()
@@ -181,25 +185,17 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
 
         public void OpenRecording()
         {
-            if (m_recorder is VideoRecorder)
+            m_recorder.OpenRecording((success, error) =>
             {
-                VideoRecorder recorder = m_recorder as VideoRecorder;
-                recorder.OpenRecording((success, error) =>
+                if (success)
                 {
-                    if (success)
-                    {
-                        SetStatus($"Open recording successful");
-                    }
-                    else
-                    {
-                        SetStatus($"Open recording failed with error [{error}]");
-                    }
-                });
-            }
-            else
-            {
-                SetStatus("GifRecorder currently doesn't support open recording");
-            }
+                    SetStatus($"Open recording successful");
+                }
+                else
+                {
+                    SetStatus($"Open recording failed with error [{error}]");
+                }
+            });
         }
 
         public void SaveRecording()

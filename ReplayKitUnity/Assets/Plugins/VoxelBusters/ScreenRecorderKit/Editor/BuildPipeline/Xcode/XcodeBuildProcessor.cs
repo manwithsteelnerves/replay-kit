@@ -15,7 +15,7 @@ namespace VoxelBusters.ScreenRecorderKit.Editor.Build.Xcode
 {
     public class XcodeBuildProcessor : IPreprocessBuildWithReport, IPostprocessBuildWithReport
     {
-        #region IPreprocessBuildWithReport implementation
+#region IPreprocessBuildWithReport implementation
 
         public int callbackOrder => 1;
 
@@ -33,9 +33,9 @@ namespace VoxelBusters.ScreenRecorderKit.Editor.Build.Xcode
             }
         }
 
-        #endregion
+#endregion
 
-        #region IPostprocessBuildWithReport implementation
+#region IPostprocessBuildWithReport implementation
 
         public void OnPostprocessBuild(BuildReport report)
         {
@@ -96,6 +96,12 @@ namespace VoxelBusters.ScreenRecorderKit.Editor.Build.Xcode
                 { InfoPlistKey.kNSPhotoLibraryAdd,      "This app saves videos to your Photo Library." },
                 { InfoPlistKey.kNSMicrophoneUsage,      "This app uses microphone while recording videos." }
             };
+
+            if(!ScreenRecorderKitSettingsEditorUtility.DefaultSettings.VideoRecorderSettings.UsesMicrophone)
+            {
+               requiredPermissionsDict.Remove(InfoPlistKey.kNSMicrophoneUsage); 
+            }
+
             return requiredPermissionsDict;
         }
 
@@ -110,7 +116,7 @@ namespace VoxelBusters.ScreenRecorderKit.Editor.Build.Xcode
             return schemeList;
         }
 
-        #endregion
+#endregion
     }
 }
 #endif
