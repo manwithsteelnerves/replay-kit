@@ -290,6 +290,14 @@ namespace VoxelBusters.ScreenRecorderKit
             OpenRecording(LastPreview, callback);
         }
 
+        void IScreenRecorder.ShareRecording(string text = null, string subject = null, CompletionCallback callback = null)
+        {
+            if (callback != null)
+            {
+                callback(false, ScreenRecorderError.FeatureUnsupported(ErrorDomain));
+            }
+        }
+
         void IScreenRecorder.SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult> callback)
         {
             // Forward call
