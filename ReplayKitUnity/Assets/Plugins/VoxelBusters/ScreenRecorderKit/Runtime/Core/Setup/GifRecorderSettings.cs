@@ -29,6 +29,9 @@ namespace VoxelBusters.ScreenRecorderKit
 		[SerializeField]
 		private		ThreadPriority			m_threadPriority;
 
+		[SerializeField]
+		private		GiphyServiceSettings	m_giphyService;
+
         #endregion
 
         #region Properties
@@ -85,6 +88,12 @@ namespace VoxelBusters.ScreenRecorderKit
 			private set => m_threadPriority = value;
 		}
 
+		public GiphyServiceSettings GiphyService
+		{
+			get => m_giphyService;
+			private set => m_giphyService = value;
+		}
+
 		#endregion
 
 		#region Constructors
@@ -93,7 +102,7 @@ namespace VoxelBusters.ScreenRecorderKit
 			int height = 200, bool autoAspect = true,
 			int fps = 15, int repeat = 0,
 			int quality = 15, float bufferSize = 3f,
-			ThreadPriority threadPriority = ThreadPriority.BelowNormal)
+			ThreadPriority threadPriority = ThreadPriority.BelowNormal, GiphyServiceSettings giphyService = null)
 			: base(name: "Gif Recorder Settings", isEnabled: isEnabled)
 		{
 			// Set properties
@@ -105,6 +114,7 @@ namespace VoxelBusters.ScreenRecorderKit
 			Quality					= quality;
 			BufferSize				= bufferSize;
 			ThreadPriority			= threadPriority;
+			GiphyService			= giphyService;
 		}
 
 		#endregion
