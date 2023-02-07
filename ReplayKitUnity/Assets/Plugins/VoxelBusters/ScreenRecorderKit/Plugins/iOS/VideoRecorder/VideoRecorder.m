@@ -449,6 +449,11 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
     _recordingState = Record;
     
     NSLog(@"startRecordingInternal : %ld", _recordingState);
+    
+    if(listener != NULL)
+    {
+        [listener onSuccess];
+    }
 }
 
 

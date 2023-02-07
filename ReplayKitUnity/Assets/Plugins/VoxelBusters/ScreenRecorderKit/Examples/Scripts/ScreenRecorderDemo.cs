@@ -230,6 +230,7 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
         public void Flush()
         {
             m_recorder.Flush();
+            SetStatus("Flushed  resources created during recording session.");
         }
 
         #endregion
