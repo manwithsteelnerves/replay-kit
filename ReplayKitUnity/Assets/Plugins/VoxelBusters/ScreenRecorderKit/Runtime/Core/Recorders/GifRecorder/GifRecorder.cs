@@ -6,7 +6,7 @@ using VoxelBusters.ScreenRecorderKit.GifRecorderCore;
 
 namespace VoxelBusters.ScreenRecorderKit
 {
-    public abstract class GifRecorder : MonoBehaviourZ, IScreenRecorder
+    public abstract class GifRecorder : ScreenRecorder
     {
         #region Fields
 
@@ -88,18 +88,45 @@ namespace VoxelBusters.ScreenRecorderKit
 
         #region Static methods
 
-        public static void ShareRecording(string text = null, string subject = null,
-            CompletionCallback callback = null)
-        {
-            callback?.Invoke(false, ScreenRecorderError.FeatureUnsupported(ErrorDomain));
-        }
-
-        public static void OpenRecording(GifTexture source, CompletionCallback callback = null)
+        public static void ShareTexture(GifTexture source, string title = null,
+            string description = null, CompletionCallback callback = null)
         {
             // Gaurd case
             if (source == null)
             {
-                callback?.Invoke(false, new Error(ErrorDomain, ScreenRecorderErrorCode.kUnknown, "Source is null."));
+                callback?.Invoke(false, ScreenRecorderError.Unknown(ErrorDomain, "Source is null."));
+                return;
+            }
+            if (string.IsNullOrEmpty(source.Path))
+            {
+                callback?.Invoke(false, ScreenRecorderError.Unknown(ErrorDomain, "File not saved."));
+                return;
+            }
+
+            // Upload the file
+            var     fileData    = IOServices.ReadFileData(source.Path);
+            GiphyService.Upload(
+                new Asset(fileData, MimeType.kGIFImage, IOServices.GetFileName(source.Path)),
+                onSuccess: (remoteUrl) =>
+                {
+                    ServiceProvider.ShareGif(
+                        remoteUrl,
+                        title,
+                        description,
+                        callback);
+                },
+                onError: (error) =>
+                {
+                    callback?.Invoke(false, error);
+                });
+        }
+        
+        public static void OpenTexture(GifTexture source, CompletionCallback callback = null)
+        {
+            // Gaurd case
+            if (source == null)
+            {
+                callback?.Invoke(false, ScreenRecorderError.Unknown(ErrorDomain, "Source is null."));
                 return;
             }
 
@@ -159,13 +186,13 @@ namespace VoxelBusters.ScreenRecorderKit
 
         #region IScreenRecorder implementation
 
-        public bool CanRecord() => CanRecord(out Error error);
+        public override bool CanRecord() => CanRecord(out Error error);
 
-        public bool IsRecording() => (State == ScreenRecorderState.Record);
+        public override bool IsRecording() => (State == ScreenRecorderState.Record);
 
-        public bool IsPausedOrRecording() => (State == ScreenRecorderState.Pause) || (State == ScreenRecorderState.Record);
+        public override bool IsPausedOrRecording() => (State == ScreenRecorderState.Pause) || (State == ScreenRecorderState.Record);
 
-        public void PrepareRecording(CompletionCallback callback = null)
+        public override void PrepareRecording(CompletionCallback callback = null)
         {
             EnsureInitialized();
 
@@ -189,7 +216,7 @@ namespace VoxelBusters.ScreenRecorderKit
             callback?.Invoke(success: true, error: null);
         }
 
-        public void StartRecording(CompletionCallback callback = null)
+        public override void StartRecording(CompletionCallback callback = null)
         {
             EnsureInitialized();
 
@@ -208,7 +235,7 @@ namespace VoxelBusters.ScreenRecorderKit
             callback?.Invoke(success: true, error: null);
         }
 
-        public void PauseRecording(CompletionCallback callback = null)
+        public override void PauseRecording(CompletionCallback callback = null)
         {
             EnsureInitialized();
 
@@ -226,7 +253,7 @@ namespace VoxelBusters.ScreenRecorderKit
             callback?.Invoke(success: true, error: null);
         }
 
-        public void StopRecording(CompletionCallback callback = null)
+        public override void StopRecording(CompletionCallback callback = null)
         {
             StopRecordingInternal(
                 discard: false,
@@ -234,7 +261,7 @@ namespace VoxelBusters.ScreenRecorderKit
                 callback: callback);
         }
 
-        public void StopRecording(bool flushMemory, CompletionCallback callback = null)
+        public override void StopRecording(bool flushMemory, CompletionCallback callback = null)
         {
             StopRecordingInternal(
                 discard: false,
@@ -242,7 +269,7 @@ namespace VoxelBusters.ScreenRecorderKit
                 callback: callback);
         }
 
-        public void DiscardRecording(CompletionCallback callback = null)
+        public override void DiscardRecording(CompletionCallback callback = null)
         {
             // Gaurd case
             if (!IsPausedOrRecording())
@@ -258,12 +285,12 @@ namespace VoxelBusters.ScreenRecorderKit
                 callback: callback);
         }
 
-        public void SaveRecording(CompletionCallback<ScreenRecorderSaveRecordingResult> callback = null)
+        public override void SaveRecording(CompletionCallback<ScreenRecorderSaveRecordingResult> callback = null)
         {
             SaveRecording(fileName: null, callback: callback);
         }
 
-        public void SaveRecording(string fileName, CompletionCallback<ScreenRecorderSaveRecordingResult> callback = null)
+        public override void SaveRecording(string fileName, CompletionCallback<ScreenRecorderSaveRecordingResult> callback = null)
         {
             // Gaurd case
             if (LastPreview == null)
@@ -285,26 +312,23 @@ namespace VoxelBusters.ScreenRecorderKit
                 });
         }
 
-        void IScreenRecorder.OpenRecording(CompletionCallback callback)
-        {
-            OpenRecording(LastPreview, callback);
-        }
-
-        void IScreenRecorder.ShareRecording(string text = null, string subject = null, CompletionCallback callback = null)
-        {
-            if (callback != null)
-            {
-                callback(false, ScreenRecorderError.FeatureUnsupported(ErrorDomain));
-            }
-        }
-
-        void IScreenRecorder.SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult> callback)
+        public override void SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult> callback)
         {
             // Forward call
             SetOnRecordingAvailable((result) => callback?.Invoke(result));
         }
 
-        public void Flush()
+        public override void OpenRecording(CompletionCallback callback)
+        {
+            OpenTexture(LastPreview, callback);
+        }
+
+        public override void ShareRecording(string text = null, string subject = null, CompletionCallback callback = null)
+        {
+            ShareTexture(LastPreview, text, subject, callback);
+        }
+
+        public override void Flush()
         {
             // Gaurd case
             if (IsPausedOrRecording())

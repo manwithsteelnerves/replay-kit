@@ -28,40 +28,48 @@ namespace VoxelBusters.ScreenRecorderKit.GifRecorderCore
 
         #region Public methods
 
-        public void Upload(UploadRequestBody body, SuccessCallback<MetaObject> onSuccess = null, ErrorCallback onError = null)
+        public void GetGifById(string id, SuccessCallback<GetGifResponseObject> onSuccess = null, ErrorCallback onError = null)
+        {
+            // Validate the data
+            Assert.IsArgNotNull(id, nameof(id));
+
+            // Make request
+            string  path            = $"api.giphy.com/v1/gifs/{id}?api_key={ApiKey}";
+            var     request         = UnityWebRequest.Get(RestClient.EscapeUrl(path));
+            request.downloadHandler = new DownloadHandlerBuffer();
+            RestClient.SharedInstance.StartWebRequest<GetGifResponseObject>(
+                request,
+                onSuccess: (result) => onSuccess?.Invoke(result),
+                onError: (error) => onError?.Invoke(new Error(error)));
+        }
+
+        public void Upload(UploadRequestBody body, SuccessCallback<UploadResponseObject> onSuccess = null, ErrorCallback onError = null)
         {
             // Validate the data
             Assert.IsArgNotNull(body, nameof(body));
 
             // Create request
-            var formData = new List<IMultipartFormSection>();
-
+            var     formData    = new List<IMultipartFormSection>();
 
             // Required fields
             formData.Add(new MultipartFormDataSection("api_key", ApiKey));
             formData.Add(new MultipartFormFileSection("file", body.Asset.Data, body.Asset.Name, "application/octet-stream"));
+            formData.Add(
+                condition: () => !string.IsNullOrEmpty(body.Username),
+                getItem: () => new MultipartFormDataSection("username", body.Username));
 
             // Optional fields (Data can't be empty -> https://github.com/Unity-Technologies/UnityCsReference/blob/3ff5b7b7ff1dac2a8c52b74b9fb7148a7f4e9a15/Modules/UnityWebRequest/Public/MultipartFormHelper.cs#L26)
-            if (body.Tags != null && body.Tags.Length > 0)
-            {
-                formData.Add(new MultipartFormDataSection("tags", string.Join(",", body.Tags)));
-            }
+            formData.Add(
+                condition: () => (body.Tags != null && body.Tags.Length > 0),
+                getItem: () => new MultipartFormDataSection("tags", string.Join(",", body.Tags)));
+            formData.Add(
+                condition: () => !string.IsNullOrEmpty(body.SourceUrl),
+                getItem: () => new MultipartFormDataSection("source_post_url", body.SourceUrl));
 
-            if(!string.IsNullOrEmpty(body.SourceUrl))
-            {
-                formData.Add(new MultipartFormDataSection("source_post_url", body.SourceUrl));
-            }
-
-            if(!string.IsNullOrEmpty(body.Username)) //This is a required field in production. So would be better to remove this check and move up ???
-            {
-                formData.Add(new MultipartFormDataSection("username", body.Username));
-            }
-
-            
             string  path            = $"https://upload.giphy.com/v1/gifs?api_key={ApiKey}";
             var     request         = UnityWebRequest.Post(RestClient.EscapeUrl(path), formData);
             request.downloadHandler = new DownloadHandlerBuffer();
-            RestClient.SharedInstance.StartWebRequest<MetaObject>(
+            RestClient.SharedInstance.StartWebRequest<UploadResponseObject>(
                 request,
                 onSuccess: (result) => onSuccess?.Invoke(result),
                 onError: (error) => onError?.Invoke(new Error(error)));

@@ -20,7 +20,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         private static string Username { get; set; }
 
-        private static GiphyApi GiphyApi => ObjectHelper.CreateInstanceIfNull(
+        public static GiphyApi GiphyApi => ObjectHelper.CreateInstanceIfNull(
             ref s_giphyApi,
             () =>
             {
@@ -52,7 +52,16 @@ namespace VoxelBusters.ScreenRecorderKit
         {
             GiphyApi.Upload(
                 body: new UploadRequestBody(asset, username, tags, sourceUrl),
-                onSuccess: (meta) => onSuccess?.Invoke(null), // todo need to fill information
+                onSuccess: (uploadResponse) =>
+                {
+                    GiphyApi.GetGifById(
+                        id: uploadResponse.Data.Id,
+                        onSuccess: (getGifResponse) =>
+                        {
+                            onSuccess?.Invoke(getGifResponse.Data.Url);
+                        },
+                        onError: onError);
+                },
                 onError : onError);
         }
 

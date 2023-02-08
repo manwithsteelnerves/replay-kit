@@ -9,6 +9,7 @@ namespace VoxelBusters.ScreenRecorderKit
     public interface IScreenRecorder
     {
         #region Methods
+
         /// <summary>
         /// Check if recording is allowed or not.
         /// </summary>
@@ -76,7 +77,6 @@ namespace VoxelBusters.ScreenRecorderKit
         /// <param name="fileName">Filename to be set on saving a recording.</param>
         /// <param name="callback">Callback to get triggered once save action is complete. This returns a result where you can fetch path.</param>
         void SaveRecording(string fileName, CompletionCallback<ScreenRecorderSaveRecordingResult> callback = null);
-
 
         /// <summary>
         /// Set a callback to get triggered when a recording result is available. This will be GifTexture in-case of gif recording or video file path in-case of video recording.
