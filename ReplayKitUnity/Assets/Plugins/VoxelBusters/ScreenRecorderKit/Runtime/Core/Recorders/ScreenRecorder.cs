@@ -22,8 +22,10 @@ namespace VoxelBusters.ScreenRecorderKit
                 ref s_serviceProvider,
                 () =>
                 {
-                    var     type    = ReflectionUtility.GetTypeFromCSharpAssembly("VoxelBusters.ScreenRecorderKit.Addons.DefaultServiceProvider");
-                    return Activator.CreateInstance(type) as IExternalServiceProvider;
+                    var     defaultType = ReflectionUtility.GetTypeFromAssemblyCSharp(
+                        typeName: "VoxelBusters.ScreenRecorderKit.Addons.DefaultServiceProvider",
+                        includeFirstPass: true);
+                    return ReflectionUtility.CreateInstance(defaultType) as IExternalServiceProvider;
                 });
             set
             {

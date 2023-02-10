@@ -6,7 +6,7 @@ using VoxelBusters.CoreLibrary;
 using VoxelBusters.EssentialKit;
 #endif
 
-namespace VoxelBusters.ScreenRecorderKit.Extras
+namespace VoxelBusters.ScreenRecorderKit.Addons
 {
     public class DefaultServiceProvider : IExternalServiceProvider
     {
