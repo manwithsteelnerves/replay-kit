@@ -82,6 +82,20 @@ namespace VoxelBusters.ScreenRecorderKit.Editor
                 ok: "Ok");
         }
 
+        public static bool TryGetDefaultSettings(out ScreenRecorderKitSettings defaultSettings)
+        {
+            // Set default value
+            defaultSettings     = null;
+
+            // Set reference if the object exists
+            if (SettingsExists)
+            {
+                defaultSettings = DefaultSettings;
+                return true;
+            }
+            return false;
+        }
+
         public static void AddGlobalDefines()
         {
             ScriptingDefinesManager.RemoveDefine("ENABLE_VOXELBUSTERS_RECORDER_KIT");

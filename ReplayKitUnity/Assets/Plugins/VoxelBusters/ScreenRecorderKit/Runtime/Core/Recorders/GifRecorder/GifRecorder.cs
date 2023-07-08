@@ -40,13 +40,13 @@ namespace VoxelBusters.ScreenRecorderKit
         {
             get
             {
-                EnsureInitialized();
+                EnsureInitialised();
 
                 return m_settings;
             }
             set
             {
-                EnsureInitialized();
+                EnsureInitialised();
 
                 if (IsPausedOrRecording())
                 {
@@ -166,16 +166,20 @@ namespace VoxelBusters.ScreenRecorderKit
             SetDirty();
         }
 
-        protected virtual void OnDisable()
+        protected override void OnDisable()
         {
+            base.OnDisable();
+
             if (IsPausedOrRecording())
             {
                 DiscardRecording();
             }
         }
 
-        protected virtual void OnDestroy()
+        protected override void OnDestroy()
         {
+            base.OnDestroy();
+
             if (IsPausedOrRecording())
             {
                 DiscardRecording();
@@ -194,7 +198,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         public override void PrepareRecording(CompletionCallback callback = null)
         {
-            EnsureInitialized();
+            EnsureInitialised();
 
             // Gaurd case
             if (IsRecording())
@@ -218,7 +222,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         public override void StartRecording(CompletionCallback callback = null)
         {
-            EnsureInitialized();
+            EnsureInitialised();
 
             // Gaurd case
             if (!CanRecord(out Error error))
@@ -237,7 +241,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         public override void PauseRecording(CompletionCallback callback = null)
         {
-            EnsureInitialized();
+            EnsureInitialised();
 
             // Gaurd case
             if (!IsRecording())

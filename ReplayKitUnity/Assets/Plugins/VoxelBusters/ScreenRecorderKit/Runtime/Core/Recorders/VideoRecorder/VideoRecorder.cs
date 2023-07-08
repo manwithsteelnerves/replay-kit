@@ -170,16 +170,20 @@ namespace VoxelBusters.ScreenRecorderKit
             CallbackDispatcher.Initialize();
         }
 
-        protected virtual void OnDisable()
+        protected override void OnDisable()
         {
+            base.OnDisable();
+
             if (IsPausedOrRecording())
             {
                 DiscardRecording();
             }
         }
 
-        protected virtual void OnDestroy()
+        protected override void OnDestroy()
         {
+            base.OnDestroy();
+
             if (IsPausedOrRecording())
             {
                 DiscardRecording();

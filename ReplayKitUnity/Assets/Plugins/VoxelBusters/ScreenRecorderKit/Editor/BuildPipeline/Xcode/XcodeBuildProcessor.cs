@@ -13,58 +13,41 @@ using VoxelBusters.CoreLibrary.Editor.NativePlugins.Build.Xcode;
 
 namespace VoxelBusters.ScreenRecorderKit.Editor.Build.Xcode
 {
-    public class XcodeBuildProcessor : IPreprocessBuildWithReport, IPostprocessBuildWithReport
+    public class PBXNativePluginsProcessor : CoreLibrary.Editor.NativePlugins.Build.Xcode.PBXNativePluginsProcessor
     {
-#region IPreprocessBuildWithReport implementation
+        #region Properties
 
-        public int callbackOrder => 1;
+        private ScreenRecorderKitSettings Settings { get; set; }
 
-        public void OnPreprocessBuild(BuildReport report)
+        #endregion
+
+        #region Base class methods
+
+        public override void OnUpdateExporterObjects()
         {
-            var     settings        = ScreenRecorderKitSettingsEditorUtility.DefaultSettings;
-            if ((report.summary.platform != BuildTarget.iOS) || (settings == null)) return;
+            // Check whether plugin is configured
+            if (!EnsureInitialised()) return;
 
-            // update exporter settings status
-            var     exporters       = NativePluginsExporterSettings.FindAllExporters(includeInactive: true);
+            var     exporters       = NativePluginsExporterObject.FindObjects<PBXNativePluginsExporterObject>(includeInactive: true);
             var     target          = System.Array.Find(exporters, (item) => string.Equals(item.name, AssetConstants.NativePluginsExporterName));
             if (target != null)
             {
-                target.IsEnabled    = settings.VideoRecorderSettings.IsEnabled;
+                target.IsEnabled    = Settings.VideoRecorderSettings.IsEnabled;
             }
         }
 
-#endregion
-
-#region IPostprocessBuildWithReport implementation
-
-        public void OnPostprocessBuild(BuildReport report)
+        public override void OnUpdateInfoPlist(PlistDocument doc)
         {
-            var     settings        = ScreenRecorderKitSettingsEditorUtility.DefaultSettings;
-            if ((report.summary.platform != BuildTarget.iOS) || (settings == null) || !settings.VideoRecorderSettings.IsEnabled) return;
+            var     rootDict    = doc.root;
 
-            // update xcode configuration
-            UpdateInfoPlist(report.summary.outputPath);
-        }
-
-        private void UpdateInfoPlist(string outputPath)
-        {
-            DebugLogger.Log("[ScreenRecorderKit] Updating plist configuration.");
-
-            // open plist
-            string  plistPath   = outputPath + "/Info.plist";
-            var     plist       = new PlistDocument();
-            plist.ReadFromString(IOServices.ReadFile(plistPath));
-
-            var     rootDict    = plist.root;
-
-            // add usage permissions
+            // Add usage permissions
             var     permissions = GetUsagePermissions();
             foreach (string key in permissions.Keys)
             {
                 rootDict.SetString(key, permissions[key]);
             }
 
-            // add LSApplicationQueriesSchemes
+            // Add LSApplicationQueriesSchemes
             string[]    appQuerySchemes = GetApplicationQueriesSchemes();
             if (appQuerySchemes.Length > 0)
             {
@@ -83,12 +66,22 @@ namespace VoxelBusters.ScreenRecorderKit.Editor.Build.Xcode
                     }
                 }
             }
-
-            // save changes to file
-            IOServices.CreateFile(plistPath, plist.WriteToString());
         }
 
-        private static Dictionary<string, string> GetUsagePermissions()
+        private bool EnsureInitialised()
+        {
+            if (Settings != null) return true;
+
+            if (ScreenRecorderKitSettingsEditorUtility.TryGetDefaultSettings(out ScreenRecorderKitSettings settings))
+            {
+                Settings    = settings;
+                return true;
+            }
+
+            return false;
+        }
+
+        private Dictionary<string, string> GetUsagePermissions()
         {
             var requiredPermissionsDict = new Dictionary<string, string>(4)
             {
@@ -116,7 +109,7 @@ namespace VoxelBusters.ScreenRecorderKit.Editor.Build.Xcode
             return schemeList;
         }
 
-#endregion
+        #endregion
     }
 }
 #endif
