@@ -244,7 +244,7 @@ namespace VoxelBusters.ScreenRecorderKit
             EnsureInitialised();
 
             // Gaurd case
-            if (!IsRecording())
+            if (!IsPausedOrRecording())
             {
                 callback?.Invoke(success: false, error: ScreenRecorderError.ActiveRecordingUnavailable(ErrorDomain));
                 return;
@@ -275,13 +275,6 @@ namespace VoxelBusters.ScreenRecorderKit
 
         public override void DiscardRecording(CompletionCallback callback = null)
         {
-            // Gaurd case
-            if (!IsPausedOrRecording())
-            {
-                callback?.Invoke(success: false, error: ScreenRecorderError.ActiveRecordingUnavailable(ErrorDomain));
-                return;
-            }
-
             // Perform stop action
             StopRecordingInternal(
                 discard: true,
@@ -473,7 +466,7 @@ namespace VoxelBusters.ScreenRecorderKit
             if (!IsPausedOrRecording())
             {
                 Debug.LogError($"[GifRecorder] The requested stop operation could not be completed as there is no active recording.");
-                callback?.Invoke(success: false, error: ScreenRecorderError.ActiveRecordingUnavailable(ErrorDomain, "No active recording available"));
+                callback?.Invoke(success: false, error: ScreenRecorderError.ActiveRecordingUnavailable(ErrorDomain));
                 return;
             }
 

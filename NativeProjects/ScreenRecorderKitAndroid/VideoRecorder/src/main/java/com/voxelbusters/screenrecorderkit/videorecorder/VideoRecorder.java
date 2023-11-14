@@ -195,7 +195,7 @@ public class VideoRecorder implements IScreenRecorder, IVideoRecorderListener
     {
         mStopListener = listener;
 
-        if(!isRecording())
+        if(!isRecordingOrPaused())
         {
             onStopRecordingFailed(Error.ACTIVE_RECORDING_UNAVAILABLE, "No recording in progress");
         }
@@ -220,12 +220,7 @@ public class VideoRecorder implements IScreenRecorder, IVideoRecorderListener
     public void pauseRecording(IActionCompleteListener listener) {
         mPauseListener = listener;
 
-        if(mState == RecorderState.Pause) {
-            onPauseRecordingSuccess();
-            return;
-        }
-        
-        if(mState != RecorderState.Record)
+        if(!isRecordingOrPaused())
         {
             listener.OnFailure(Error.ACTIVE_RECORDING_UNAVAILABLE, "No recording in progress");
             return;
@@ -241,9 +236,6 @@ public class VideoRecorder implements IScreenRecorder, IVideoRecorderListener
         if(!isRecordingOrPaused())
         {
             listener.OnFailure(Error.ACTIVE_RECORDING_UNAVAILABLE, "No recording in progress");
-            return;
-        } else if(isRecording()) {
-            onResumeRecordingSuccess();
             return;
         }
         

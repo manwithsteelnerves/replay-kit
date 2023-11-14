@@ -23,6 +23,7 @@ namespace VoxelBusters.ScreenRecorderKit.Editor
             ScreenRecorderKitSettingsEditorUtility.OpenInProjectSettings();
         }
 
+#if NATIVE_PLUGINS_SHOW_UPM_MIGRATION
         [MenuItem(kMenuItemPath + "/Migrate To UPM", priority = 2)]
         public static void MigrateToUpm()
         {
@@ -34,6 +35,7 @@ namespace VoxelBusters.ScreenRecorderKit.Editor
         {
             return ScreenRecorderKitSettings.Package.IsInstalledWithinAssets();
         }
+#endif
 
         [MenuItem(kMenuItemPath + "/Uninstall", priority = 3)]
         public static void Uninstall()
@@ -42,6 +44,6 @@ namespace VoxelBusters.ScreenRecorderKit.Editor
             UninstallPlugin.Uninstall();
         }
 
-        #endregion
+#endregion
     }
 }

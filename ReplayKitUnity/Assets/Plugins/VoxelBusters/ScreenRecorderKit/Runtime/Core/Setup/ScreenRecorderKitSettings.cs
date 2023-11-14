@@ -19,6 +19,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         [SerializeField]
         private     VideoRecorderSettings       m_videoRecorderSettings         = new VideoRecorderSettings();
+
         [SerializeField]
         private     GifRecorderSettings         m_gifRecorderSettings           = new GifRecorderSettings();
 
@@ -35,7 +36,7 @@ namespace VoxelBusters.ScreenRecorderKit
                     s_package   = new UnityPackageDefinition(
                         name: "com.voxelbusters.screenrecorderKit",
                         displayName: "Screen Recorder Kit",
-                        version: "2.0.0",
+                        version: "2.1.0",
                         defaultInstallPath: $"Assets/Plugins/VoxelBusters/ScreenRecorderKit",
                         dependencies: CoreLibrarySettings.Package);
                 }

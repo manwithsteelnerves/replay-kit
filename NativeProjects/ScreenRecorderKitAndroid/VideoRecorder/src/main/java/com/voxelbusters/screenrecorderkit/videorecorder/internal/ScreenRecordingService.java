@@ -19,7 +19,6 @@ import android.media.MediaRecorder.VideoEncoder;
 import android.media.MediaRecorder.VideoSource;
 import android.media.projection.MediaProjection;
 import android.media.projection.MediaProjectionManager;
-import android.os.Binder;
 import android.os.Build.VERSION;
 import android.os.Build.VERSION_CODES;
 import android.os.Environment;
@@ -39,6 +38,7 @@ import androidx.annotation.RequiresApi;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.logging.Logger;
 
 public class ScreenRecordingService extends Service
 {
@@ -59,24 +59,18 @@ public class ScreenRecordingService extends Service
 
     private MediaProjectionCallback mMediaProjectionCallback;
 
-    private ScreenRecordingServiceBinder mBinder = new ScreenRecordingServiceBinder();
+    private ScreenRecordingServiceBinder mBinder;
     boolean recordingStarted = false;
-
-    public class ScreenRecordingServiceBinder extends Binder
-    {
-        public ScreenRecordingService getService()
-        {
-            return ScreenRecordingService.this;
-        }
-    }
 
     @Override
     public void onCreate()
     {
         super.onCreate();
 
+
         if (VERSION.SDK_INT >= VERSION_CODES.Q)
         {
+            mBinder = new ScreenRecordingServiceBinder(this);
             Notification notification = createNotification();
             startForeground(FOREGROUND_SERVICE_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);
         }
@@ -85,6 +79,7 @@ public class ScreenRecordingService extends Service
     @Override
     public IBinder onBind(Intent intent)
     {
+        Log.d("ScreenRecordingService", "Binding service now...");
         return mBinder;
     }
 
@@ -215,6 +210,9 @@ public class ScreenRecordingService extends Service
         Log.d(TAG, "Setup virtual display");
         mVirtualDisplay = mMediaProjection.createVirtualDisplay("Screen Recording", width, height, dpi,
                 DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR | DisplayManager.VIRTUAL_DISPLAY_FLAG_PRESENTATION, mMediaRecorder.getSurface(), null, null);
+
+        /*DisplayManager dm = (DisplayManager) this.getSystemService(DISPLAY_SERVICE);
+        mVirtualDisplay = dm.createVirtualDisplay("TEST_DISPLAY", width, height, dpi, mMediaRecorder.getSurface(), DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY | DisplayManager.VIRTUAL_DISPLAY_FLAG_PRESENTATION, null, null);*/
     }
 
     private void startRecording()

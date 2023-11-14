@@ -88,6 +88,6 @@ public class ScreenRecorderPermissionFragment extends Fragment
         fragmentTransaction.add(android.R.id.content, screenRecorderPermissionFragment);
 
         screenRecorderPermissionFragment.setListener(listener);
-        fragmentTransaction.commit();
+        fragmentTransaction.commitAllowingStateLoss();
     }
 }

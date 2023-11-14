@@ -1,6 +1,7 @@
 package com.voxelbusters.screenrecorderkit.videorecorder.internal;
 
 import android.app.Activity;
+import android.app.Application;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -8,14 +9,13 @@ import android.content.ServiceConnection;
 import android.os.Build.VERSION;
 import android.os.Build.VERSION_CODES;
 import android.os.IBinder;
+import android.os.RemoteException;
 import android.util.Log;
 
 import com.voxelbusters.screenrecorderkit.videorecorder.datatypes.Error;
 import com.voxelbusters.screenrecorderkit.videorecorder.datatypes.VideoRecorderSettings;
-import com.voxelbusters.screenrecorderkit.videorecorder.interfaces.IActionCompleteListener;
 import com.voxelbusters.screenrecorderkit.videorecorder.interfaces.IVideoRecorderListener;
 import com.voxelbusters.screenrecorderkit.videorecorder.interfaces.IServiceTaskStatusListener;
-import com.voxelbusters.screenrecorderkit.videorecorder.internal.ScreenRecordingService.ScreenRecordingServiceBinder;
 import com.voxelbusters.screenrecorderkit.videorecorder.utils.Helper;
 
 public class ScreenRecorderController implements IServiceTaskStatusListener
@@ -32,10 +32,20 @@ public class ScreenRecorderController implements IServiceTaskStatusListener
     private ServiceConnection connection = new ServiceConnection()
     {
         @Override
-        public void onServiceConnected(ComponentName className, IBinder service)
+        public void onServiceConnected(ComponentName className, IBinder serviceBinder)
         {
-            Log.d(TAG, "On recording service connected!");
-            ScreenRecordingServiceBinder binder = (ScreenRecordingServiceBinder) service;
+            if (VERSION.SDK_INT >= VERSION_CODES.P) {
+                Log.d(TAG, "On recording service connected!" + Application.getProcessName()  + " " + className + " Binder : " + serviceBinder.getClass() + " Context : " + mContext.getClass());
+            }
+
+            try {
+                String descriptor = serviceBinder.getInterfaceDescriptor();
+                Log.e(TAG, "Interface descriptor : " + descriptor);
+            } catch (RemoteException e) {
+                e.printStackTrace();
+            }
+
+            ScreenRecordingServiceBinder binder = (ScreenRecordingServiceBinder) serviceBinder;
             mService = binder.getService();
 
             // Create a recording path

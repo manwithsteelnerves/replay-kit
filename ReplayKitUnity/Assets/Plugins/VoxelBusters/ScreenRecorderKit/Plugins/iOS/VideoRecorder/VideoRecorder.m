@@ -20,8 +20,16 @@ CaptureHandler captureHandler;
 typedef void(^CallbackHandler)(NSError* _Nullable error);
 
 
+@interface RPScreenRecorder (Tests)
+-(void)setPaused: (BOOL) status;
+-(BOOL)isPaused;
+-(void)pauseRecording;
+-(void)resumeRecording;
+@end
+
+
 @interface VideoRecorder ()
-@property RecordingState recordingState;
+@property (nonatomic) RecordingState recordingState;
 @property NSString* recordingPath;
 @property (retain, nonnull) VideoRecorderSettings* settings;
 @property (retain, nonnull) id<IRecordingAvailabilityListener> availabilityListener;
@@ -51,6 +59,13 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
 @property (nonatomic, retain) UIButton* uiButton;
 
 @property (nonatomic, weak) UIWindow *cachedMainWindow;
+
+@property CMTime elapsedTimeOffset;
+@property CMTime previousVideoPts;
+@property CMTime previousAudioPts;
+@property CMTime previousMicrophonePts;
+@property BOOL detectElapsedTime;
+
 @end
 
 @implementation VideoRecorder
@@ -95,6 +110,34 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
 
 - (BOOL)isRecordingAvailable {
     return _recordingPath != NULL;
+}
+
+- (void) setRecordingState:(RecordingState)recordingState
+{
+    if(_stateChangeListener != nil)
+    {
+        switch (recordingState) {
+            case Invalid:
+                [_stateChangeListener onInvalid];
+                break;
+            case Prepare:
+                [_stateChangeListener onPrepare];
+                break;
+            case Record:
+                [_stateChangeListener onRecord];
+                break;
+            case Pause:
+                [_stateChangeListener onPause];
+                break;
+            case Stop:
+                [_stateChangeListener onStop];
+                break;
+            default:
+                break;
+        }
+    }
+    
+    _recordingState = recordingState;
 }
 
 
@@ -155,7 +198,12 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
         }
     }
     
-    _recordingState = Pause;
+    [self setRecordingState:Pause];
+        
+    if(listener != NULL)
+    {
+        [listener onSuccess];
+    }
 }
 
 
@@ -169,7 +217,13 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
         }
     }
     
-    _recordingState = Record;
+    [self setRecordingState:Record];
+    _detectElapsedTime = TRUE;
+    
+    if(listener != NULL)
+    {
+        [listener onSuccess];
+    }
 }
 
 
@@ -192,6 +246,7 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
         }
         else
         {
+            [self setRecordingState:Stop];
             [listener onSuccess];
         }
         
@@ -207,8 +262,6 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
                 NSLog(@"Finished stopping recording!");
                 int status = (int)_writer.status;
                 
-                NSLog(@"Recorded file size is empty! %d %@", status, _writer.error.localizedFailureReason);
-
                 if (status == AVAssetWriterStatusFailed)
                 {
                     NSLog(@"Error : Writer status =  AVAssetWriterStatusFailed : %@ %@", _writer.error.localizedFailureReason, _writer.error.localizedRecoverySuggestion);
@@ -404,6 +457,8 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
 
 - (void) prepareRecordingInternal :(id<IActionCompleteListener>) listener
 {
+    [self setMainWindow];
+
     [_prepareListeners addObject:listener];
 
     if([_prepareListeners count] == 1) //Only request once
@@ -441,12 +496,12 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
 
 - (void) startRecordingInternal:(id<IActionCompleteListener>) listener
 {
-    [self setMainWindow];
+    _elapsedTimeOffset = CMTimeMake(0, 1);
     
         // Register for pause events
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(applicationDidEnterBackground:) name:UIApplicationDidEnterBackgroundNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(captureError:) name:AVCaptureSessionRuntimeErrorNotification object:nil];
-    _recordingState = Record;
+    [self setRecordingState:Record];
     
     NSLog(@"startRecordingInternal : %ld", _recordingState);
     
@@ -510,11 +565,20 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
                     return;
                 }
                 
+
                 if (CMSampleBufferDataIsReady(sampleBuffer))
                 {
                     if (self.writer.status != AVAssetWriterStatusWriting)
                         return;
                     
+                    CMTime _currentPts = CMSampleBufferGetPresentationTimeStamp(sampleBuffer);
+                    
+                    if(_detectElapsedTime)
+                    {
+                        _elapsedTimeOffset = CMTimeAdd(_elapsedTimeOffset, CMTimeSubtract(_currentPts, _previousVideoPts));//Add previous time offset if exists
+                        _detectElapsedTime = FALSE;
+                        NSLog(@"Detected Elapsed Time : %lld", _elapsedTimeOffset.value/_elapsedTimeOffset.timescale);
+                    }
                     
                     if (_writer.status == AVAssetWriterStatusFailed)
                     {
@@ -522,6 +586,12 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
                         [self cleanup:[NSError unknown: _writer.error.localizedFailureReason]];
                         return;
                     }
+                    
+                    CMSampleBufferRef updatedSampleBuffer = [self getAdjustedSampleBuffer: sampleBuffer withOffset:_elapsedTimeOffset];
+                    
+                    _currentPts = CMSampleBufferGetPresentationTimeStamp(updatedSampleBuffer);
+                    CMTime duration = CMSampleBufferGetDuration(updatedSampleBuffer);
+
                     switch (bufferType)
                     {
                         case RPSampleBufferTypeVideo:
@@ -529,19 +599,38 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
                             if(!_videoDataStarted && _initialisedWriter)
                             {
                                 _videoDataStarted = TRUE;
-                                [_writer startSessionAtSourceTime:CMSampleBufferGetPresentationTimeStamp(sampleBuffer)];
+                                [_writer startSessionAtSourceTime:CMSampleBufferGetPresentationTimeStamp(updatedSampleBuffer)];
                             }
                             
                             if(_video.isReadyForMoreMediaData)
                             {
-                                [_video appendSampleBuffer:sampleBuffer];
+                                _previousVideoPts = duration.value > 0 ? CMTimeAdd(_currentPts, duration) : _currentPts; //If dur is zero and we add it becomes invalid value after addition. May be duration has set timescale to zero for invalid values leading to invalid value after CMTimeAdd.
+                                NSLog(@"Video Presentation time : %lld", _previousVideoPts.value/_previousVideoPts.timescale);
+                                [_video appendSampleBuffer: updatedSampleBuffer];
+                                if(sampleBuffer != updatedSampleBuffer)
+                                    CFRelease(updatedSampleBuffer);
                             }
                             break;
                         case RPSampleBufferTypeAudioApp:
                             
                             if(_audio.isReadyForMoreMediaData && _videoDataStarted)
                             {
-                                [_audio appendSampleBuffer:sampleBuffer];
+                                _previousAudioPts = duration.value > 0 ? CMTimeAdd(_currentPts, duration) : _currentPts;
+                                [_audio appendSampleBuffer:updatedSampleBuffer];
+                                if(sampleBuffer != updatedSampleBuffer)
+                                    CFRelease(updatedSampleBuffer);
+                            }
+                            break;
+                            
+                        case RPSampleBufferTypeAudioMic:
+                            
+                            if(_mic.isReadyForMoreMediaData && _videoDataStarted)
+                            {
+                                _previousMicrophonePts = duration.value > 0 ? CMTimeAdd(_currentPts, duration) : _currentPts;
+                                [_mic appendSampleBuffer:updatedSampleBuffer];
+                                
+                                if(sampleBuffer != updatedSampleBuffer)
+                                    CFRelease(updatedSampleBuffer);
                             }
                             break;
                         default:
@@ -557,7 +646,7 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
              if(error == nil)
              {
                  NSLog(@"Screen capturing successfully started!");
-                  _recordingState = ReadyForRecord;
+                 [self setRecordingState:ReadyForRecord];
                  callback(nil);
              }
              else
@@ -578,6 +667,16 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
         NSLog(@"[ReplayKit] : This plugin supports only from iOS 11 devices");
         callback([NSError apiUnavailable]);
     }
+}
+
+-(CMSampleBufferRef) getAdjustedSampleBuffer:(CMSampleBufferRef) sampleBuffer withOffset:(CMTime) offset
+{
+    if(offset.value > 0)
+    {
+        return [self adjustSampleBufferTimingInfo:sampleBuffer by:offset];
+    }
+    
+    return  sampleBuffer;
 }
 
 - (void) notifyPrepareRecordingListeners: (NSError*) error
@@ -670,14 +769,14 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
 
 - (void)captureOutput:(AVCaptureOutput *)captureOutput didOutputSampleBuffer:(CMSampleBufferRef)sampleBuffer fromConnection:(AVCaptureConnection *)connection {
     
-    if (self.writer.status != AVAssetWriterStatusWriting || !_videoDataStarted)
+    if (self.writer.status != AVAssetWriterStatusWriting || !_videoDataStarted || _recordingState == Pause)
     {
         return;
     }
 
     if(_initialisedWriter && _mic.isReadyForMoreMediaData)
     {
-        [_mic appendSampleBuffer:sampleBuffer];
+        [_mic appendSampleBuffer:[self getAdjustedSampleBuffer: sampleBuffer withOffset:_elapsedTimeOffset]];
     }
 }
 
@@ -791,7 +890,7 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
 
 - (void) cleanup :(NSError*) writeFailureError
 {
-    _recordingState = Invalid;
+    [self setRecordingState:Invalid];
     self.writer = NULL;
     
     if(writeFailureError != nil)
@@ -887,5 +986,30 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
     }
 }
 
+
+- (CMSampleBufferRef) adjustSampleBufferTimingInfo:(CMSampleBufferRef) sampleBuffer by:(CMTime) offset
+{
+    CFAllocatorRef allocator = kCFAllocatorDefault;
+    CMSampleTimingInfo timingInfo = kCMTimingInfoInvalid;
+    OSStatus status;
+
+    CMTime currentPts = CMSampleBufferGetPresentationTimeStamp(sampleBuffer);
+    CMTime currentDts = CMSampleBufferGetDecodeTimeStamp(sampleBuffer);
+
+    timingInfo.duration = CMSampleBufferGetDuration(sampleBuffer);
+    timingInfo.presentationTimeStamp = CMTimeSubtract(currentPts, offset);
+    timingInfo.decodeTimeStamp = CMTimeSubtract(currentDts, offset);
+
+    // Create a copy of the sample buffer with updated timing information
+    CMSampleBufferRef updatedSampleBuffer;
+    status = CMSampleBufferCreateCopyWithNewTiming(allocator, sampleBuffer, 1, &timingInfo, &updatedSampleBuffer);
+
+    if (status == noErr) {
+        return updatedSampleBuffer;
+    }
+    
+    //fallback
+    return sampleBuffer;
+}
 
 @end

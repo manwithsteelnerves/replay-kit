@@ -12,6 +12,10 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
 
         [SerializeField]
         private     Text                m_statusText    = null;
+
+        [SerializeField]
+        private     SecondsElapsedCounter   m_timer    = null;
+
         private     IScreenRecorder     m_recorder;
 
         #endregion
@@ -22,7 +26,7 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
         {
             //Dispose if any recorder instance created earlier
             Cleanup();
-            VideoRecorderRuntimeSettings settings = new VideoRecorderRuntimeSettings(enableMicrophone: false);
+            VideoRecorderRuntimeSettings settings = new VideoRecorderRuntimeSettings(enableMicrophone: true);
             ScreenRecorderBuilder builder = ScreenRecorderBuilder.CreateVideoRecorder(settings);
             m_recorder = builder.Build();
 
@@ -139,6 +143,11 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
 
         public void StartRecording()
         {
+            if(!m_recorder.IsPausedOrRecording())
+            {
+                m_timer.StartTimer();
+            }
+
             m_recorder.StartRecording(callback: (success, error) =>
             {
                 if (success)
@@ -180,6 +189,7 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
                     SetStatus($"Failed with error: {error}");
                 }
             });
+            m_timer.StopTimer();
         }
 
         public void OpenRecording()
@@ -225,12 +235,14 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
                     SetStatus($"Discard recording failed [{error}]");
                 }
             });
+            m_timer.StopTimer();
         }
 
         public void Flush()
         {
             m_recorder.Flush();
             SetStatus("Flushed  resources created during recording session.");
+            m_timer.StopTimer();
         }
 
         #endregion
