@@ -29,7 +29,7 @@ namespace VoxelBusters.ScreenRecorderKit.Editor.Build.Xcode
             if (!EnsureInitialised()) return;
 
             var     exporters       = NativePluginsExporterObject.FindObjects<PBXNativePluginsExporterObject>(includeInactive: true);
-            var     target          = System.Array.Find(exporters, (item) => string.Equals(item.name, AssetConstants.NativePluginsExporterName));
+            var     target          = System.Array.Find(exporters, (item) => string.Equals(item.name, AssetConstants.NativePluginsVideoRecorderFeatureExporterName));
             if (target != null)
             {
                 target.IsEnabled    = Settings.VideoRecorderSettings.IsEnabled;
