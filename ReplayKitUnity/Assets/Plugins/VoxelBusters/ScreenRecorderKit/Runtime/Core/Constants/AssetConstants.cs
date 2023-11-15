@@ -17,7 +17,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
 		public static string AndroidProjectPath => $"{AndroidPluginPath}/{AndroidProjectFolderName}";
 
-		public static string NativePluginsExporterName => "ScreenRecorderKit";
+		public static string NativePluginsVideoRecorderFeatureExporterName => "VideoRecorder";
 
 		#endregion
 	}
