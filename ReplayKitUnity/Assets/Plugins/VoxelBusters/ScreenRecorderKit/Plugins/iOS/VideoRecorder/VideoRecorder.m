@@ -19,15 +19,6 @@ typedef void(^CaptureHandler)(CMSampleBufferRef  _Nonnull sampleBuffer, RPSample
 CaptureHandler captureHandler;
 typedef void(^CallbackHandler)(NSError* _Nullable error);
 
-
-@interface RPScreenRecorder (Tests)
--(void)setPaused: (BOOL) status;
--(BOOL)isPaused;
--(void)pauseRecording;
--(void)resumeRecording;
-@end
-
-
 @interface VideoRecorder ()
 @property (nonatomic) RecordingState recordingState;
 @property NSString* recordingPath;
@@ -671,10 +662,10 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
 
 -(CMSampleBufferRef) getAdjustedSampleBuffer:(CMSampleBufferRef) sampleBuffer withOffset:(CMTime) offset
 {
-    if(offset.value > 0)
+    /*if(offset.value > 0)
     {
         return [self adjustSampleBufferTimingInfo:sampleBuffer by:offset];
-    }
+    }*/
     
     return  sampleBuffer;
 }
