@@ -1,0 +1,283 @@
+### YamlMime:ManagedReference
+items:
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode
+  commentId: T:VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode
+  id: ScreenRecorderErrorCode
+  parent: VoxelBusters.ScreenRecorderKit
+  children:
+  - VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kActiveRecordingUnavailable
+  - VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kApiUnavailable
+  - VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kFeatureUnsupported
+  - VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kPermissionUnavailable
+  - VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kRecordingInProgress
+  - VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kShareServiceUnavailable
+  - VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kUnknown
+  langs:
+  - csharp
+  - vb
+  name: ScreenRecorderErrorCode
+  nameWithType: ScreenRecorderErrorCode
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode
+  type: Class
+  source:
+    id: ScreenRecorderErrorCode
+    path: ''
+    startLine: 177
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  syntax:
+    content: public static class ScreenRecorderErrorCode
+    content.vb: Public Module ScreenRecorderErrorCode
+  inheritance:
+  - System.Object
+  modifiers.csharp:
+  - public
+  - static
+  - class
+  modifiers.vb:
+  - Public
+  - Module
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kUnknown
+  commentId: F:VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kUnknown
+  id: kUnknown
+  parent: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode
+  langs:
+  - csharp
+  - vb
+  name: kUnknown
+  nameWithType: ScreenRecorderErrorCode.kUnknown
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kUnknown
+  type: Field
+  source:
+    id: kUnknown
+    path: ''
+    startLine: 181
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: 'Error code indicating that an unknown or unexpected error occurred. '
+  example: []
+  syntax:
+    content: public const int kUnknown = 0
+    return:
+      type: System.Int32
+    content.vb: Public Const kUnknown As Integer = 0
+  modifiers.csharp:
+  - public
+  - const
+  modifiers.vb:
+  - Public
+  - Const
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kApiUnavailable
+  commentId: F:VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kApiUnavailable
+  id: kApiUnavailable
+  parent: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode
+  langs:
+  - csharp
+  - vb
+  name: kApiUnavailable
+  nameWithType: ScreenRecorderErrorCode.kApiUnavailable
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kApiUnavailable
+  type: Field
+  source:
+    id: kApiUnavailable
+    path: ''
+    startLine: 184
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: 'Error code indicating that api is unavailable. '
+  example: []
+  syntax:
+    content: public const int kApiUnavailable = 1
+    return:
+      type: System.Int32
+    content.vb: Public Const kApiUnavailable As Integer = 1
+  modifiers.csharp:
+  - public
+  - const
+  modifiers.vb:
+  - Public
+  - Const
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kRecordingInProgress
+  commentId: F:VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kRecordingInProgress
+  id: kRecordingInProgress
+  parent: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode
+  langs:
+  - csharp
+  - vb
+  name: kRecordingInProgress
+  nameWithType: ScreenRecorderErrorCode.kRecordingInProgress
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kRecordingInProgress
+  type: Field
+  source:
+    id: kRecordingInProgress
+    path: ''
+    startLine: 187
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: 'Error code indicating that recorder is currently busy recording as recording is in progress. '
+  example: []
+  syntax:
+    content: public const int kRecordingInProgress = 2
+    return:
+      type: System.Int32
+    content.vb: Public Const kRecordingInProgress As Integer = 2
+  modifiers.csharp:
+  - public
+  - const
+  modifiers.vb:
+  - Public
+  - Const
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kPermissionUnavailable
+  commentId: F:VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kPermissionUnavailable
+  id: kPermissionUnavailable
+  parent: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode
+  langs:
+  - csharp
+  - vb
+  name: kPermissionUnavailable
+  nameWithType: ScreenRecorderErrorCode.kPermissionUnavailable
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kPermissionUnavailable
+  type: Field
+  source:
+    id: kPermissionUnavailable
+    path: ''
+    startLine: 190
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: 'Error code indicating that required permission is unavailable. '
+  example: []
+  syntax:
+    content: public const int kPermissionUnavailable = 3
+    return:
+      type: System.Int32
+    content.vb: Public Const kPermissionUnavailable As Integer = 3
+  modifiers.csharp:
+  - public
+  - const
+  modifiers.vb:
+  - Public
+  - Const
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kActiveRecordingUnavailable
+  commentId: F:VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kActiveRecordingUnavailable
+  id: kActiveRecordingUnavailable
+  parent: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode
+  langs:
+  - csharp
+  - vb
+  name: kActiveRecordingUnavailable
+  nameWithType: ScreenRecorderErrorCode.kActiveRecordingUnavailable
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kActiveRecordingUnavailable
+  type: Field
+  source:
+    id: kActiveRecordingUnavailable
+    path: ''
+    startLine: 193
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: 'Error code indicating that there is no active recording to operate on. '
+  example: []
+  syntax:
+    content: public const int kActiveRecordingUnavailable = 4
+    return:
+      type: System.Int32
+    content.vb: Public Const kActiveRecordingUnavailable As Integer = 4
+  modifiers.csharp:
+  - public
+  - const
+  modifiers.vb:
+  - Public
+  - Const
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kFeatureUnsupported
+  commentId: F:VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kFeatureUnsupported
+  id: kFeatureUnsupported
+  parent: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode
+  langs:
+  - csharp
+  - vb
+  name: kFeatureUnsupported
+  nameWithType: ScreenRecorderErrorCode.kFeatureUnsupported
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kFeatureUnsupported
+  type: Field
+  source:
+    id: kFeatureUnsupported
+    path: ''
+    startLine: 196
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: 'Error code indicating that feature is not supported. '
+  example: []
+  syntax:
+    content: public const int kFeatureUnsupported = 5
+    return:
+      type: System.Int32
+    content.vb: Public Const kFeatureUnsupported As Integer = 5
+  modifiers.csharp:
+  - public
+  - const
+  modifiers.vb:
+  - Public
+  - Const
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kShareServiceUnavailable
+  commentId: F:VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kShareServiceUnavailable
+  id: kShareServiceUnavailable
+  parent: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode
+  langs:
+  - csharp
+  - vb
+  name: kShareServiceUnavailable
+  nameWithType: ScreenRecorderErrorCode.kShareServiceUnavailable
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode.kShareServiceUnavailable
+  type: Field
+  source:
+    id: kShareServiceUnavailable
+    path: ''
+    startLine: 199
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: 'Error code indicating that there is no service available for sharing. '
+  example: []
+  syntax:
+    content: public const int kShareServiceUnavailable = 6
+    return:
+      type: System.Int32
+    content.vb: Public Const kShareServiceUnavailable As Integer = 6
+  modifiers.csharp:
+  - public
+  - const
+  modifiers.vb:
+  - Public
+  - Const
+references:
+- uid: VoxelBusters.ScreenRecorderKit
+  commentId: N:VoxelBusters.ScreenRecorderKit
+  name: VoxelBusters.ScreenRecorderKit
+  nameWithType: VoxelBusters.ScreenRecorderKit
+  fullName: VoxelBusters.ScreenRecorderKit
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  name: Object
+  nameWithType: Object
+  fullName: System.Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  name: Int32
+  nameWithType: Int32
+  fullName: System.Int32

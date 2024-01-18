@@ -24,7 +24,7 @@ namespace VoxelBusters.ScreenRecorderKit.Addons
                 {
                     callback?.Invoke((result.ResultCode == ShareSheetResultCode.Done), error);
                 },
-                shareItems: items);
+                shareItems: items.ToArray());
 #else
             callback?.Invoke(false, new Error(GifRecorder.ErrorDomain, ScreenRecorderErrorCode.kShareServiceUnavailable, "Service not available."));
 #endif
@@ -42,7 +42,7 @@ namespace VoxelBusters.ScreenRecorderKit.Addons
                 {
                     callback?.Invoke((result.ResultCode == ShareSheetResultCode.Done), error);
                 },
-                shareItems: items);
+                shareItems: items.ToArray());
 #else
             callback?.Invoke(false, new Error(VideoRecorder.ErrorDomain, ScreenRecorderErrorCode.kShareServiceUnavailable, "Service not available."));
 #endif

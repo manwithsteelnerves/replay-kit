@@ -1,34 +1,12 @@
 ### YamlMime:TableOfContent
-- uid: VoxelBusters.ReportingKit
-  name: VoxelBusters.ReportingKit
+- uid: VoxelBusters.ScreenRecorderKit
+  name: VoxelBusters.ScreenRecorderKit
   items:
-  - uid: VoxelBusters.ReportingKit.ApplicationInfo
-    name: ApplicationInfo
-  - uid: VoxelBusters.ReportingKit.BugSeverityLevel
-    name: BugSeverityLevel
-  - uid: VoxelBusters.ReportingKit.DefaultAssetDataProvider
-    name: DefaultAssetDataProvider
-  - uid: VoxelBusters.ReportingKit.IAssetDataProvider
-    name: IAssetDataProvider
-  - uid: VoxelBusters.ReportingKit.IReportCustomDataProvider
-    name: IReportCustomDataProvider
-  - uid: VoxelBusters.ReportingKit.IReportDataProvider
-    name: IReportDataProvider
-  - uid: VoxelBusters.ReportingKit.IReportFormatter
-    name: IReportFormatter
-  - uid: VoxelBusters.ReportingKit.IReportingService
-    name: IReportingService
-  - uid: VoxelBusters.ReportingKit.Report
-    name: Report
-  - uid: VoxelBusters.ReportingKit.ReportDataProvider
-    name: ReportDataProvider
-  - uid: VoxelBusters.ReportingKit.ReportingManager
-    name: ReportingManager
-  - uid: VoxelBusters.ReportingKit.ReportingServiceType
-    name: ReportingServiceType
-  - uid: VoxelBusters.ReportingKit.ReportPriorityLevel
-    name: ReportPriorityLevel
-  - uid: VoxelBusters.ReportingKit.ReportType
-    name: ReportType
-  - uid: VoxelBusters.ReportingKit.SystemInfo
-    name: SystemInfo
+  - uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+    name: IScreenRecorder
+  - uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+    name: ScreenRecorderBuilder
+  - uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode
+    name: ScreenRecorderErrorCode
+  - uid: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+    name: VideoRecorderRuntimeSettings

@@ -36,7 +36,7 @@ namespace VoxelBusters.ScreenRecorderKit
                     s_package   = new UnityPackageDefinition(
                         name: "com.voxelbusters.screenrecorderKit",
                         displayName: "Screen Recorder Kit",
-                        version: "2.1.0",
+                        version: "2.1.1",
                         defaultInstallPath: $"Assets/Plugins/VoxelBusters/ScreenRecorderKit",
                         dependencies: CoreLibrarySettings.Package);
                 }

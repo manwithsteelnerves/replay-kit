@@ -1,0 +1,476 @@
+### YamlMime:ManagedReference
+items:
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+  commentId: T:VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+  id: ScreenRecorderBuilder
+  parent: VoxelBusters.ScreenRecorderKit
+  children:
+  - VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.Build
+  - VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateGifRecorder(Camera,VoxelBusters.ScreenRecorderKit.GifRecorderSettings)
+  - VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings)
+  - VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[])
+  - VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderSettings,VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings)
+  - VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderSettings,VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[])
+  - VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.SetOnRecordingAvailable(SuccessCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult})
+  langs:
+  - csharp
+  - vb
+  name: ScreenRecorderBuilder
+  nameWithType: ScreenRecorderBuilder
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+  type: Class
+  source:
+    id: ScreenRecorderBuilder
+    path: ''
+    startLine: 1187
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nBuilder for creating an instance of IScreenRecorder for Video or Gif.\n"
+  example: []
+  syntax:
+    content: public class ScreenRecorderBuilder
+    content.vb: Public Class ScreenRecorderBuilder
+  inheritance:
+  - System.Object
+  modifiers.csharp:
+  - public
+  - class
+  modifiers.vb:
+  - Public
+  - Class
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderSettings,VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[])
+  commentId: M:VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderSettings,VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[])
+  id: CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderSettings,VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[])
+  parent: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+  langs:
+  - csharp
+  - vb
+  name: CreateVideoRecorder(VideoRecorderSettings, VideoRecorderRuntimeSettingsOption[])
+  nameWithType: ScreenRecorderBuilder.CreateVideoRecorder(VideoRecorderSettings, VideoRecorderRuntimeSettingsOption[])
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderSettings, VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[])
+  type: Method
+  source:
+    id: CreateVideoRecorder
+    path: ''
+    startLine: 1011
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nCreates an instance of the video recorder.\n"
+  example: []
+  syntax:
+    content: public static ScreenRecorderBuilder CreateVideoRecorder(VideoRecorderSettings settings = null, params VideoRecorderRuntimeSettingsOption[] runtimeSettingsOptions)
+    parameters:
+    - id: settings
+      type: VoxelBusters.ScreenRecorderKit.VideoRecorderSettings
+      description: Basic settings properties.
+    - id: runtimeSettingsOptions
+      type: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[]
+      description: Runtime configurable properties.
+    return:
+      type: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+    content.vb: Public Shared Function CreateVideoRecorder(settings As VideoRecorderSettings = Nothing, ParamArray runtimeSettingsOptions As VideoRecorderRuntimeSettingsOption()) As ScreenRecorderBuilder
+  overload: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder*
+  nameWithType.vb: ScreenRecorderBuilder.CreateVideoRecorder(VideoRecorderSettings, VideoRecorderRuntimeSettingsOption())
+  modifiers.csharp:
+  - public
+  - static
+  modifiers.vb:
+  - Public
+  - Shared
+  fullName.vb: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderSettings, VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption())
+  name.vb: CreateVideoRecorder(VideoRecorderSettings, VideoRecorderRuntimeSettingsOption())
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderSettings,VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings)
+  commentId: M:VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderSettings,VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings)
+  id: CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderSettings,VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings)
+  parent: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+  langs:
+  - csharp
+  - vb
+  name: CreateVideoRecorder(VideoRecorderSettings, VideoRecorderRuntimeSettings)
+  nameWithType: ScreenRecorderBuilder.CreateVideoRecorder(VideoRecorderSettings, VideoRecorderRuntimeSettings)
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderSettings, VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings)
+  type: Method
+  source:
+    id: CreateVideoRecorder
+    path: ''
+    startLine: 1024
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nCreates an instance of the video recorder.\n"
+  example: []
+  syntax:
+    content: public static ScreenRecorderBuilder CreateVideoRecorder(VideoRecorderSettings settings = null, VideoRecorderRuntimeSettings runtimeSettings = null)
+    parameters:
+    - id: settings
+      type: VoxelBusters.ScreenRecorderKit.VideoRecorderSettings
+      description: Basic settings properties.
+    - id: runtimeSettings
+      type: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+      description: Runtime configurable properties.
+    return:
+      type: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+    content.vb: Public Shared Function CreateVideoRecorder(settings As VideoRecorderSettings = Nothing, runtimeSettings As VideoRecorderRuntimeSettings = Nothing) As ScreenRecorderBuilder
+  overload: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder*
+  modifiers.csharp:
+  - public
+  - static
+  modifiers.vb:
+  - Public
+  - Shared
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings)
+  commentId: M:VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings)
+  id: CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings)
+  parent: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+  langs:
+  - csharp
+  - vb
+  name: CreateVideoRecorder(VideoRecorderRuntimeSettings)
+  nameWithType: ScreenRecorderBuilder.CreateVideoRecorder(VideoRecorderRuntimeSettings)
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings)
+  type: Method
+  source:
+    id: CreateVideoRecorder
+    path: ''
+    startLine: 1036
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nCreates an instance of the video recorder.\n"
+  example: []
+  syntax:
+    content: public static ScreenRecorderBuilder CreateVideoRecorder(VideoRecorderRuntimeSettings runtimeSettings = null)
+    parameters:
+    - id: runtimeSettings
+      type: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+      description: Runtime configurable properties.
+    return:
+      type: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+    content.vb: Public Shared Function CreateVideoRecorder(runtimeSettings As VideoRecorderRuntimeSettings = Nothing) As ScreenRecorderBuilder
+  overload: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder*
+  modifiers.csharp:
+  - public
+  - static
+  modifiers.vb:
+  - Public
+  - Shared
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[])
+  commentId: M:VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[])
+  id: CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[])
+  parent: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+  langs:
+  - csharp
+  - vb
+  name: CreateVideoRecorder(VideoRecorderRuntimeSettingsOption[])
+  nameWithType: ScreenRecorderBuilder.CreateVideoRecorder(VideoRecorderRuntimeSettingsOption[])
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[])
+  type: Method
+  source:
+    id: CreateVideoRecorder
+    path: ''
+    startLine: 1047
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nCreates an instance of the video recorder.\n"
+  example: []
+  syntax:
+    content: public static ScreenRecorderBuilder CreateVideoRecorder(params VideoRecorderRuntimeSettingsOption[] runtimeSettingsOptions)
+    parameters:
+    - id: runtimeSettingsOptions
+      type: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[]
+      description: Runtime configurable properties.
+    return:
+      type: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+    content.vb: Public Shared Function CreateVideoRecorder(ParamArray runtimeSettingsOptions As VideoRecorderRuntimeSettingsOption()) As ScreenRecorderBuilder
+  overload: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder*
+  nameWithType.vb: ScreenRecorderBuilder.CreateVideoRecorder(VideoRecorderRuntimeSettingsOption())
+  modifiers.csharp:
+  - public
+  - static
+  modifiers.vb:
+  - Public
+  - Shared
+  fullName.vb: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder(VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption())
+  name.vb: CreateVideoRecorder(VideoRecorderRuntimeSettingsOption())
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateGifRecorder(Camera,VoxelBusters.ScreenRecorderKit.GifRecorderSettings)
+  commentId: M:VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateGifRecorder(Camera,VoxelBusters.ScreenRecorderKit.GifRecorderSettings)
+  id: CreateGifRecorder(Camera,VoxelBusters.ScreenRecorderKit.GifRecorderSettings)
+  parent: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+  langs:
+  - csharp
+  - vb
+  name: CreateGifRecorder(Camera, GifRecorderSettings)
+  nameWithType: ScreenRecorderBuilder.CreateGifRecorder(Camera, GifRecorderSettings)
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateGifRecorder(Camera, VoxelBusters.ScreenRecorderKit.GifRecorderSettings)
+  type: Method
+  source:
+    id: CreateGifRecorder
+    path: ''
+    startLine: 1166
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nCreates an instance of GIF recorder.\n"
+  example: []
+  syntax:
+    content: public static ScreenRecorderBuilder CreateGifRecorder(Camera camera = null, GifRecorderSettings settings = null)
+    parameters:
+    - id: camera
+      type: Camera
+      description: Camera which needs to be recorded. If null, whole screen will be recorded.
+    - id: settings
+      type: VoxelBusters.ScreenRecorderKit.GifRecorderSettings
+      description: Settings for configuring this gif recorder.
+    return:
+      type: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+    content.vb: Public Shared Function CreateGifRecorder(camera As Camera = Nothing, settings As GifRecorderSettings = Nothing) As ScreenRecorderBuilder
+  overload: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateGifRecorder*
+  modifiers.csharp:
+  - public
+  - static
+  modifiers.vb:
+  - Public
+  - Shared
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.SetOnRecordingAvailable(SuccessCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult})
+  commentId: M:VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.SetOnRecordingAvailable(SuccessCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult})
+  id: SetOnRecordingAvailable(SuccessCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult})
+  parent: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+  langs:
+  - csharp
+  - vb
+  name: SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult>)
+  nameWithType: ScreenRecorderBuilder.SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult>)
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.SetOnRecordingAvailable(SuccessCallback<VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult>)
+  type: Method
+  source:
+    id: SetOnRecordingAvailable
+    path: ''
+    startLine: 1208
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  syntax:
+    content: public ScreenRecorderBuilder SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult> callback = null)
+    parameters:
+    - id: callback
+      type: SuccessCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult}
+    return:
+      type: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+    content.vb: Public Function SetOnRecordingAvailable(callback As SuccessCallback(Of ScreenRecorderRecordingAvailableResult) = Nothing) As ScreenRecorderBuilder
+  overload: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.SetOnRecordingAvailable*
+  nameWithType.vb: ScreenRecorderBuilder.SetOnRecordingAvailable(SuccessCallback(Of ScreenRecorderRecordingAvailableResult))
+  modifiers.csharp:
+  - public
+  modifiers.vb:
+  - Public
+  fullName.vb: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.SetOnRecordingAvailable(SuccessCallback(Of VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult))
+  name.vb: SetOnRecordingAvailable(SuccessCallback(Of ScreenRecorderRecordingAvailableResult))
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.Build
+  commentId: M:VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.Build
+  id: Build
+  parent: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+  langs:
+  - csharp
+  - vb
+  name: Build()
+  nameWithType: ScreenRecorderBuilder.Build()
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.Build()
+  type: Method
+  source:
+    id: Build
+    path: ''
+    startLine: 1219
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  syntax:
+    content: public IScreenRecorder Build()
+    return:
+      type: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+    content.vb: Public Function Build As IScreenRecorder
+  overload: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.Build*
+  modifiers.csharp:
+  - public
+  modifiers.vb:
+  - Public
+references:
+- uid: VoxelBusters.ScreenRecorderKit
+  commentId: N:VoxelBusters.ScreenRecorderKit
+  name: VoxelBusters.ScreenRecorderKit
+  nameWithType: VoxelBusters.ScreenRecorderKit
+  fullName: VoxelBusters.ScreenRecorderKit
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  name: Object
+  nameWithType: Object
+  fullName: System.Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder*
+  commentId: Overload:VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder
+  name: CreateVideoRecorder
+  nameWithType: ScreenRecorderBuilder.CreateVideoRecorder
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateVideoRecorder
+- uid: VoxelBusters.ScreenRecorderKit.VideoRecorderSettings
+  commentId: T:VoxelBusters.ScreenRecorderKit.VideoRecorderSettings
+  parent: VoxelBusters.ScreenRecorderKit
+  name: VideoRecorderSettings
+  nameWithType: VideoRecorderSettings
+  fullName: VoxelBusters.ScreenRecorderKit.VideoRecorderSettings
+- uid: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[]
+  isExternal: true
+  name: VideoRecorderRuntimeSettingsOption[]
+  nameWithType: VideoRecorderRuntimeSettingsOption[]
+  fullName: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[]
+  nameWithType.vb: VideoRecorderRuntimeSettingsOption()
+  fullName.vb: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption()
+  name.vb: VideoRecorderRuntimeSettingsOption()
+  spec.csharp:
+  - uid: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption
+    name: VideoRecorderRuntimeSettingsOption
+    nameWithType: VideoRecorderRuntimeSettingsOption
+    fullName: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption
+  - name: '[]'
+    nameWithType: '[]'
+    fullName: '[]'
+  spec.vb:
+  - uid: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption
+    name: VideoRecorderRuntimeSettingsOption
+    nameWithType: VideoRecorderRuntimeSettingsOption
+    fullName: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption
+  - name: ()
+    nameWithType: ()
+    fullName: ()
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+  commentId: T:VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+  parent: VoxelBusters.ScreenRecorderKit
+  name: ScreenRecorderBuilder
+  nameWithType: ScreenRecorderBuilder
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+- uid: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+  commentId: T:VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+  parent: VoxelBusters.ScreenRecorderKit
+  name: VideoRecorderRuntimeSettings
+  nameWithType: VideoRecorderRuntimeSettings
+  fullName: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateGifRecorder*
+  commentId: Overload:VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateGifRecorder
+  name: CreateGifRecorder
+  nameWithType: ScreenRecorderBuilder.CreateGifRecorder
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.CreateGifRecorder
+- uid: Camera
+  commentId: '!:Camera'
+  isExternal: true
+  name: Camera
+  nameWithType: Camera
+  fullName: Camera
+- uid: VoxelBusters.ScreenRecorderKit.GifRecorderSettings
+  commentId: T:VoxelBusters.ScreenRecorderKit.GifRecorderSettings
+  parent: VoxelBusters.ScreenRecorderKit
+  name: GifRecorderSettings
+  nameWithType: GifRecorderSettings
+  fullName: VoxelBusters.ScreenRecorderKit.GifRecorderSettings
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.SetOnRecordingAvailable*
+  commentId: Overload:VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.SetOnRecordingAvailable
+  name: SetOnRecordingAvailable
+  nameWithType: ScreenRecorderBuilder.SetOnRecordingAvailable
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.SetOnRecordingAvailable
+- uid: SuccessCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult}
+  commentId: '!:SuccessCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult}'
+  definition: SuccessCallback`1
+  name: SuccessCallback<ScreenRecorderRecordingAvailableResult>
+  nameWithType: SuccessCallback<ScreenRecorderRecordingAvailableResult>
+  fullName: SuccessCallback<VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult>
+  nameWithType.vb: SuccessCallback(Of ScreenRecorderRecordingAvailableResult)
+  fullName.vb: SuccessCallback(Of VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult)
+  name.vb: SuccessCallback(Of ScreenRecorderRecordingAvailableResult)
+  spec.csharp:
+  - uid: SuccessCallback`1
+    name: SuccessCallback
+    nameWithType: SuccessCallback
+    fullName: SuccessCallback
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult
+    name: ScreenRecorderRecordingAvailableResult
+    nameWithType: ScreenRecorderRecordingAvailableResult
+    fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: SuccessCallback`1
+    name: SuccessCallback
+    nameWithType: SuccessCallback
+    fullName: SuccessCallback
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult
+    name: ScreenRecorderRecordingAvailableResult
+    nameWithType: ScreenRecorderRecordingAvailableResult
+    fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: SuccessCallback`1
+  isExternal: true
+  name: SuccessCallback<>
+  nameWithType: SuccessCallback<>
+  fullName: SuccessCallback<>
+  nameWithType.vb: SuccessCallback(Of )
+  fullName.vb: SuccessCallback(Of )
+  name.vb: SuccessCallback(Of )
+  spec.csharp:
+  - uid: SuccessCallback`1
+    name: SuccessCallback
+    nameWithType: SuccessCallback
+    fullName: SuccessCallback
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: SuccessCallback`1
+    name: SuccessCallback
+    nameWithType: SuccessCallback
+    fullName: SuccessCallback
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.Build*
+  commentId: Overload:VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.Build
+  name: Build
+  nameWithType: ScreenRecorderBuilder.Build
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder.Build
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  commentId: T:VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  parent: VoxelBusters.ScreenRecorderKit
+  name: IScreenRecorder
+  nameWithType: IScreenRecorder
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder

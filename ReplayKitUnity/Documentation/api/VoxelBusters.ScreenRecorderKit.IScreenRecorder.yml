@@ -1,0 +1,735 @@
+### YamlMime:ManagedReference
+items:
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  commentId: T:VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  id: IScreenRecorder
+  parent: VoxelBusters.ScreenRecorderKit
+  children:
+  - VoxelBusters.ScreenRecorderKit.IScreenRecorder.CanRecord
+  - VoxelBusters.ScreenRecorderKit.IScreenRecorder.DiscardRecording(CompletionCallback)
+  - VoxelBusters.ScreenRecorderKit.IScreenRecorder.Flush
+  - VoxelBusters.ScreenRecorderKit.IScreenRecorder.IsPausedOrRecording
+  - VoxelBusters.ScreenRecorderKit.IScreenRecorder.IsRecording
+  - VoxelBusters.ScreenRecorderKit.IScreenRecorder.OpenRecording(CompletionCallback)
+  - VoxelBusters.ScreenRecorderKit.IScreenRecorder.PauseRecording(CompletionCallback)
+  - VoxelBusters.ScreenRecorderKit.IScreenRecorder.PrepareRecording(CompletionCallback)
+  - VoxelBusters.ScreenRecorderKit.IScreenRecorder.SaveRecording(CompletionCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult})
+  - VoxelBusters.ScreenRecorderKit.IScreenRecorder.SaveRecording(System.String,CompletionCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult})
+  - VoxelBusters.ScreenRecorderKit.IScreenRecorder.SetOnRecordingAvailable(SuccessCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult})
+  - VoxelBusters.ScreenRecorderKit.IScreenRecorder.ShareRecording(System.String,System.String,CompletionCallback)
+  - VoxelBusters.ScreenRecorderKit.IScreenRecorder.StartRecording(CompletionCallback)
+  - VoxelBusters.ScreenRecorderKit.IScreenRecorder.StopRecording(CompletionCallback)
+  - VoxelBusters.ScreenRecorderKit.IScreenRecorder.StopRecording(System.Boolean,CompletionCallback)
+  langs:
+  - csharp
+  - vb
+  name: IScreenRecorder
+  nameWithType: IScreenRecorder
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  type: Interface
+  source:
+    id: IScreenRecorder
+    path: ''
+    startLine: 895
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nInterface for holding an instance of VideoRecorder or GidRecorder used for recording.\n"
+  example: []
+  syntax:
+    content: public interface IScreenRecorder
+    content.vb: Public Interface IScreenRecorder
+  modifiers.csharp:
+  - public
+  - interface
+  modifiers.vb:
+  - Public
+  - Interface
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.CanRecord
+  commentId: M:VoxelBusters.ScreenRecorderKit.IScreenRecorder.CanRecord
+  id: CanRecord
+  parent: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  langs:
+  - csharp
+  - vb
+  name: CanRecord()
+  nameWithType: IScreenRecorder.CanRecord()
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.CanRecord()
+  type: Method
+  source:
+    id: CanRecord
+    path: ''
+    startLine: 904
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nCheck if recording is allowed or not.\n"
+  example: []
+  syntax:
+    content: bool CanRecord()
+    return:
+      type: System.Boolean
+      description: Returns false if recording api is not available or if resources are not available for recording.
+    content.vb: Function CanRecord As Boolean
+  overload: VoxelBusters.ScreenRecorderKit.IScreenRecorder.CanRecord*
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.IsRecording
+  commentId: M:VoxelBusters.ScreenRecorderKit.IScreenRecorder.IsRecording
+  id: IsRecording
+  parent: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  langs:
+  - csharp
+  - vb
+  name: IsRecording()
+  nameWithType: IScreenRecorder.IsRecording()
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.IsRecording()
+  type: Method
+  source:
+    id: IsRecording
+    path: ''
+    startLine: 910
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nCheck if recording is happening or not.\n"
+  example: []
+  syntax:
+    content: bool IsRecording()
+    return:
+      type: System.Boolean
+      description: Returns true if recording is active and not paused. False if no active recording exists or a recording is paused
+    content.vb: Function IsRecording As Boolean
+  overload: VoxelBusters.ScreenRecorderKit.IScreenRecorder.IsRecording*
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.IsPausedOrRecording
+  commentId: M:VoxelBusters.ScreenRecorderKit.IScreenRecorder.IsPausedOrRecording
+  id: IsPausedOrRecording
+  parent: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  langs:
+  - csharp
+  - vb
+  name: IsPausedOrRecording()
+  nameWithType: IScreenRecorder.IsPausedOrRecording()
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.IsPausedOrRecording()
+  type: Method
+  source:
+    id: IsPausedOrRecording
+    path: ''
+    startLine: 916
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nCheck if an active recording exists\n"
+  example: []
+  syntax:
+    content: bool IsPausedOrRecording()
+    return:
+      type: System.Boolean
+      description: Returns true if a recording is active or recording is paused. False if no active recording exists.
+    content.vb: Function IsPausedOrRecording As Boolean
+  overload: VoxelBusters.ScreenRecorderKit.IScreenRecorder.IsPausedOrRecording*
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.PrepareRecording(CompletionCallback)
+  commentId: M:VoxelBusters.ScreenRecorderKit.IScreenRecorder.PrepareRecording(CompletionCallback)
+  id: PrepareRecording(CompletionCallback)
+  parent: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  langs:
+  - csharp
+  - vb
+  name: PrepareRecording(CompletionCallback)
+  nameWithType: IScreenRecorder.PrepareRecording(CompletionCallback)
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.PrepareRecording(CompletionCallback)
+  type: Method
+  source:
+    id: PrepareRecording
+    path: ''
+    startLine: 922
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nPrepare for recording\n"
+  example: []
+  syntax:
+    content: void PrepareRecording(CompletionCallback callback = null)
+    parameters:
+    - id: callback
+      type: CompletionCallback
+      description: Callback to get triggered once prepare action is complete
+    content.vb: Sub PrepareRecording(callback As CompletionCallback = Nothing)
+  overload: VoxelBusters.ScreenRecorderKit.IScreenRecorder.PrepareRecording*
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.StartRecording(CompletionCallback)
+  commentId: M:VoxelBusters.ScreenRecorderKit.IScreenRecorder.StartRecording(CompletionCallback)
+  id: StartRecording(CompletionCallback)
+  parent: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  langs:
+  - csharp
+  - vb
+  name: StartRecording(CompletionCallback)
+  nameWithType: IScreenRecorder.StartRecording(CompletionCallback)
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.StartRecording(CompletionCallback)
+  type: Method
+  source:
+    id: StartRecording
+    path: ''
+    startLine: 928
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nStart a recording\n"
+  example: []
+  syntax:
+    content: void StartRecording(CompletionCallback callback = null)
+    parameters:
+    - id: callback
+      type: CompletionCallback
+      description: Callback to get triggered once start action is complete
+    content.vb: Sub StartRecording(callback As CompletionCallback = Nothing)
+  overload: VoxelBusters.ScreenRecorderKit.IScreenRecorder.StartRecording*
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.PauseRecording(CompletionCallback)
+  commentId: M:VoxelBusters.ScreenRecorderKit.IScreenRecorder.PauseRecording(CompletionCallback)
+  id: PauseRecording(CompletionCallback)
+  parent: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  langs:
+  - csharp
+  - vb
+  name: PauseRecording(CompletionCallback)
+  nameWithType: IScreenRecorder.PauseRecording(CompletionCallback)
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.PauseRecording(CompletionCallback)
+  type: Method
+  source:
+    id: PauseRecording
+    path: ''
+    startLine: 934
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nPause an active recording\n"
+  example: []
+  syntax:
+    content: void PauseRecording(CompletionCallback callback = null)
+    parameters:
+    - id: callback
+      type: CompletionCallback
+      description: Callback to get triggered once after pause action is complete.
+    content.vb: Sub PauseRecording(callback As CompletionCallback = Nothing)
+  overload: VoxelBusters.ScreenRecorderKit.IScreenRecorder.PauseRecording*
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.StopRecording(CompletionCallback)
+  commentId: M:VoxelBusters.ScreenRecorderKit.IScreenRecorder.StopRecording(CompletionCallback)
+  id: StopRecording(CompletionCallback)
+  parent: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  langs:
+  - csharp
+  - vb
+  name: StopRecording(CompletionCallback)
+  nameWithType: IScreenRecorder.StopRecording(CompletionCallback)
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.StopRecording(CompletionCallback)
+  type: Method
+  source:
+    id: StopRecording
+    path: ''
+    startLine: 940
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nStop an active recording\n"
+  example: []
+  syntax:
+    content: void StopRecording(CompletionCallback callback = null)
+    parameters:
+    - id: callback
+      type: CompletionCallback
+      description: Callback to get triggered once after stop action is complete.
+    content.vb: Sub StopRecording(callback As CompletionCallback = Nothing)
+  overload: VoxelBusters.ScreenRecorderKit.IScreenRecorder.StopRecording*
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.StopRecording(System.Boolean,CompletionCallback)
+  commentId: M:VoxelBusters.ScreenRecorderKit.IScreenRecorder.StopRecording(System.Boolean,CompletionCallback)
+  id: StopRecording(System.Boolean,CompletionCallback)
+  parent: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  langs:
+  - csharp
+  - vb
+  name: StopRecording(Boolean, CompletionCallback)
+  nameWithType: IScreenRecorder.StopRecording(Boolean, CompletionCallback)
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.StopRecording(System.Boolean, CompletionCallback)
+  type: Method
+  source:
+    id: StopRecording
+    path: ''
+    startLine: 947
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nStop an active recording\n"
+  example: []
+  syntax:
+    content: void StopRecording(bool flushMemory, CompletionCallback callback = null)
+    parameters:
+    - id: flushMemory
+      type: System.Boolean
+      description: If true, clears all the memory allocated for this recording.
+    - id: callback
+      type: CompletionCallback
+      description: Callback to get triggered once after stop action is complete.
+    content.vb: Sub StopRecording(flushMemory As Boolean, callback As CompletionCallback = Nothing)
+  overload: VoxelBusters.ScreenRecorderKit.IScreenRecorder.StopRecording*
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.DiscardRecording(CompletionCallback)
+  commentId: M:VoxelBusters.ScreenRecorderKit.IScreenRecorder.DiscardRecording(CompletionCallback)
+  id: DiscardRecording(CompletionCallback)
+  parent: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  langs:
+  - csharp
+  - vb
+  name: DiscardRecording(CompletionCallback)
+  nameWithType: IScreenRecorder.DiscardRecording(CompletionCallback)
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.DiscardRecording(CompletionCallback)
+  type: Method
+  source:
+    id: DiscardRecording
+    path: ''
+    startLine: 953
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nDiscard an active recording. This won&apos;t trigger SetOnRecordingAvailable callback as the current recording is disposed.\n"
+  example: []
+  syntax:
+    content: void DiscardRecording(CompletionCallback callback = null)
+    parameters:
+    - id: callback
+      type: CompletionCallback
+      description: Callback to get triggered once discard action is complete.
+    content.vb: Sub DiscardRecording(callback As CompletionCallback = Nothing)
+  overload: VoxelBusters.ScreenRecorderKit.IScreenRecorder.DiscardRecording*
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.SaveRecording(CompletionCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult})
+  commentId: M:VoxelBusters.ScreenRecorderKit.IScreenRecorder.SaveRecording(CompletionCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult})
+  id: SaveRecording(CompletionCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult})
+  parent: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  langs:
+  - csharp
+  - vb
+  name: SaveRecording(CompletionCallback<ScreenRecorderSaveRecordingResult>)
+  nameWithType: IScreenRecorder.SaveRecording(CompletionCallback<ScreenRecorderSaveRecordingResult>)
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.SaveRecording(CompletionCallback<VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult>)
+  type: Method
+  source:
+    id: SaveRecording
+    path: ''
+    startLine: 959
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nSave an active recording\n"
+  example: []
+  syntax:
+    content: void SaveRecording(CompletionCallback<ScreenRecorderSaveRecordingResult> callback = null)
+    parameters:
+    - id: callback
+      type: CompletionCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult}
+      description: Callback to get triggered once save action is complete. This returns a result where you can fetch path.
+    content.vb: Sub SaveRecording(callback As CompletionCallback(Of ScreenRecorderSaveRecordingResult) = Nothing)
+  overload: VoxelBusters.ScreenRecorderKit.IScreenRecorder.SaveRecording*
+  nameWithType.vb: IScreenRecorder.SaveRecording(CompletionCallback(Of ScreenRecorderSaveRecordingResult))
+  fullName.vb: VoxelBusters.ScreenRecorderKit.IScreenRecorder.SaveRecording(CompletionCallback(Of VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult))
+  name.vb: SaveRecording(CompletionCallback(Of ScreenRecorderSaveRecordingResult))
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.SaveRecording(System.String,CompletionCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult})
+  commentId: M:VoxelBusters.ScreenRecorderKit.IScreenRecorder.SaveRecording(System.String,CompletionCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult})
+  id: SaveRecording(System.String,CompletionCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult})
+  parent: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  langs:
+  - csharp
+  - vb
+  name: SaveRecording(String, CompletionCallback<ScreenRecorderSaveRecordingResult>)
+  nameWithType: IScreenRecorder.SaveRecording(String, CompletionCallback<ScreenRecorderSaveRecordingResult>)
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.SaveRecording(System.String, CompletionCallback<VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult>)
+  type: Method
+  source:
+    id: SaveRecording
+    path: ''
+    startLine: 966
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nSave an active recording with a provided filename.\n"
+  example: []
+  syntax:
+    content: void SaveRecording(string fileName, CompletionCallback<ScreenRecorderSaveRecordingResult> callback = null)
+    parameters:
+    - id: fileName
+      type: System.String
+      description: Filename to be set on saving a recording.
+    - id: callback
+      type: CompletionCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult}
+      description: Callback to get triggered once save action is complete. This returns a result where you can fetch path.
+    content.vb: Sub SaveRecording(fileName As String, callback As CompletionCallback(Of ScreenRecorderSaveRecordingResult) = Nothing)
+  overload: VoxelBusters.ScreenRecorderKit.IScreenRecorder.SaveRecording*
+  nameWithType.vb: IScreenRecorder.SaveRecording(String, CompletionCallback(Of ScreenRecorderSaveRecordingResult))
+  fullName.vb: VoxelBusters.ScreenRecorderKit.IScreenRecorder.SaveRecording(System.String, CompletionCallback(Of VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult))
+  name.vb: SaveRecording(String, CompletionCallback(Of ScreenRecorderSaveRecordingResult))
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.SetOnRecordingAvailable(SuccessCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult})
+  commentId: M:VoxelBusters.ScreenRecorderKit.IScreenRecorder.SetOnRecordingAvailable(SuccessCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult})
+  id: SetOnRecordingAvailable(SuccessCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult})
+  parent: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  langs:
+  - csharp
+  - vb
+  name: SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult>)
+  nameWithType: IScreenRecorder.SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult>)
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.SetOnRecordingAvailable(SuccessCallback<VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult>)
+  type: Method
+  source:
+    id: SetOnRecordingAvailable
+    path: ''
+    startLine: 972
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nSet a callback to get triggered when a recording result is available. This will be GifTexture in-case of gif recording or video file path in-case of video recording.\n"
+  example: []
+  syntax:
+    content: void SetOnRecordingAvailable(SuccessCallback<ScreenRecorderRecordingAvailableResult> callback = null)
+    parameters:
+    - id: callback
+      type: SuccessCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult}
+      description: Callback to get triggered once a recording is available.
+    content.vb: Sub SetOnRecordingAvailable(callback As SuccessCallback(Of ScreenRecorderRecordingAvailableResult) = Nothing)
+  overload: VoxelBusters.ScreenRecorderKit.IScreenRecorder.SetOnRecordingAvailable*
+  nameWithType.vb: IScreenRecorder.SetOnRecordingAvailable(SuccessCallback(Of ScreenRecorderRecordingAvailableResult))
+  fullName.vb: VoxelBusters.ScreenRecorderKit.IScreenRecorder.SetOnRecordingAvailable(SuccessCallback(Of VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult))
+  name.vb: SetOnRecordingAvailable(SuccessCallback(Of ScreenRecorderRecordingAvailableResult))
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.OpenRecording(CompletionCallback)
+  commentId: M:VoxelBusters.ScreenRecorderKit.IScreenRecorder.OpenRecording(CompletionCallback)
+  id: OpenRecording(CompletionCallback)
+  parent: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  langs:
+  - csharp
+  - vb
+  name: OpenRecording(CompletionCallback)
+  nameWithType: IScreenRecorder.OpenRecording(CompletionCallback)
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.OpenRecording(CompletionCallback)
+  type: Method
+  source:
+    id: OpenRecording
+    path: ''
+    startLine: 978
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nOpen an active recording which just got recorded.\n"
+  example: []
+  syntax:
+    content: void OpenRecording(CompletionCallback callback = null)
+    parameters:
+    - id: callback
+      type: CompletionCallback
+      description: Callback to get triggered once the action is complete.
+    content.vb: Sub OpenRecording(callback As CompletionCallback = Nothing)
+  overload: VoxelBusters.ScreenRecorderKit.IScreenRecorder.OpenRecording*
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.ShareRecording(System.String,System.String,CompletionCallback)
+  commentId: M:VoxelBusters.ScreenRecorderKit.IScreenRecorder.ShareRecording(System.String,System.String,CompletionCallback)
+  id: ShareRecording(System.String,System.String,CompletionCallback)
+  parent: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  langs:
+  - csharp
+  - vb
+  name: ShareRecording(String, String, CompletionCallback)
+  nameWithType: IScreenRecorder.ShareRecording(String, String, CompletionCallback)
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.ShareRecording(System.String, System.String, CompletionCallback)
+  type: Method
+  source:
+    id: ShareRecording
+    path: ''
+    startLine: 986
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nShare an active recording which just got recorded.\n"
+  example: []
+  syntax:
+    content: void ShareRecording(string text = null, string subject = null, CompletionCallback callback = null)
+    parameters:
+    - id: text
+      type: System.String
+      description: Share text used for sharing.
+    - id: subject
+      type: System.String
+      description: Subject text that needs to be used as subject.
+    - id: callback
+      type: CompletionCallback
+      description: Callback that gets triggered once share action is complete.
+    content.vb: Sub ShareRecording(text As String = Nothing, subject As String = Nothing, callback As CompletionCallback = Nothing)
+  overload: VoxelBusters.ScreenRecorderKit.IScreenRecorder.ShareRecording*
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.Flush
+  commentId: M:VoxelBusters.ScreenRecorderKit.IScreenRecorder.Flush
+  id: Flush
+  parent: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  langs:
+  - csharp
+  - vb
+  name: Flush()
+  nameWithType: IScreenRecorder.Flush()
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.Flush()
+  type: Method
+  source:
+    id: Flush
+    path: ''
+    startLine: 991
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nFlush any resources created for recording.\n"
+  example: []
+  syntax:
+    content: void Flush()
+    content.vb: Sub Flush
+  overload: VoxelBusters.ScreenRecorderKit.IScreenRecorder.Flush*
+references:
+- uid: VoxelBusters.ScreenRecorderKit
+  commentId: N:VoxelBusters.ScreenRecorderKit
+  name: VoxelBusters.ScreenRecorderKit
+  nameWithType: VoxelBusters.ScreenRecorderKit
+  fullName: VoxelBusters.ScreenRecorderKit
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.CanRecord*
+  commentId: Overload:VoxelBusters.ScreenRecorderKit.IScreenRecorder.CanRecord
+  name: CanRecord
+  nameWithType: IScreenRecorder.CanRecord
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.CanRecord
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  name: Boolean
+  nameWithType: Boolean
+  fullName: System.Boolean
+- uid: System
+  commentId: N:System
+  isExternal: true
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.IsRecording*
+  commentId: Overload:VoxelBusters.ScreenRecorderKit.IScreenRecorder.IsRecording
+  name: IsRecording
+  nameWithType: IScreenRecorder.IsRecording
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.IsRecording
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.IsPausedOrRecording*
+  commentId: Overload:VoxelBusters.ScreenRecorderKit.IScreenRecorder.IsPausedOrRecording
+  name: IsPausedOrRecording
+  nameWithType: IScreenRecorder.IsPausedOrRecording
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.IsPausedOrRecording
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.PrepareRecording*
+  commentId: Overload:VoxelBusters.ScreenRecorderKit.IScreenRecorder.PrepareRecording
+  name: PrepareRecording
+  nameWithType: IScreenRecorder.PrepareRecording
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.PrepareRecording
+- uid: CompletionCallback
+  isExternal: true
+  name: CompletionCallback
+  nameWithType: CompletionCallback
+  fullName: CompletionCallback
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.StartRecording*
+  commentId: Overload:VoxelBusters.ScreenRecorderKit.IScreenRecorder.StartRecording
+  name: StartRecording
+  nameWithType: IScreenRecorder.StartRecording
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.StartRecording
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.PauseRecording*
+  commentId: Overload:VoxelBusters.ScreenRecorderKit.IScreenRecorder.PauseRecording
+  name: PauseRecording
+  nameWithType: IScreenRecorder.PauseRecording
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.PauseRecording
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.StopRecording*
+  commentId: Overload:VoxelBusters.ScreenRecorderKit.IScreenRecorder.StopRecording
+  name: StopRecording
+  nameWithType: IScreenRecorder.StopRecording
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.StopRecording
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.DiscardRecording*
+  commentId: Overload:VoxelBusters.ScreenRecorderKit.IScreenRecorder.DiscardRecording
+  name: DiscardRecording
+  nameWithType: IScreenRecorder.DiscardRecording
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.DiscardRecording
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.SaveRecording*
+  commentId: Overload:VoxelBusters.ScreenRecorderKit.IScreenRecorder.SaveRecording
+  name: SaveRecording
+  nameWithType: IScreenRecorder.SaveRecording
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.SaveRecording
+- uid: CompletionCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult}
+  commentId: '!:CompletionCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult}'
+  definition: CompletionCallback`1
+  name: CompletionCallback<ScreenRecorderSaveRecordingResult>
+  nameWithType: CompletionCallback<ScreenRecorderSaveRecordingResult>
+  fullName: CompletionCallback<VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult>
+  nameWithType.vb: CompletionCallback(Of ScreenRecorderSaveRecordingResult)
+  fullName.vb: CompletionCallback(Of VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult)
+  name.vb: CompletionCallback(Of ScreenRecorderSaveRecordingResult)
+  spec.csharp:
+  - uid: CompletionCallback`1
+    name: CompletionCallback
+    nameWithType: CompletionCallback
+    fullName: CompletionCallback
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult
+    name: ScreenRecorderSaveRecordingResult
+    nameWithType: ScreenRecorderSaveRecordingResult
+    fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: CompletionCallback`1
+    name: CompletionCallback
+    nameWithType: CompletionCallback
+    fullName: CompletionCallback
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult
+    name: ScreenRecorderSaveRecordingResult
+    nameWithType: ScreenRecorderSaveRecordingResult
+    fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderSaveRecordingResult
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: CompletionCallback`1
+  isExternal: true
+  name: CompletionCallback<>
+  nameWithType: CompletionCallback<>
+  fullName: CompletionCallback<>
+  nameWithType.vb: CompletionCallback(Of )
+  fullName.vb: CompletionCallback(Of )
+  name.vb: CompletionCallback(Of )
+  spec.csharp:
+  - uid: CompletionCallback`1
+    name: CompletionCallback
+    nameWithType: CompletionCallback
+    fullName: CompletionCallback
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: CompletionCallback`1
+    name: CompletionCallback
+    nameWithType: CompletionCallback
+    fullName: CompletionCallback
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  name: String
+  nameWithType: String
+  fullName: System.String
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.SetOnRecordingAvailable*
+  commentId: Overload:VoxelBusters.ScreenRecorderKit.IScreenRecorder.SetOnRecordingAvailable
+  name: SetOnRecordingAvailable
+  nameWithType: IScreenRecorder.SetOnRecordingAvailable
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.SetOnRecordingAvailable
+- uid: SuccessCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult}
+  commentId: '!:SuccessCallback{VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult}'
+  definition: SuccessCallback`1
+  name: SuccessCallback<ScreenRecorderRecordingAvailableResult>
+  nameWithType: SuccessCallback<ScreenRecorderRecordingAvailableResult>
+  fullName: SuccessCallback<VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult>
+  nameWithType.vb: SuccessCallback(Of ScreenRecorderRecordingAvailableResult)
+  fullName.vb: SuccessCallback(Of VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult)
+  name.vb: SuccessCallback(Of ScreenRecorderRecordingAvailableResult)
+  spec.csharp:
+  - uid: SuccessCallback`1
+    name: SuccessCallback
+    nameWithType: SuccessCallback
+    fullName: SuccessCallback
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult
+    name: ScreenRecorderRecordingAvailableResult
+    nameWithType: ScreenRecorderRecordingAvailableResult
+    fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: SuccessCallback`1
+    name: SuccessCallback
+    nameWithType: SuccessCallback
+    fullName: SuccessCallback
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult
+    name: ScreenRecorderRecordingAvailableResult
+    nameWithType: ScreenRecorderRecordingAvailableResult
+    fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderRecordingAvailableResult
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: SuccessCallback`1
+  isExternal: true
+  name: SuccessCallback<>
+  nameWithType: SuccessCallback<>
+  fullName: SuccessCallback<>
+  nameWithType.vb: SuccessCallback(Of )
+  fullName.vb: SuccessCallback(Of )
+  name.vb: SuccessCallback(Of )
+  spec.csharp:
+  - uid: SuccessCallback`1
+    name: SuccessCallback
+    nameWithType: SuccessCallback
+    fullName: SuccessCallback
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: SuccessCallback`1
+    name: SuccessCallback
+    nameWithType: SuccessCallback
+    fullName: SuccessCallback
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - name: ''
+    nameWithType: ''
+    fullName: ''
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.OpenRecording*
+  commentId: Overload:VoxelBusters.ScreenRecorderKit.IScreenRecorder.OpenRecording
+  name: OpenRecording
+  nameWithType: IScreenRecorder.OpenRecording
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.OpenRecording
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.ShareRecording*
+  commentId: Overload:VoxelBusters.ScreenRecorderKit.IScreenRecorder.ShareRecording
+  name: ShareRecording
+  nameWithType: IScreenRecorder.ShareRecording
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.ShareRecording
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder.Flush*
+  commentId: Overload:VoxelBusters.ScreenRecorderKit.IScreenRecorder.Flush
+  name: Flush
+  nameWithType: IScreenRecorder.Flush
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder.Flush

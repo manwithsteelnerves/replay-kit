@@ -6,7 +6,7 @@
                     "files": [
                         "Runtime/**.cs"
                     ],
-                    "src": "../Assets/Plugins/VoxelBusters/ReportingKit"
+                    "src": "../Assets/Plugins/VoxelBusters/ScreenRecorderKit"
                 }
             ],
             "dest": "api",
@@ -17,7 +17,7 @@
     ],
     "build": {
         "globalMetadata": {
-            "_appTitle": "Reporting Kit",
+            "_appTitle": "Screen Recorder Kit",
             "_appFooter": "Copyright © 2022 Voxel Busters Interactive LLP.",
             "_appLogoPath": "images/logo.png",
             "_enableSearch": true

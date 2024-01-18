@@ -1,0 +1,48 @@
+### YamlMime:ManagedReference
+items:
+- uid: VoxelBusters.ScreenRecorderKit
+  commentId: N:VoxelBusters.ScreenRecorderKit
+  id: VoxelBusters.ScreenRecorderKit
+  children:
+  - VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  - VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+  - VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode
+  - VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+  langs:
+  - csharp
+  - vb
+  name: VoxelBusters.ScreenRecorderKit
+  nameWithType: VoxelBusters.ScreenRecorderKit
+  fullName: VoxelBusters.ScreenRecorderKit
+  type: Namespace
+  assemblies:
+  - cs.temp.dll
+references:
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode
+  commentId: T:VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode
+  name: ScreenRecorderErrorCode
+  nameWithType: ScreenRecorderErrorCode
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderErrorCode
+- uid: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  commentId: T:VoxelBusters.ScreenRecorderKit.IScreenRecorder
+  parent: VoxelBusters.ScreenRecorderKit
+  name: IScreenRecorder
+  nameWithType: IScreenRecorder
+  fullName: VoxelBusters.ScreenRecorderKit.IScreenRecorder
+- uid: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+  commentId: T:VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+  parent: VoxelBusters.ScreenRecorderKit
+  name: ScreenRecorderBuilder
+  nameWithType: ScreenRecorderBuilder
+  fullName: VoxelBusters.ScreenRecorderKit.ScreenRecorderBuilder
+- uid: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+  commentId: T:VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+  parent: VoxelBusters.ScreenRecorderKit
+  name: VideoRecorderRuntimeSettings
+  nameWithType: VideoRecorderRuntimeSettings
+  fullName: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+- uid: VoxelBusters.ScreenRecorderKit
+  commentId: N:VoxelBusters.ScreenRecorderKit
+  name: VoxelBusters.ScreenRecorderKit
+  nameWithType: VoxelBusters.ScreenRecorderKit
+  fullName: VoxelBusters.ScreenRecorderKit

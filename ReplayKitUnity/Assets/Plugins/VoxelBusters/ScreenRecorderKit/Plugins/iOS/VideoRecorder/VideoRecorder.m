@@ -70,6 +70,8 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
     _prepareListeners = [[NSMutableArray alloc] init];
     self.sessionQueue = dispatch_queue_create("Screen Recorder Kit Session Queue", DISPATCH_QUEUE_SERIAL);
     
+    captureHandler = nil;
+    
     return self;
 }
 
@@ -363,6 +365,7 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
                                               NSError * _Nullable activityError) {
 
             UnityPause(FALSE);
+            [listener onSuccess];
         }];
         
 

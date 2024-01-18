@@ -18,11 +18,11 @@ MonoBehaviour:
     m_androidProperties:
       m_videoQuality: 1
       m_customVideoBitrate:
-        m_allowCustomBitrates: 0
+        m_allowCustomBitrates: 1
         m_bitrateFactor: 0
       m_usesSavePreview: 1
       m_allowControllingAudio: 1
-      m_prioritiseAppAudioWhenUsingMicrophone: 0
+      m_prioritiseAppAudioWhenUsingMicrophone: 1
   m_gifRecorderSettings:
     m_isEnabled: 1
     m_width: 320
@@ -33,3 +33,7 @@ MonoBehaviour:
     m_quality: 15
     m_bufferSize: 3
     m_threadPriority: 1
+    m_giphyService:
+      m_apiKey: f0cba870d21649259e8d3b03a1b09a35
+      m_debugApiKey: f0cba870d21649259e8d3b03a1b09a35
+      m_username: ayyappa

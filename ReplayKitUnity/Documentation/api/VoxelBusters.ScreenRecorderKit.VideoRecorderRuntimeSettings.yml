@@ -1,0 +1,291 @@
+### YamlMime:ManagedReference
+items:
+- uid: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+  commentId: T:VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+  id: VideoRecorderRuntimeSettings
+  parent: VoxelBusters.ScreenRecorderKit
+  children:
+  - VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.#ctor(System.Nullable{System.Boolean})
+  - VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.EnableMicrophone
+  - VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.op_Implicit(VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[])~VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+  langs:
+  - csharp
+  - vb
+  name: VideoRecorderRuntimeSettings
+  nameWithType: VideoRecorderRuntimeSettings
+  fullName: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+  type: Class
+  source:
+    id: VideoRecorderRuntimeSettings
+    path: ''
+    startLine: 4619
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nSettings for configuring a video recorder.\n"
+  example: []
+  syntax:
+    content: public class VideoRecorderRuntimeSettings
+    content.vb: Public Class VideoRecorderRuntimeSettings
+  inheritance:
+  - System.Object
+  modifiers.csharp:
+  - public
+  - class
+  modifiers.vb:
+  - Public
+  - Class
+- uid: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.EnableMicrophone
+  commentId: P:VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.EnableMicrophone
+  id: EnableMicrophone
+  parent: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+  langs:
+  - csharp
+  - vb
+  name: EnableMicrophone
+  nameWithType: VideoRecorderRuntimeSettings.EnableMicrophone
+  fullName: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.EnableMicrophone
+  type: Property
+  source:
+    id: EnableMicrophone
+    path: ''
+    startLine: 4627
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nSet this to true if you want to use microphone.\n"
+  example: []
+  syntax:
+    content: public bool? EnableMicrophone { get; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Boolean}
+    content.vb: Public ReadOnly Property EnableMicrophone As Boolean?
+  overload: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.EnableMicrophone*
+  modifiers.csharp:
+  - public
+  - get
+  modifiers.vb:
+  - Public
+  - ReadOnly
+- uid: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.#ctor(System.Nullable{System.Boolean})
+  commentId: M:VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.#ctor(System.Nullable{System.Boolean})
+  id: '#ctor(System.Nullable{System.Boolean})'
+  parent: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+  langs:
+  - csharp
+  - vb
+  name: VideoRecorderRuntimeSettings(Nullable<Boolean>)
+  nameWithType: VideoRecorderRuntimeSettings.VideoRecorderRuntimeSettings(Nullable<Boolean>)
+  fullName: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.VideoRecorderRuntimeSettings(System.Nullable<System.Boolean>)
+  type: Constructor
+  source:
+    id: .ctor
+    path: ''
+    startLine: 4638
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  summary: "\nCreate an instance of VideoRecorderRuntimeSettings by passing microphone status.\n"
+  example: []
+  syntax:
+    content: public VideoRecorderRuntimeSettings(bool? enableMicrophone = default(bool? ))
+    parameters:
+    - id: enableMicrophone
+      type: System.Nullable{System.Boolean}
+      description: ''
+    content.vb: Public Sub New(enableMicrophone As Boolean? = Nothing)
+  overload: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.#ctor*
+  nameWithType.vb: VideoRecorderRuntimeSettings.VideoRecorderRuntimeSettings(Nullable(Of Boolean))
+  modifiers.csharp:
+  - public
+  modifiers.vb:
+  - Public
+  fullName.vb: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.VideoRecorderRuntimeSettings(System.Nullable(Of System.Boolean))
+  name.vb: VideoRecorderRuntimeSettings(Nullable(Of Boolean))
+- uid: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.op_Implicit(VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[])~VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+  commentId: M:VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.op_Implicit(VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[])~VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+  id: op_Implicit(VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[])~VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+  parent: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+  langs:
+  - csharp
+  - vb
+  name: Implicit(VideoRecorderRuntimeSettingsOption[] to VideoRecorderRuntimeSettings)
+  nameWithType: VideoRecorderRuntimeSettings.Implicit(VideoRecorderRuntimeSettingsOption[] to VideoRecorderRuntimeSettings)
+  fullName: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.Implicit(VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[] to VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings)
+  type: Operator
+  source:
+    id: op_Implicit
+    path: ''
+    startLine: 4649
+  assemblies:
+  - cs.temp.dll
+  namespace: VoxelBusters.ScreenRecorderKit
+  syntax:
+    content: public static implicit operator VideoRecorderRuntimeSettings(VideoRecorderRuntimeSettingsOption[] options)
+    parameters:
+    - id: options
+      type: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[]
+    return:
+      type: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+    content.vb: Public Shared Widening Operator CType(options As VideoRecorderRuntimeSettingsOption()) As VideoRecorderRuntimeSettings
+  overload: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.op_Implicit*
+  nameWithType.vb: VideoRecorderRuntimeSettings.Widening(VideoRecorderRuntimeSettingsOption() to VideoRecorderRuntimeSettings)
+  modifiers.csharp:
+  - public
+  - static
+  modifiers.vb:
+  - Public
+  - Shared
+  fullName.vb: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.Widening(VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption() to VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings)
+  name.vb: Widening(VideoRecorderRuntimeSettingsOption() to VideoRecorderRuntimeSettings)
+references:
+- uid: VoxelBusters.ScreenRecorderKit
+  commentId: N:VoxelBusters.ScreenRecorderKit
+  name: VoxelBusters.ScreenRecorderKit
+  nameWithType: VoxelBusters.ScreenRecorderKit
+  fullName: VoxelBusters.ScreenRecorderKit
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  name: Object
+  nameWithType: Object
+  fullName: System.Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.EnableMicrophone*
+  commentId: Overload:VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.EnableMicrophone
+  name: EnableMicrophone
+  nameWithType: VideoRecorderRuntimeSettings.EnableMicrophone
+  fullName: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.EnableMicrophone
+- uid: System.Nullable{System.Boolean}
+  commentId: T:System.Nullable{System.Boolean}
+  parent: System
+  definition: System.Nullable`1
+  name: Nullable<Boolean>
+  nameWithType: Nullable<Boolean>
+  fullName: System.Nullable<System.Boolean>
+  nameWithType.vb: Nullable(Of Boolean)
+  fullName.vb: System.Nullable(Of System.Boolean)
+  name.vb: Nullable(Of Boolean)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    nameWithType: Nullable
+    fullName: System.Nullable
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - uid: System.Boolean
+    name: Boolean
+    nameWithType: Boolean
+    fullName: System.Boolean
+    isExternal: true
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    nameWithType: Nullable
+    fullName: System.Nullable
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - uid: System.Boolean
+    name: Boolean
+    nameWithType: Boolean
+    fullName: System.Boolean
+    isExternal: true
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    nameWithType: Nullable
+    fullName: System.Nullable
+    isExternal: true
+  - name: <
+    nameWithType: <
+    fullName: <
+  - name: T
+    nameWithType: T
+    fullName: T
+  - name: '>'
+    nameWithType: '>'
+    fullName: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    nameWithType: Nullable
+    fullName: System.Nullable
+    isExternal: true
+  - name: '(Of '
+    nameWithType: '(Of '
+    fullName: '(Of '
+  - name: T
+    nameWithType: T
+    fullName: T
+  - name: )
+    nameWithType: )
+    fullName: )
+- uid: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.#ctor*
+  commentId: Overload:VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.#ctor
+  name: VideoRecorderRuntimeSettings
+  nameWithType: VideoRecorderRuntimeSettings.VideoRecorderRuntimeSettings
+  fullName: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.VideoRecorderRuntimeSettings
+- uid: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.op_Implicit*
+  commentId: Overload:VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.op_Implicit
+  name: Implicit
+  nameWithType: VideoRecorderRuntimeSettings.Implicit
+  fullName: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.Implicit
+  nameWithType.vb: VideoRecorderRuntimeSettings.Widening
+  fullName.vb: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings.Widening
+  name.vb: Widening
+- uid: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[]
+  isExternal: true
+  name: VideoRecorderRuntimeSettingsOption[]
+  nameWithType: VideoRecorderRuntimeSettingsOption[]
+  fullName: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption[]
+  nameWithType.vb: VideoRecorderRuntimeSettingsOption()
+  fullName.vb: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption()
+  name.vb: VideoRecorderRuntimeSettingsOption()
+  spec.csharp:
+  - uid: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption
+    name: VideoRecorderRuntimeSettingsOption
+    nameWithType: VideoRecorderRuntimeSettingsOption
+    fullName: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption
+  - name: '[]'
+    nameWithType: '[]'
+    fullName: '[]'
+  spec.vb:
+  - uid: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption
+    name: VideoRecorderRuntimeSettingsOption
+    nameWithType: VideoRecorderRuntimeSettingsOption
+    fullName: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettingsOption
+  - name: ()
+    nameWithType: ()
+    fullName: ()
+- uid: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+  commentId: T:VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings
+  parent: VoxelBusters.ScreenRecorderKit
+  name: VideoRecorderRuntimeSettings
+  nameWithType: VideoRecorderRuntimeSettings
+  fullName: VoxelBusters.ScreenRecorderKit.VideoRecorderRuntimeSettings

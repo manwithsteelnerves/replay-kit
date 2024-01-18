@@ -1,23 +1,35 @@
-# Reporting Kit
-Reporting Kit provides a lightweight plug-and-play solution to add feedback and bug reporting capabilities directly to your application. It's the one-stop solution for all your in-app reporting needs.
+# Cross Platform Screen Recorder Kit
+[Cross Platform Screen Recorder Kit](http://u3d.as/1nN3) : Easy Gif/Video Recording on iOS & Android allows to easily screen record your games on Unity. It supports both iOS and Android platforms with unified and simple API.
 
-#Key Features
+**Plugin records what ever is visible on screen**
 
-- Requires ZERO coding knowledge. Just install, configure and you are ready to use. It's that simple!
-- Supports the most popular collaboration tools. We support Jira and Trello services.
-- Create different types of reports using a single tool. Supported types are: Bug, Improvement, New Feature, Task, etc
-- Share multiple attachments with no restrictions on the file formats.
-- Built-in log tracking support enables developers to get more insight into the report.
-- Add user-specific information to the report.
-- Fully customizable reporting window. You can change the appearance of the composers as per your preference.
-- Add new capabilities by using our easily extensible system. Currently, it includes inbuilt support for Essential Kit (add attachments from the mobile gallery) and ReplayKit (add screen recordings).
-- Platform agnostic solution. You can use services on any platform.
+Plugin supports mobile platforms Android(Demo)  (API 21 and above), iOS(11 and above - iPhone 5S or later, iPad mini 2 or later, iPod Touch 6th generation, iPad Air or later.)
 
-#Supported Services
+### Highlights
 
-[Jira](https://jira.com) | [Trello](https://trello.com)
+• Unified API design.
+
+• Auto-generates Android Manifest file.
+
+• Easy API for Recording Gif/Video
+
+• Full source code is included.
 
 
-#Important links
+### Feature set
 
-[Forum](https://bit.ly/repkitfrm) | [Tutorial](https://bit.ly/repkitut) | [Support](https://discord.gg/y4kQAefbJ8)
+• Screen Record complete screen with microphone(includes UI)
+
+• Preview Recorded Video
+
+• Single API for both iOS and Android Platforms
+
+• Get recorded file path
+
+• Save recorded video to gallery
+
+• Share recorded video (Share for Gif coming soon)
+
+### Important links
+
+[Product](http://u3d.as/1nN3) | [Tutorial](https://assetstore.screenrecorderkit.voxelbusters.com) | [Support](https://discord.gg/jegTXvqPKQ)
