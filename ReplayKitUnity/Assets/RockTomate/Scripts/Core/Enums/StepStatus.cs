@@ -36,8 +36,13 @@ namespace HardCodeLab.RockTomate.Core.Enums
         Skipped,
 
         /// <summary>
-        /// Step has been interrupted
+        /// Step has been interrupted.
         /// </summary>
         Cancelled,
+        
+        /// <summary>
+        /// Step state is unknown. Normally caused by an error.
+        /// </summary>
+        Unknown,
     }
 }

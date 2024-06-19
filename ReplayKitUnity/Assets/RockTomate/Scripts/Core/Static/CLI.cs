@@ -43,7 +43,7 @@ namespace HardCodeLab.RockTomate
                 EditorApplication.Exit(1);
             }
 
-            var jobSession = JobSessionController.CreateSession(job);
+            var jobSession = JobSession.Create(job);
 
             int argsCount = 0;
             foreach (var parameter in parameters)
@@ -96,7 +96,7 @@ namespace HardCodeLab.RockTomate
             RockLog.FlushLogs();
 
             jobSession.Finished += OnJobSessionEnded;
-            jobSession.Start();
+            JobSessionController.StartSession(jobSession);
         }
 
         private static void OnJobSessionEnded()

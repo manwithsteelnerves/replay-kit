@@ -82,8 +82,7 @@ namespace HardCodeLab.RockTomate.Editor.Windows
                 variablesColumnHeader.ResizeToFit();
             }
 
-            var variablesTreeModel = new TreeModel<VariableTreeElement>(GetVariableElements(TargetVariableBank.Variables));
-            _variablesTreeView = new VariablesTreeView(_treeViewState, variablesColumnHeader, variablesTreeModel);
+            _variablesTreeView = new VariablesTreeView(_treeViewState, variablesColumnHeader, TargetVariableBank.Variables, VariablesTreeView.VariableTreeType.Bank);
 
             _newVariablePopup = new VariableCreationPopup();
             _variablesTreeView.VariableDeleted += OnVariableDeleted;

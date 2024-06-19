@@ -9,7 +9,7 @@ namespace HardCodeLab.RockTomate.Core.Data
     /// Super-class for storing BaseField
     /// </summary>
     [Serializable]
-    public abstract class BaseField
+    public abstract class BaseField : IDisposable
     {
         /// <summary>
         /// Stores the raw input of the target type.
@@ -100,6 +100,11 @@ namespace HardCodeLab.RockTomate.Core.Data
         /// <param name="newValue">The new value of the field.</param>
         public abstract void SetValue(object newValue);
 
+        /// <summary>
+        /// Called when this field is getting disposed.
+        /// </summary>
+        protected virtual void OnDispose() { }
+
         /// <inheritdoc />
         public override string ToString()
         {
@@ -119,10 +124,7 @@ namespace HardCodeLab.RockTomate.Core.Data
         /// <returns>Copy of a step instance.</returns>
         public BaseField CreateCopy()
         {
-            var bytes = SerializationHelpers.Serialize(this);
-            var copy = SerializationHelpers.Deserialize<BaseField>(bytes);
-
-            return copy;
+            return SerializationHelpers.CreateCopy(this);
         }
         
         protected bool Equals(BaseField other)
@@ -168,6 +170,12 @@ namespace HardCodeLab.RockTomate.Core.Data
                 hashCode = (hashCode * 397) ^ (Formula != null ? Formula.GetHashCode() : 0);
                 return hashCode;
             }
+        }
+
+        public void Dispose()
+        {
+            OnDispose();
+            GC.SuppressFinalize(this);
         }
     }
 }

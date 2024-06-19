@@ -22,9 +22,6 @@ namespace HardCodeLab.RockTomate.Editor.Inspectors
         /// <inheritdoc />
         public override void OnInspectorGUI()
         {
-            if (TargetJob == null)
-                return;
-
             EditorGUILayout.LabelField(string.Format("Id: {0}", TargetJob.Id));
             
             if (GUILayout.Button("Open in Job Editor", GUILayout.Height(30)))

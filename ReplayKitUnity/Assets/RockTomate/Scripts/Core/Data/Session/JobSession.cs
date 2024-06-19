@@ -455,7 +455,7 @@ namespace HardCodeLab.RockTomate.Core.Data
             var steps = CurrentJob.GetAllSteps();
             foreach (var step in steps)
             {
-                var newState = StepState.Create(step);
+                var newState = StepState.Create();
                 if (_stepStates.ContainsKey(step.Id))
                     continue;
 

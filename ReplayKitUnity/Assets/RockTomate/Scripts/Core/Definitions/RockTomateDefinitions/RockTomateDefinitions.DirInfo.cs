@@ -43,6 +43,11 @@ namespace HardCodeLab.RockTomate.Core.Definitions
             public static readonly string SessionsCachePath = PathHelpers.Combine(CacheDirectoryPath, "Sessions");
 
             /// <summary>
+            /// Extension of the session file.
+            /// </summary>
+            public const string SessionFileExtension = "session";
+            
+            /// <summary>
             /// "Steps" cache folder.
             /// </summary>
             public static readonly string StepsTempPath = PathHelpers.Combine(TempDirectoryPath, "Steps");

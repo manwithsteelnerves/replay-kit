@@ -17,12 +17,15 @@ namespace HardCodeLab.RockTomate.Editor.Controls
 {
     public sealed class VariablesTreeView : TreeViewWithModel<VariableTreeElement>
     {
+        private const string GenericDragId = "GenericDragColumnDragging";
         private const float RowHeight = 16f;
 
         private const float TypeColumnWidth = 50f;
-        private const bool CanDragItems = false;
         private const bool CanSortColumns = true;
         private const bool CanMultiSelectItems = false;
+
+        private List<BaseField> _variables;
+        private VariableTreeType _variableTreeType;
 
         private static bool CanEdit
         {
@@ -32,19 +35,34 @@ namespace HardCodeLab.RockTomate.Editor.Controls
         public event VariableTreeViewChangedEvent VariableAdded;
         public event VariableTreeViewChangedEvent VariableDeleted;
 
+        public enum VariableTreeType
+        {
+            Default,
+            Root,
+            Bank
+        }
+
         /// <inheritdoc />
-        public VariablesTreeView(TreeViewState state, MultiColumnHeader multiColumnHeader, TreeModel<VariableTreeElement> model)
-            : base(state, multiColumnHeader, model)
+        public VariablesTreeView(TreeViewState state, MultiColumnHeader multiColumnHeader, List<BaseField> variables, VariableTreeType variableTreeType = VariableTreeType.Default)
+            : base(state, multiColumnHeader, new TreeModel<VariableTreeElement>(GetVariableElements(variables, variableTreeType == VariableTreeType.Root)))
         {
             rowHeight = RowHeight;
             showBorder = true;
             customFoldoutYOffset = (RowHeight - EditorGUIUtility.singleLineHeight) * 0.5f;
             multiColumnHeader.sortingChanged += OnSortingChanged;
-
+            _variableTreeType = variableTreeType;
+            _variables = variables;
             Reload();
             ExpandAll();
 
             SetSelection(new List<int> { 0 }, TreeViewSelectionOptions.None);
+        }
+
+        public void SetVariablesList(List<BaseField> variables)
+        {
+            TreeModel = new TreeModel<VariableTreeElement>(GetVariableElements(variables,  _variableTreeType == VariableTreeType.Root));
+            _variables = variables;
+            Reload();
         }
 
         private void OnSortingChanged(MultiColumnHeader multiColumnHeader)
@@ -288,7 +306,7 @@ namespace HardCodeLab.RockTomate.Editor.Controls
 
             menu.AddItem(new GUIContent("Copy to clipboard/<value>"), false, () =>
             {
-                var evaluatedValue = isRootVariable
+                var evaluatedValue = isRootVariable || _variableTreeType == VariableTreeType.Bank
                     ? item.Data.Field.GetRawValue() 
                     : item.Data.Field.GetRawValue(JobTracker.FocusedJob);
 
@@ -396,13 +414,113 @@ namespace HardCodeLab.RockTomate.Editor.Controls
         /// <inheritdoc />
         protected override bool CanStartDrag(CanStartDragArgs args)
         {
-            return CanDragItems;
+            if (!CanEdit)
+                return false;
+
+            var field = (TreeViewItem<VariableTreeElement>)args.draggedItem;
+            return !field.Data.Field.IsReadOnly;
+        }
+
+        protected override DragAndDropVisualMode HandleDragAndDrop(DragAndDropArgs args)
+        {
+            if (!CanEdit)
+                return DragAndDropVisualMode.None;
+
+            // Check if we can handle the current drag data (could be dragged in from other areas/windows in the editor)
+            var draggedRows = DragAndDrop.GetGenericData(GenericDragId) as List<TreeViewItem>;
+            if (draggedRows == null)
+                return DragAndDropVisualMode.None;
+
+            // Parent item is null when dragging outside any tree view items.
+            switch (args.dragAndDropPosition)
+            {
+                case DragAndDropPosition.UponItem:
+                {
+                    return DragAndDropVisualMode.None;
+                }
+
+                case DragAndDropPosition.BetweenItems:
+                {
+                    if (args.performDrop)
+                    {
+                        var parentData = ((TreeViewItem<VariableTreeElement>)args.parentItem).Data;
+                        var insertIndex = args.insertAtIndex == -1
+                            ? 0
+                            : args.insertAtIndex;
+
+                        OnDropDraggedElementsAtIndex(draggedRows, parentData, insertIndex);
+                    }
+
+                    return DragAndDropVisualMode.Move;
+                }
+
+                case DragAndDropPosition.OutsideItems:
+                {
+                    if (args.performDrop)
+                        OnDropDraggedElementsAtIndex(draggedRows, TreeModel.Root, TreeModel.Root.Children.Count);
+
+                    return DragAndDropVisualMode.Move;
+                }
+                default:
+                    Debug.LogError("Unhandled enum " + args.dragAndDropPosition);
+                    return DragAndDropVisualMode.None;
+            }
+        }
+
+        protected override void OnDropDraggedElementsAtIndex(List<TreeViewItem> draggedRows, VariableTreeElement parent, int insertIndex)
+        {
+            if (!CanEdit)
+                return;
+
+            var draggedVariableElements = draggedRows
+                .Cast<TreeViewItem<VariableTreeElement>>()
+                .ToList();
+
+            foreach (var draggedElement in draggedVariableElements)
+            {
+                var draggedVariable = draggedElement.Data.Field;
+                var newIndex = insertIndex;
+
+                var initialIndex = _variables.IndexOf(draggedVariable);
+                _variables.RemoveAt(initialIndex);
+
+                if (newIndex > initialIndex)
+                    newIndex--;
+
+                _variables.Insert(newIndex, draggedVariable);
+            }
+            JobTracker.SetJobDirty();
+
+            // now do the same thing but for editor
+            base.OnDropDraggedElementsAtIndex(draggedRows, parent, insertIndex);
+        }
+
+        protected override bool CanBeParent(TreeViewItem item)
+        {
+            return false;
         }
 
         /// <inheritdoc />
         protected override bool CanMultiSelect(TreeViewItem item)
         {
             return CanMultiSelectItems;
+        }
+
+        private static List<VariableTreeElement> GetVariableElements(List<BaseField> fields, bool isRootVariable)
+        {
+            var items = new List<VariableTreeElement> {VariableTreeElement.Root()};
+
+            if (fields == null)
+                return items;
+
+            for (var i = 0; i < fields.Count; i++)
+            {
+                var variableField = fields[i];
+                var variableTreeElement = new VariableTreeElement(i + 1, 0, variableField, isRootVariable);
+                items.Add(variableTreeElement);
+            }
+
+            return items;
         }
     }
 }

@@ -102,10 +102,9 @@ namespace HardCodeLab.RockTomate.Core.Metadata
         /// Initializes a new instance of the <see cref="StepMetadata"/> class.
         /// </summary>
         /// <param name="stepType">Step type from which metadata will be generated.</param>
-        protected StepMetadata(Type stepType)
+        private StepMetadata(Type stepType)
         {
             Name = stepType.Name;
-            InitializeFields();
 
             StepDescriptionAttribute descriptionAttribute;
             if (stepType.TryGetAttribute(out descriptionAttribute))
@@ -137,15 +136,6 @@ namespace HardCodeLab.RockTomate.Core.Metadata
             HasFields = HasInputFields || HasOutputFields;
             HasOnlyInputFields = HasInputFields && !HasOutputFields;
             HasOnlyOutputFields = HasOutputFields && !HasInputFields;
-        }
-
-        /// <summary>
-        /// Initializes field dictionaries to make sure that the first item is a non-categorized field.
-        /// </summary>
-        private void InitializeFields()
-        {
-            CategorizedInputFields.Add(FieldAttribute.DefaultCategory, new List<FieldMetadata>());
-            CategorizedOutputFields.Add(FieldAttribute.DefaultCategory, new List<FieldMetadata>());
         }
 
         /// <summary>

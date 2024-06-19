@@ -154,11 +154,20 @@ namespace HardCodeLab.RockTomate.Editor.Controls
                 return;
 
             var stepTreeElement = TreeModel.Find(id);
-            bool isStepRoot = stepTreeElement.Parent == TreeModel.Root;
+            var isStepRoot = stepTreeElement.Parent == TreeModel.Root;
+            var isNeutralStep = stepTreeElement.Step is NeutralStep;
 
             var menu = new GenericMenu();
 
-            menu.AddItem(new GUIContent("Run/Run This"), false, () => RunSingleStep(id));
+            // run this
+            if (!isNeutralStep)
+            {
+                menu.AddItem(new GUIContent("Run/Run This"), false, () => RunSingleStep(id));
+            }
+            else
+            {
+                menu.AddDisabledItem(new GUIContent("Run/Run This"), false);
+            }
 
             // run from here
             if (isStepRoot)
@@ -204,7 +213,7 @@ namespace HardCodeLab.RockTomate.Editor.Controls
         private void RunJobFromStep(int id)
         {
             var stepIndex = TreeModel.Root.Children.FindIndex(x => x.Id == id);
-            JobSessionController.StartSessionAt(JobTracker.FocusedJob, stepIndex);
+            JobSessionController.StartSession(JobTracker.FocusedJob, stepIndex);
         }
 
         /// <summary>

@@ -26,7 +26,7 @@ namespace HardCodeLab.RockTomate.Core.Data
 
         protected DynamicField(string name, Func<T> predicate)
         {
-            Name = name;
+            Name = name.Trim('%');
             IsReadOnly = true;
             ReturnType = typeof(T);
             _predicate = predicate;

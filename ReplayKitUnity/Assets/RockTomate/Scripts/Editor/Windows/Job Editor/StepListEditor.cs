@@ -1,6 +1,5 @@
 ﻿using System;
 using UnityEngine;
-using UnityEditor;
 using UnityEditor.IMGUI.Controls;
 using System.Collections.Generic;
 using HardCodeLab.RockTomate.Core.Steps;
@@ -12,7 +11,6 @@ namespace HardCodeLab.RockTomate.Editor.Windows
 {
     public class StepListEditor : BaseEditor
     {
-        private static readonly string TargetJobPathPrefsKey = string.Format("{0}_{1}", "JobEditorWindow", "TargetJobPath");
         private static int _idCounter;
 
         private TreeViewState _treeViewState;
@@ -24,25 +22,6 @@ namespace HardCodeLab.RockTomate.Editor.Windows
         {
             add { _treeView.SelectedStepChanged += value; }
             remove { _treeView.SelectedStepChanged -= value; }
-        }
-
-        /// <summary>
-        /// Gets and sets a path where Target job is located.
-        /// </summary>
-        public string TargetJobPath
-        {
-            get
-            {
-                if (string.IsNullOrEmpty(TargetJobPath))
-                    TargetJobPath = EditorPrefs.GetString(TargetJobPathPrefsKey);
-
-                return TargetJobPath;
-            }
-            set
-            {
-                TargetJobPath = value;
-                EditorPrefs.SetString(TargetJobPathPrefsKey, value);
-            }
         }
 
         /// <inheritdoc />

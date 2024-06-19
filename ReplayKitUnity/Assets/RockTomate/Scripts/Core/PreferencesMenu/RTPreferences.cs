@@ -17,10 +17,13 @@ namespace HardCodeLab.RockTomate.Core.Preferences
         private static RockTomatePreferences _preferencesAsset;
 
         /// <summary>
-        /// Serialized Object instance of RockTomate Preferences.
+        /// Creates and returns a Serialized Object instance of RockTomate Preferences.
         /// </summary>
-        public static readonly SerializedObject SerializedObject = new SerializedObject(Data);
-        
+        public static SerializedObject GenerateSerializedObject()
+        {
+            return new SerializedObject(Data);
+        }
+
         /// <summary>
         /// Stores RockTomate preference settings.
         /// </summary>

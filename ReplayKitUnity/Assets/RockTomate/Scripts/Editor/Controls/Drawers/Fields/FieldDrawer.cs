@@ -66,7 +66,7 @@ namespace HardCodeLab.RockTomate.Editor.Controls
             ReturnType = field.ReturnType;
 
             const float controlsSpacing = 2;
-            const float formulaButtonSize = 16;
+            var formulaButtonSize = EditorGUIUtility.singleLineHeight;
             var formula = field.Formula;
             var fieldRect = new Rect(rect.position, new Vector2(rect.width - formulaButtonSize - controlsSpacing, rect.height));
             var formulaButtonRect = new Rect(new Vector2(rect.x + rect.width - formulaButtonSize + controlsSpacing, rect.y),

@@ -33,7 +33,7 @@ namespace HardCodeLab.RockTomate.Core.Steps
         /// This step state is used if this Step is not being run from <see cref="JobSessionController"/>
         /// </summary>
         [NonSerialized]
-        private readonly StepState _localRuntimeState = new StepState();
+        private StepState _localRuntimeState;
 
         /// <summary>
         /// Specifies what's the request of the step after it finished executing.
@@ -68,7 +68,7 @@ namespace HardCodeLab.RockTomate.Core.Steps
 
         /// <summary>
         /// Stores all the formulas of input fields. The key is input field's name.
-        /// </summary>
+        /// </summary>S
         public Dictionary<string, FormulaCollection> Formulas = new Dictionary<string, FormulaCollection>();
 
         /// <summary>
@@ -127,7 +127,7 @@ namespace HardCodeLab.RockTomate.Core.Steps
 
                 return runtimeState != null
                     ? runtimeState.Status
-                    : StepStatus.None;
+                    : StepStatus.None;  // todo: this must be switched to Unknown once step states are properly retrieved
             }
             set
             {
@@ -138,7 +138,7 @@ namespace HardCodeLab.RockTomate.Core.Steps
 
                 runtimeState.Status = value;
 
-                // if it's failed or skipped, then change child steps status as well
+                // if failed or skipped, then change child steps' statuses as well
                 if (value == StepStatus.Failed || value == StepStatus.Skipped)
                 {
                     foreach (var child in Children)
@@ -193,7 +193,10 @@ namespace HardCodeLab.RockTomate.Core.Steps
         /// </summary>
         public StepState RuntimeState
         {
-            get { return this.GetStepStateFromLatestSession() ?? _localRuntimeState; }
+            get
+            {
+                return this.GetStepStateFromLatestSession();
+            }
         }
 
         protected Step()
@@ -307,7 +310,7 @@ namespace HardCodeLab.RockTomate.Core.Steps
             if (!IsSuccess)
                 OnFail();
 
-            RockLog.WriteLine(this, LogTier.Info, "Calling post-execution operation...");
+            RockLog.WriteLine(this, LogTier.Info, "Done executing the Step. Calling post-execution operation...");
             OnPostExecute();
             RockLog.WriteLine(this, LogTier.Info, "Finished calling post-execution operation.");
 
@@ -368,7 +371,12 @@ namespace HardCodeLab.RockTomate.Core.Steps
         /// <returns>Returns a copy of this Step.</returns>
         public Step CreateCopy(bool retainId = false)
         {
-            return OnCreateCopy(retainId);
+            var copy = SerializationHelpers.CreateCopy(this);
+
+            if (!retainId)
+                RefreshId(copy);
+
+            return OnCreateCopy(copy, retainId);
         }
 
         /// <summary>
@@ -523,6 +531,7 @@ namespace HardCodeLab.RockTomate.Core.Steps
 
                 case StepStatus.None:
                 case StepStatus.Running:
+                case StepStatus.Unknown:
                 case StepStatus.Preparing:
                     RockLog.WriteLine(this, LogTier.Info, string.Format("Finished with status of \"{0}\"", Status));
                     break;
@@ -551,18 +560,14 @@ namespace HardCodeLab.RockTomate.Core.Steps
 
         /// <summary>
         /// Called when a copy of this Step is required to be made.
+        /// You can override this method to make additional modifications to copied step before it's being returned.
         /// </summary>
+        /// <param name="stepCopy">Copied step so far.</param>
         /// <param name="retainId">If true, the ID of this step will be copied over. If not, a new one will be assigned instead.</param>
         /// <returns>Copy of a step instance.</returns>
-        protected virtual Step OnCreateCopy(bool retainId = false)
+        protected virtual Step OnCreateCopy(Step stepCopy, bool retainId = false)
         {
-            var bytes = SerializationHelpers.Serialize(this);
-            var copy = SerializationHelpers.Deserialize<Step>(bytes);
-
-            if (!retainId)
-                RefreshId(copy);
-
-            return copy;
+            return stepCopy;
         }
 
         /// <summary>

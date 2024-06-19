@@ -21,9 +21,9 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
-    - Name: Id
+    - Name: _uniqueId
       Entry: 2
-      Data: 61f4d50c371f452ab0bd9636c0f0311b
+      Data: 2f14a04011764bf9be1cfa4c7c5f7788
     - Name: Steps
       Entry: 7
       Data: 0|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,

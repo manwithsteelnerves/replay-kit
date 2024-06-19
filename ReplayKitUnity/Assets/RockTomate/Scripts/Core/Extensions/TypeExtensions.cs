@@ -1,12 +1,48 @@
 using System;
 using System.Linq;
+using System.Text;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace HardCodeLab.RockTomate.Core.Extensions
 {
     public static class TypeExtensions
     {
+        /// <summary>
+        /// Returns a pretty type name of the given type.
+        /// Difference is that this function takes into account classes with generic definitions like List&lt;int&gt; or Dictionary&lt;int, string&gt;.
+        /// Works recursively.
+        /// </summary>
+        /// <param name="type">Type which name will be returned.</param>
+        /// <returns>String containing type name.</returns>
+        public static string GetPrettyTypeName(this Type type)
+        {
+            var typeName = type.Name;
+
+            if (!type.IsGenericType)
+                return typeName;
+
+            var genericArgumentTypes = type.GetGenericArguments();
+
+            var stringBuilder = new StringBuilder(typeName.Substring(0, typeName.Length - 2));
+            stringBuilder.Append('<');
+
+            for (var i = 0; i < genericArgumentTypes.Length; i++)
+            {
+                var genericType = type.GetGenericArguments()[i];
+
+                stringBuilder.Append(genericType.GetPrettyTypeName());
+
+                if (i + 1 < genericArgumentTypes.Length)
+                    stringBuilder.Append(", ");
+            }
+
+            stringBuilder.Append('>');
+
+            return stringBuilder.ToString();
+        }
+
         /// <summary>
         /// Determines whether a given type is an array, list or a collection.
         /// </summary>
@@ -64,6 +100,9 @@ namespace HardCodeLab.RockTomate.Core.Extensions
         /// <returns>Returns instance of a type representing a default value.</returns>
         public static object MakeDefaultValue(this Type type)
         {
+            if (typeof(ScriptableObject).IsAssignableFrom(type))
+                return null;
+            
             if (type == typeof(string))
                 return string.Empty;
 

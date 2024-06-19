@@ -36,7 +36,7 @@
         </provider>
 
         <service
-            android:name="com.voxelbusters.screenrecorderkit.videointernal.ScreenRecordingService"
+            android:name="com.voxelbusters.screenrecorderkit.videorecorder.internal.ScreenRecordingService"
             android:enabled="true"
             android:foregroundServiceType="mediaProjection" />
     </application>

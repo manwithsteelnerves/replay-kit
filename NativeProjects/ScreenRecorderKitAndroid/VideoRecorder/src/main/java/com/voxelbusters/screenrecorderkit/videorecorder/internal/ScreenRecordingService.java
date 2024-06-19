@@ -66,11 +66,11 @@ public class ScreenRecordingService extends Service
     public void onCreate()
     {
         super.onCreate();
-
+        
+        mBinder = new ScreenRecordingServiceBinder(this);
 
         if (VERSION.SDK_INT >= VERSION_CODES.Q)
         {
-            mBinder = new ScreenRecordingServiceBinder(this);
             Notification notification = createNotification();
             startForeground(FOREGROUND_SERVICE_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);
         }

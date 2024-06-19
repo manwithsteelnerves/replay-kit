@@ -10,7 +10,7 @@ namespace HardCodeLab.RockTomate.Core.Definitions
         /// <summary>
         /// Default Regex options for listed regex definitions
         /// </summary>
-#if NET_2_0
+#if NET_4_6 || NET_STANDARD_2_0
         private const RegexOptions DefaultRegexOptions = RegexOptions.Compiled;
 #else
         private const RegexOptions DefaultRegexOptions = RegexOptions.None;

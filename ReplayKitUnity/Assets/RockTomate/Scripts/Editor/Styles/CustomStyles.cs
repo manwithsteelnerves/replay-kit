@@ -140,7 +140,7 @@ namespace HardCodeLab.RockTomate.Editor.Styles
                         ? CustomIcons.Get("ico_formula_disabled_d")
                         : CustomIcons.Get("ico_formula_disabled");
 
-                    _formulaToggleStyle = new GUIStyle(EditorStyles.miniButton)
+                    _formulaToggleStyle = new GUIStyle
                     {
                         onActive = {background = icoFormulaEnabledIcon},
                         onNormal = {background = icoFormulaEnabledIcon},
@@ -149,8 +149,6 @@ namespace HardCodeLab.RockTomate.Editor.Styles
                         normal = {background = icoFormulaDisabledIcon},
                         focused = {background = icoFormulaDisabledIcon},
                         active = {background = icoFormulaDisabledIcon},
-
-                        alignment = TextAnchor.MiddleCenter,
                     };
                 }
 
@@ -224,10 +222,11 @@ namespace HardCodeLab.RockTomate.Editor.Styles
             {
                 if (_selectedListItem == null)
                 {
-                    _selectedListItem = new GUIStyle(GUI.skin.button)
+                    _selectedListItem = new GUIStyle
                     {
                         alignment = TextAnchor.MiddleLeft,
                         margin = new RectOffset(0, 0, 0, 0),
+                        padding = new RectOffset(5, 0, 0, 0),
                         normal =
                         {
                             background = SelectedListItemBackground,
@@ -249,10 +248,11 @@ namespace HardCodeLab.RockTomate.Editor.Styles
             {
                 if (_normalListItem == null)
                 {
-                    _normalListItem = new GUIStyle(GUI.skin.button)
+                    _normalListItem = new GUIStyle
                     {
                         alignment = TextAnchor.MiddleLeft,
                         margin = new RectOffset(0, 0, 0, 0),
+                        padding = new RectOffset(5, 0, 0, 0),
                         normal =
                         {
                             background = ListItemBackground,

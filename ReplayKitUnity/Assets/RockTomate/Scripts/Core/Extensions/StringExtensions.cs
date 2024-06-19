@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 
 namespace HardCodeLab.RockTomate.Core.Extensions
@@ -55,6 +57,27 @@ namespace HardCodeLab.RockTomate.Core.Extensions
             }
 
             return true;
+        }
+
+        /// <summary>
+        /// Filters out all non-alphanumeric characters from a string.
+        /// Whitespace is also excluded
+        /// </summary>
+        /// <param name="str">String that will be filtered.</param>
+        /// <returns>Filtered string.</returns>
+        public static string AlphanumOnly(this string str)
+        {
+            var strBuilder = new StringBuilder();
+
+            foreach (var c in str)
+            {
+                if (!char.IsLetterOrDigit(c) || char.IsWhiteSpace(c))
+                    continue;
+
+                strBuilder.Append(c);
+            }
+
+            return strBuilder.ToString();
         }
 
         public static bool Contains(this string source, string other, StringComparison comparisonMode)

@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Collections.Generic;
 using HardCodeLab.RockTomate.Core.Definitions;
+using UnityEngine;
 
 namespace HardCodeLab.RockTomate.Core.Data
 {
@@ -20,6 +21,12 @@ namespace HardCodeLab.RockTomate.Core.Data
         /// The key is what is used by the formula parser to map it to an actual value.
         /// </summary>
         private readonly Dictionary<string, BaseField> _jobVars = new Dictionary<string, BaseField>();
+
+        /// <summary>
+        /// Dictionary representing runtime job variables this job context contains.
+        /// These variables are disposed once Job finishes.
+        /// </summary>
+        private readonly Dictionary<string, BaseField> _runtimeVars = new Dictionary<string, BaseField>();
 
         /// <summary>
         /// Dictionary representing all bank variables this job context references
@@ -98,7 +105,7 @@ namespace HardCodeLab.RockTomate.Core.Data
             // add job variables
             foreach (var variable in job.Variables)
             {
-                Add(variable);
+                Add(variable, false);
             }
 
             // add all variables from variable banks (avoid duplicates)
@@ -128,6 +135,10 @@ namespace HardCodeLab.RockTomate.Core.Data
 
                 BaseField field;
 
+                // search in runtime variables of this job context
+                if (_runtimeVars.TryGetValue(key, out field))
+                    return field;
+
                 // search in variables list of this job context
                 if (_jobVars.TryGetValue(key, out field))
                     return field;
@@ -149,6 +160,12 @@ namespace HardCodeLab.RockTomate.Core.Data
             set
             {
                 key = key.Trim('%');
+
+                if (_runtimeVars.ContainsKey(key))
+                {
+                    _runtimeVars[key] = value;
+                    return;
+                }
 
                 if (_jobVars.ContainsKey(key))
                 {
@@ -200,48 +217,6 @@ namespace HardCodeLab.RockTomate.Core.Data
         }
 
         /// <summary>
-        /// Adds a dynamic field to the context. If it already exists, it will be replaced.
-        /// </summary>
-        /// <typeparam name="T">Value type that field predicate returns.</typeparam>
-        /// <param name="name">Name of the field.</param>
-        /// <param name="predicate">Predicate that returns a given value.</param>
-        public void Add<T>(string name, Func<T> predicate)
-        {
-            name = name.Trim('%');
-            var field = DynamicField<T>.Create(name, predicate);
-
-            if (_jobVars.ContainsKey(name))
-            {
-                _jobVars[name] = field;
-            }
-            else
-            {
-                _jobVars.Add(name, field);
-            }
-        }
-
-        /// <summary>
-        /// Adds a field to the context. If it already exists, it will be replaced.
-        /// </summary>
-        /// <typeparam name="T">Value type that field predicate returns.</typeparam>
-        /// <param name="name">Name of the field.</param>
-        /// <param name="value">Field value.</param>
-        public void Add<T>(string name, T value)
-        {
-            name = name.Trim('%');
-            var field = Field<T>.Create(name, value);
-
-            if (_jobVars.ContainsKey(name))
-            {
-                _jobVars[name] = field;
-            }
-            else
-            {
-                _jobVars.Add(name, field);
-            }
-        }
-
-        /// <summary>
         /// Adds all variables from a given variable bank.
         /// </summary>
         /// <param name="variableBank">Variable bank from which to extract variables from.</param>
@@ -254,20 +229,73 @@ namespace HardCodeLab.RockTomate.Core.Data
         }
 
         /// <summary>
+        /// Adds a dynamic field to the context. If it already exists, it will be replaced.
+        /// </summary>
+        /// <typeparam name="T">Value type that field predicate returns.</typeparam>
+        /// <param name="name">Name of the field.</param>
+        /// <param name="predicate">Predicate that returns a given value.</param>
+        public void Add<T>(string name, Func<T> predicate)
+        {
+            var field = DynamicField<T>.Create(name, predicate);
+            Add(field, true);
+        }
+
+        /// <summary>
+        /// Adds a field to the context. If it already exists, it will be replaced.
+        /// </summary>
+        /// <typeparam name="T">Value type that field predicate returns.</typeparam>
+        /// <param name="name">Name of the field.</param>
+        /// <param name="value">Field value.</param>
+        public void Add<T>(string name, T value)
+        {
+            var field = Field<T>.Create(name, value);
+            Add(field, true);
+        }
+
+        /// <summary>
         /// Adds a new context. If the field of the same name already exists, it will be replaced.
         /// </summary>
         /// <param name="field">The field which represents variable data.</param>
         public void Add(BaseField field)
         {
-            field.Name = field.Name.Trim('%');
+            Add(field, true);
+        }
+
+        /// <summary>
+        /// Adds a new field.
+        /// </summary>
+        /// <param name="field">The field which represents variable data.</param>
+        /// <param name="runtimeOnly">If true, the field will be added to runtime list of fields instead unless job vars already has a key.</param>
+        private void Add(BaseField field, bool runtimeOnly)
+        {
             if (_jobVars.ContainsKey(field.Name))
             {
                 _jobVars[field.Name] = field;
             }
             else
             {
-                _jobVars.Add(field.Name, field);
+                if (runtimeOnly)
+                {
+                    _runtimeVars.Add(field.Name, field);
+                }
+                else
+                {
+                    _jobVars.Add(field.Name, field);
+                }
             }
+        }
+
+        /// <summary>
+        /// Disposes of all runtime data.
+        /// </summary>
+        public void DisposeRuntimeData()
+        {
+            foreach (var runtimeField in _runtimeVars.Values)
+            {
+                runtimeField.Dispose();
+            }
+
+            _runtimeVars.Clear();
         }
 
         protected bool Equals(JobContext other)

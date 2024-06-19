@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using HardCodeLab.RockTomate.Core.Enums;
-using HardCodeLab.RockTomate.Core.Steps;
 
 namespace HardCodeLab.RockTomate.Core.Data
 {
@@ -58,13 +57,12 @@ namespace HardCodeLab.RockTomate.Core.Data
 
             _runtimeData[key] = value;
         }
-
+        
         /// <summary>
         /// Creates a new instance of a state from step
         /// </summary>
-        /// <param name="step"></param>
         /// <returns></returns>
-        public static StepState Create(Step step)
+        public static StepState Create()
         {
             return new StepState();
         }

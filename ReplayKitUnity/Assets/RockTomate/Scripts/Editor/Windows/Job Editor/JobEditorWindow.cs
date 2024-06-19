@@ -171,7 +171,7 @@ namespace HardCodeLab.RockTomate.Editor.Windows
             }
         }
 
-        private void ShowRecentJobsMenu()
+        private void ShowRecentJobsMenu(bool canClearHistory = true, bool isSelectable = true)
         {
             var menu = new GenericMenu();
             var recentJobs = JobEditorHistory.GetRecentJobs();
@@ -188,14 +188,17 @@ namespace HardCodeLab.RockTomate.Editor.Windows
                 var job = recentJobs[i];
                 var jobPath = AssetDatabase.GetAssetPath(job).Replace('/', '\\');
 
-                menu.AddItem(new GUIContent(jobPath), i == 0, () =>
+                menu.AddItem(new GUIContent(jobPath), isSelectable && i == 0, () =>
                 {
                     OpenJob(job); 
                 });
             }
 
-            menu.AddSeparator(string.Empty);
-            menu.AddItem(new GUIContent("Clear"), false, JobEditorHistory.Clear);
+            if (canClearHistory)
+            {
+                menu.AddSeparator(string.Empty);
+                menu.AddItem(new GUIContent("Clear"), false, JobEditorHistory.Clear);
+            }
 
             menu.ShowAsContext();
         }
@@ -240,9 +243,6 @@ namespace HardCodeLab.RockTomate.Editor.Windows
         /// <param name="job">Job that will be opened.</param>
         public static void OpenJob(Job job)
         {
-            if (Equals(JobTracker.FocusedJob, job))
-                return;
-
             InitWindow();
             JobTracker.FocusedJob = job;
             JobEditorHistory.Add(job);
@@ -286,7 +286,7 @@ namespace HardCodeLab.RockTomate.Editor.Windows
                 Repaint();
         }
 
-        private static void OnNoJobSelected()
+        private void OnNoJobSelected()
         {
             EditorGUILayout.BeginHorizontal();
             GUILayout.FlexibleSpace();
@@ -297,11 +297,14 @@ namespace HardCodeLab.RockTomate.Editor.Windows
 
             EditorGUILayout.Space();
 
-            if (GUILayout.Button("Create new Job..."))
+            if (GUILayout.Button("Create new..."))
                 ShowCreateJobDialog();
 
-            if (GUILayout.Button("Open existing Job..."))
+            if (GUILayout.Button("Open existing..."))
                 ShowOpenJobDialog();
+
+            if (GUILayout.Button("Open recent..."))
+                ShowRecentJobsMenu(false, false);
 
             GUILayout.FlexibleSpace();
             EditorGUILayout.EndVertical();

@@ -114,25 +114,21 @@ namespace HardCodeLab.RockTomate.Editor.Windows
                 variablesColumnHeader.ResizeToFit();
             }
 
-            var rootVariablesTreeModel = new TreeModel<VariableTreeElement>(GetVariableElements(RootVariableDefinitions.RootVariables.Values.ToList(), true));
             var jobVariables = JobTracker.FocusedJob != null
                 ? JobTracker.FocusedJob.Variables
                 : new List<BaseField>();
 
-            var jobVariablesTreeModel = new TreeModel<VariableTreeElement>(GetVariableElements(jobVariables, false));
-
-            _rootVariablesTreeView = new VariablesTreeView(_treeViewState, variablesColumnHeader, rootVariablesTreeModel);
-            _jobVariablesTreeView = new VariablesTreeView(_treeViewState, variablesColumnHeader, jobVariablesTreeModel);
+            _rootVariablesTreeView = new VariablesTreeView(_treeViewState, variablesColumnHeader, RootVariableDefinitions.RootVariables.Values.ToList(), VariablesTreeView.VariableTreeType.Root);
+            _jobVariablesTreeView = new VariablesTreeView(_treeViewState, variablesColumnHeader, jobVariables);
             _jobVariablesTreeView.VariableDeleted += OnJobVariableDeleted;
 
             JobTracker.FocusedJobChanged += isNewJob =>
             {
-                var jobVars = JobTracker.FocusedJob != null
+                var newJobVariablesList = JobTracker.FocusedJob != null
                     ? JobTracker.FocusedJob.Variables
                     : new List<BaseField>();
 
-                _jobVariablesTreeView.TreeModel = new TreeModel<VariableTreeElement>(GetVariableElements(jobVars, false));
-                _jobVariablesTreeView.Reload();
+                _jobVariablesTreeView.SetVariablesList(newJobVariablesList);
             };
 
             _newVariablePopup = new VariableCreationPopup();
@@ -357,23 +353,6 @@ namespace HardCodeLab.RockTomate.Editor.Windows
         private void RenderNoJobSelectedWarning()
         {
             CustomGUI.RenderLargeCenteredLabel(TreeViewRect, new GUIContent("No Job has been selected"));
-        }
-
-        private static IList<VariableTreeElement> GetVariableElements(List<BaseField> fields, bool isRootVariable)
-        {
-            var items = new List<VariableTreeElement> {VariableTreeElement.Root()};
-
-            if (fields == null)
-                return items;
-
-            for (var i = 0; i < fields.Count; i++)
-            {
-                var variableField = fields[i];
-                var variableTreeElement = new VariableTreeElement(i + 1, 0, variableField, isRootVariable);
-                items.Add(variableTreeElement);
-            }
-
-            return items;
         }
     }
 }

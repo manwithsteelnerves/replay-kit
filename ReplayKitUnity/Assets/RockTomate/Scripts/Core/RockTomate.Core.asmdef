@@ -9,7 +9,8 @@
     "allowUnsafeCode": false,
     "overrideReferences": true,
     "precompiledReferences": [
-        "OdinSerializer.dll"
+        "OdinSerializer.dll",
+        "LibGit2Sharp.dll"
     ],
     "autoReferenced": true,
     "defineConstraints": []

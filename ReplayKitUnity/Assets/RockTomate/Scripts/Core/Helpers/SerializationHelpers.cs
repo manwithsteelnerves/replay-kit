@@ -1,5 +1,7 @@
 using System.IO;
-using HardCodeLab.Libraries.OdinSerializer;
+using System.Collections.Generic;
+using UnityEngine;
+using HardCodeLab.RockTomate.Libraries.OdinSerializer;
 
 namespace HardCodeLab.RockTomate.Core.Helpers
 {
@@ -33,6 +35,20 @@ namespace HardCodeLab.RockTomate.Core.Helpers
             File.WriteAllBytes(filePath, bytes);
         }
 
+        /// <summary>
+        /// Creates a copy of given object. Also lets Unity serialize its own objects.
+        /// </summary>
+        /// <param name="original"></param>
+        /// <typeparam name="TData"></typeparam>
+        /// <returns></returns>
+        public static TData CreateCopy<TData>(TData original)
+        {
+            List<Object> unityObjectReferences;
+            var bytes = SerializationUtility.SerializeValue(original, TargetFormat, out unityObjectReferences); 
+            var copy = SerializationUtility.DeserializeValue<TData>(bytes, TargetFormat, unityObjectReferences);
+            return copy;
+        }
+        
         /// <summary>
         /// Serializes an object and returns an array of bytes.
         /// </summary>

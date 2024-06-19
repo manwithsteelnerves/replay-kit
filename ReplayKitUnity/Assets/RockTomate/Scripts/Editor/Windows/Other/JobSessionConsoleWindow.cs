@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.Collections.Generic;
+using HardCodeLab.RockTomate.Core.Helpers;
 using UnityEditor;
 using UnityEngine;
 using UnityEditor.IMGUI.Controls;
@@ -44,7 +45,7 @@ namespace HardCodeLab.RockTomate.Editor.Windows
 
         public static void InitWindow()
         {
-            var window = GetWindow<JobSessionConsoleWindow>("Job Session Console", Type.GetType("UnityEditor.ConsoleWindow,UnityEditor.dll"));
+            var window = GetWindow<JobSessionConsoleWindow>("Job Session Console", InternalEditorTypes.ConsoleWindowType);
             window.Show();
         }
 

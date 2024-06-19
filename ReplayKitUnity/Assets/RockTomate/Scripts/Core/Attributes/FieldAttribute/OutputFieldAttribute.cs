@@ -15,7 +15,7 @@ namespace HardCodeLab.RockTomate.Core.Attributes
         /// <param name="name">Name of the field which will show up in editor.</param>
         /// <param name="tooltip">Tooltip that will show up when user hovers his cursor over the field.</param>
         /// <param name="category">Field category.</param>
-        public OutputFieldAttribute(string name = "", string tooltip = "", string category = "")
+        public OutputFieldAttribute(string name = "", string tooltip = "", string category = DefaultCategory)
             : base(name, tooltip, FieldMode.NoFormula, category)
         {
         }

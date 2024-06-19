@@ -11,7 +11,7 @@ namespace HardCodeLab.RockTomate.Editor.Preferences
         [SettingsProvider]
         public static SettingsProvider CreateSettingsProvider()
         {
-            var serializedObject = RTPreferences.SerializedObject;
+            var serializedObject = RTPreferences.GenerateSerializedObject();
             var provider = new RockTomateSettingsProvider(serializedObject);
             return provider;
         }

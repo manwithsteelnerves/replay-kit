@@ -25,7 +25,7 @@ namespace HardCodeLab.RockTomate.Core.Data
             get
             {
                 var job = CreateInstance<Job>();
-                job.OnBeforeSerialize();
+                job.TryRegisterSerializedData();
                 return job;
             }
         }

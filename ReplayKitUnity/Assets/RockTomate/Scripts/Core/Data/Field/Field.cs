@@ -13,7 +13,7 @@ namespace HardCodeLab.RockTomate.Core.Data
     /// </summary>
     /// <typeparam name="T">Type this field represents.</typeparam>
     [Serializable]
-    public class Field<T> : BaseField
+    public class Field<T> : BaseField, IDisposable
     {
         /// <summary>
         /// Value of the field
@@ -23,7 +23,7 @@ namespace HardCodeLab.RockTomate.Core.Data
 
         private Field(string name, T value, bool useFormula = false, bool isReadOnly = false)
         {
-            Name = name;
+            Name = name.Trim('%');
             Formula = Formula.Create<T>();
             ReturnType = typeof(T);
             UseFormula = useFormula;
@@ -160,6 +160,14 @@ namespace HardCodeLab.RockTomate.Core.Data
             {
                 return (base.GetHashCode() * 397) ^ EqualityComparer<T>.Default.GetHashCode(_value);
             }
+        }
+
+        protected override void OnDispose()
+        {
+            if (_value is IDisposable)
+                ((IDisposable)_value).Dispose();
+
+            _value = default(T);
         }
     }
 }

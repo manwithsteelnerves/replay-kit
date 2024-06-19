@@ -1,21 +1,38 @@
 ﻿using System;
+using HardCodeLab.RockTomate.Core.Helpers;
 using UnityEditor;
 
 namespace HardCodeLab.RockTomate.Core.Extensions
 {
     public static class BuildTargetExtensions
     {
-        private static readonly Type ModuleManagerType = Type.GetType("UnityEditor.Modules.ModuleManager,UnityEditor.dll");
+        private static readonly Func<string, bool> IsPlatformSupportAddedMethodDelegate =
+            CreateIsPlatformSupportAddedMethodDelegate();
 
-        private static readonly Func<string, bool> IsPlatformSupportAddedMethodDelegate = (Func<string, bool>)Delegate.CreateDelegate(
-            typeof(Func<string, bool>),
-            ModuleManagerType.GetMethod("IsPlatformSupportLoaded",
-                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic));
+        private static readonly Func<BuildTarget, string> GetTargetStringFromBuildTargetDelegate =
+            CreateGetTargetStringFromBuildTargetDelegate();
 
-        private static readonly Func<BuildTarget, string> GetTargetStringFromBuildTargetDelegate = (Func<BuildTarget, string>)Delegate.CreateDelegate(
-            typeof(Func<BuildTarget, string>),
-            ModuleManagerType.GetMethod("GetTargetStringFromBuildTarget",
-                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic));
+        private static Func<string, bool> CreateIsPlatformSupportAddedMethodDelegate()
+        {
+            var method = InternalEditorTypes.ModuleManagerType.GetMethod("IsPlatformSupportLoaded",
+                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+
+            if (method == null)
+                throw new NullReferenceException("Couldn't find IsPlatformSupportLoaded");
+
+            return (Func<string, bool>)Delegate.CreateDelegate(typeof(Func<string, bool>), method);
+        }
+
+        private static Func<BuildTarget, string> CreateGetTargetStringFromBuildTargetDelegate()
+        {
+            var method = InternalEditorTypes.ModuleManagerType.GetMethod("GetTargetStringFromBuildTarget",
+                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+
+            if (method == null)
+                throw new NullReferenceException("Couldn't find GetTargetStringFromBuildTarget");
+
+            return (Func<BuildTarget, string>)Delegate.CreateDelegate(typeof(Func<BuildTarget, string>), method);
+        }
 
         /// <summary>
         /// Checks whether a build target is supported by this Unity Engine.

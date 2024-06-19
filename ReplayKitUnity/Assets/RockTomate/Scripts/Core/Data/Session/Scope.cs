@@ -275,6 +275,7 @@ namespace HardCodeLab.RockTomate.Core.Steps
         protected virtual IEnumerator OnExit(StepRequest request = StepRequest.None)
         {
             Request = request;
+            ScopeContext.DisposeRuntimeData();
 
             if (Exit == null)
                 yield break;

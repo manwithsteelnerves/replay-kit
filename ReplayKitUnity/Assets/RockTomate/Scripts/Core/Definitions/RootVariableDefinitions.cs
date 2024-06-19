@@ -7,6 +7,9 @@ using UnityEditor;
 using HardCodeLab.RockTomate.Core.Data;
 using HardCodeLab.RockTomate.Core.Helpers;
 using HardCodeLab.RockTomate.Core.Managers;
+#if NET_4_6 || NET_STANDARD_2_0
+using HardCodeLab.RockTomate.Core.VC.Git;
+#endif
 
 namespace HardCodeLab.RockTomate.Core.Definitions
 {
@@ -55,9 +58,9 @@ namespace HardCodeLab.RockTomate.Core.Definitions
             Field<string>.Create("StreamingAssetsDir", Application.streamingAssetsPath),
             Field<string>.Create("TempCacheDir", Application.temporaryCachePath),
             Field<string>.Create("ProductName", Application.productName),
-            #if UNITY_5_6_OR_NEWER
+#if UNITY_5_6_OR_NEWER
             Field<string>.Create("BuildGUID", Application.buildGUID),
-            #endif
+#endif
             Field<string>.Create("CloudProjectID", Application.cloudProjectId),
             Field<string>.Create("CompanyName", Application.companyName),
             Field<string>.Create("InstallerName", Application.installerName),
@@ -77,6 +80,7 @@ namespace HardCodeLab.RockTomate.Core.Definitions
             Field<string>.Create("AppDataDir", PathHelpers.GetDirectoryName(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData))),
             Field<string>.Create("LocalAppDataDir", PathHelpers.FixSlashes(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData))),
             Field<string[]>.Create("CompileSymbols", PlayerSettings.GetScriptingDefineSymbolsForGroup(BuildPipeline.GetBuildTargetGroup(EditorUserBuildSettings.activeBuildTarget)).Split(';')),
+            Field<ScriptingRuntimeVersion>.Create("ScriptingRuntimeVersion", PlayerSettings.scriptingRuntimeVersion),
             DynamicField<string>.Create("WorkDir", () => PathHelpers.FixSlashes(Environment.CurrentDirectory)),
             DynamicField<string>.Create("RunningJobName", () => JobSessionController.RunningJobName),
             DynamicField<string>.Create("RunningJobId", () => JobSessionController.RunningJobId.ToString()),
@@ -92,6 +96,11 @@ namespace HardCodeLab.RockTomate.Core.Definitions
             DynamicField<bool>.Create("IsCompiling", () => EditorApplication.isCompiling),
             DynamicField<double>.Create("TimeSinceStartup", () => EditorApplication.timeSinceStartup),
             DynamicField<BuildTarget>.Create("CurrentBuildTarget", () => EditorUserBuildSettings.activeBuildTarget),
+#if NET_4_6 || NET_STANDARD_2_0
+            DynamicField<string>.Create("GitCurrentBranch", () => GitUtils.GetCurrentBranch(PathHelpers.GetDirectoryName(Application.dataPath))),
+            DynamicField<string>.Create("GitLastCommitHash", () => GitUtils.GetLatestCommitHash(PathHelpers.GetDirectoryName(Application.dataPath))),
+            DynamicField<bool>.Create("IsGitRepo", () => GitUtils.IsGitRepo(PathHelpers.GetDirectoryName(Application.dataPath))),
+#endif
         }
         .OrderBy(x => x.Name)
         .ToList();

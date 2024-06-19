@@ -8,30 +8,27 @@ using HardCodeLab.RockTomate.Core.Extensions;
 
 namespace HardCodeLab.RockTomate.Editor.Controls
 {
-    using EnumDisplayValues_T = Dictionary<Enum, EnumDrawerCache>;
-
-    public class EnumDrawerCache
+    internal class EnumDrawerCache
     {
-        public Type EnumType;
-        public GUIContent[] DisplayNames;
-        public Enum[] Values;
+        public readonly GUIContent[] DisplayNames;
+        public readonly Enum[] Values;
+        public readonly bool HasFlags;
 
+        private EnumDrawerCache(Type enumType)
+        {
+            HasFlags = enumType.HasAttribute<FlagsAttribute>();
+            Values = EnumExtensions.GetEnumValues(enumType, true);
+            DisplayNames = EnumExtensions.GetEnumDisplayValues(enumType, true)
+                .Select(displayValue => new GUIContent(displayValue))
+                .ToArray();
+        }
+        
         public static EnumDrawerCache Create(Type enumType)
         {
             if (!enumType.IsEnum)
                 throw new Exception(string.Format("\"{0}\" is not an enum type.", enumType.FullName));
 
-            var enumDrawerCache = new EnumDrawerCache();
-
-            var enumValues = EnumExtensions.GetEnumValues(enumType, true);
-            var enumDisplayNames = EnumExtensions.GetEnumDisplayValues(enumType, true)
-                .Select(displayValue => new GUIContent(displayValue))
-                .ToArray();
-
-            enumDrawerCache.EnumType = enumType;
-            enumDrawerCache.Values = enumValues;
-            enumDrawerCache.DisplayNames = enumDisplayNames;
-
+            var enumDrawerCache = new EnumDrawerCache(enumType);
             return enumDrawerCache;
         }
     }
@@ -41,12 +38,12 @@ namespace HardCodeLab.RockTomate.Editor.Controls
         /// <summary>
         /// Stores all enum values and their display counter-parts.
         /// </summary>
-        private static readonly EnumDisplayValues_T EnumDisplayValues = new EnumDisplayValues_T();
+        private static readonly Dictionary<Enum, EnumDrawerCache> EnumDisplayValues 
+            = new Dictionary<Enum, EnumDrawerCache>();
 
-        private static EnumDrawerCache GetEnumValuesTuple(Enum enumClass)
+        private static EnumDrawerCache GetEnumCache(Enum enumClass)
         {
             EnumDrawerCache enumDrawerCache;
-
             if (!EnumDisplayValues.TryGetValue(enumClass, out enumDrawerCache))
             {
                 enumDrawerCache = EnumDrawerCache.Create(enumClass.GetType());
@@ -59,18 +56,14 @@ namespace HardCodeLab.RockTomate.Editor.Controls
         /// <inheritdoc />
         protected override Enum OnRender(GUIContent content, Enum value, FormulaCollection formulaCollection)
         {
-            bool hasFlags = value.GetType().HasAttribute<FlagsAttribute>();
-
-            if (hasFlags)
-            {
+            var enumCache = GetEnumCache(value);
+            if (enumCache.HasFlags)
                 return EditorGUILayout.EnumFlagsField(content, value);
-            }
 
             EditorGUI.BeginChangeCheck();
 
-            var enumDrawerCache = GetEnumValuesTuple(value);
-            var enumValues = enumDrawerCache.Values;
-            var enumDisplayValues = enumDrawerCache.DisplayNames;
+            var enumValues = enumCache.Values;
+            var enumDisplayValues = enumCache.DisplayNames;
 
             int selectedIndex = Array.IndexOf(enumValues, value);
             selectedIndex = EditorGUILayout.Popup(content, selectedIndex, enumDisplayValues);
@@ -86,18 +79,14 @@ namespace HardCodeLab.RockTomate.Editor.Controls
         /// <inheritdoc />
         protected override Enum OnRender(Rect rect, GUIContent content, Enum value)
         {
-            bool hasFlags = value.GetType().HasAttribute<FlagsAttribute>();
-
-            if (hasFlags)
-            {
-                return EditorGUI.EnumFlagsField(rect, content, value);
-            }
+            var enumCache = GetEnumCache(value);
+            if (enumCache.HasFlags)
+                return EditorGUILayout.EnumFlagsField(content, value);
 
             EditorGUI.BeginChangeCheck();
 
-            var enumDrawerCache = GetEnumValuesTuple(value);
-            var enumValues = enumDrawerCache.Values;
-            var enumDisplayValues = enumDrawerCache.DisplayNames;
+            var enumValues = enumCache.Values;
+            var enumDisplayValues = enumCache.DisplayNames;
 
             int selectedIndex = Array.IndexOf(enumValues, value);
             selectedIndex = EditorGUI.Popup(rect, content, selectedIndex, enumDisplayValues);

@@ -695,7 +695,7 @@ typedef void(^CallbackHandler)(NSError* _Nullable error);
 {
     // Set this to avoid stuttering
     [[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryPlayAndRecord
-                                     withOptions:AVAudioSessionCategoryOptionMixWithOthers | AVAudioSessionCategoryOptionDefaultToSpeaker
+                                     withOptions:/*AVAudioSessionCategoryOptionMixWithOthers | */AVAudioSessionCategoryOptionDefaultToSpeaker
                                            error:nil];
     
     self.session = [[AVCaptureSession alloc] init];

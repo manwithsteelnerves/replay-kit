@@ -5,7 +5,9 @@ import android.app.Fragment;
 import android.app.FragmentTransaction;
 import android.content.Context;
 import android.content.Intent;
+import android.media.projection.MediaProjectionConfig;
 import android.media.projection.MediaProjectionManager;
+import android.os.Build;
 import android.widget.Toast;
 
 import com.voxelbusters.screenrecorderkit.videorecorder.BuildConfig;
@@ -40,7 +42,13 @@ public class ScreenRecorderPermissionFragment extends Fragment
     public void requestRecordingPermission()
     {
         mProjectionManager = (MediaProjectionManager) getActivity().getSystemService(Context.MEDIA_PROJECTION_SERVICE);
-        Intent intent = mProjectionManager.createScreenCaptureIntent();
+        Intent intent;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            intent = mProjectionManager.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay());
+        } else {
+            intent = mProjectionManager.createScreenCaptureIntent();
+        }
+
         startActivityForResult(intent, REQUEST_RECORD_PERMISSION_CODE, null);
     }
 

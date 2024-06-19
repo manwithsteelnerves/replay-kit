@@ -21,9 +21,9 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
-    - Name: Id
+    - Name: _uniqueId
       Entry: 2
-      Data: 915711cd220a48a19604c7927fd401ca
+      Data: 8051545c5e5643b3be6fa3ee236fb29f
     - Name: Steps
       Entry: 7
       Data: 0|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Steps.Step,
@@ -1422,6 +1422,9 @@ MonoBehaviour:
     - Name: Name
       Entry: 1
       Data: ValueField1
+    - Name: IsPersistent
+      Entry: 5
+      Data: false
     - Name: IsReadOnly
       Entry: 5
       Data: false
@@ -1465,6 +1468,9 @@ MonoBehaviour:
     - Name: Name
       Entry: 1
       Data: ValueField2
+    - Name: IsPersistent
+      Entry: 5
+      Data: false
     - Name: IsReadOnly
       Entry: 5
       Data: false
@@ -1542,6 +1548,9 @@ MonoBehaviour:
     - Name: Name
       Entry: 1
       Data: output_dir
+    - Name: IsPersistent
+      Entry: 5
+      Data: false
     - Name: IsReadOnly
       Entry: 5
       Data: false
@@ -1585,6 +1594,9 @@ MonoBehaviour:
     - Name: Name
       Entry: 1
       Data: open_when_done
+    - Name: IsPersistent
+      Entry: 5
+      Data: false
     - Name: IsReadOnly
       Entry: 5
       Data: false

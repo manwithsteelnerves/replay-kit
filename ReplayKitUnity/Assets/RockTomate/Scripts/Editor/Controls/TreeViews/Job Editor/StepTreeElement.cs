@@ -131,23 +131,11 @@ namespace HardCodeLab.RockTomate.Editor.Controls
             get
             {
                 var status = Step.Status;
-                
-                switch (status)
-                {
-                    case StepStatus.Running:
-                        return Step.InProgressText;
 
-                    case StepStatus.None:
-                    case StepStatus.Failed:
-                    case StepStatus.Skipped:
-                    case StepStatus.Success:
-                    case StepStatus.Cancelled:
-                    case StepStatus.Preparing:
-                        return status.ToString();
+                if (status == StepStatus.Running)
+                    return Step.InProgressText; 
 
-                    default:
-                        throw new ArgumentOutOfRangeException();
-                }
+                return status.ToString();
             }
         }
 
@@ -157,8 +145,8 @@ namespace HardCodeLab.RockTomate.Editor.Controls
             {
                 switch (Step.Status)
                 {
-                    case StepStatus.Preparing:
                     case StepStatus.Running:
+                    case StepStatus.Preparing:
                         return RunningStatusColor;
 
                     case StepStatus.Success:
@@ -174,6 +162,7 @@ namespace HardCodeLab.RockTomate.Editor.Controls
                         return CancelledStatusColor;
 
                     case StepStatus.None:
+                    case StepStatus.Unknown:
                         return NeutralStatusColor;
 
                     default:

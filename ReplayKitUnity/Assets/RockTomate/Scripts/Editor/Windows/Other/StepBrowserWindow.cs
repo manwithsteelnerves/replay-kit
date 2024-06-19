@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using UnityEditor.IMGUI.Controls;
-using HardCodeLab.RockTomate.Editor.Styles;
+using HardCodeLab.RockTomate.Core.Helpers;
 using HardCodeLab.RockTomate.Core.Managers;
 using HardCodeLab.RockTomate.Core.Metadata;
 using HardCodeLab.RockTomate.Core.Extensions;
+using HardCodeLab.RockTomate.Editor.Styles;
 using HardCodeLab.RockTomate.Editor.Helpers;
 using HardCodeLab.RockTomate.Editor.Managers;
 
@@ -56,7 +57,7 @@ namespace HardCodeLab.RockTomate.Editor.Windows
         public static void InitWindow()
         {
             _initialized = false;
-            _stepBrowser = GetWindow<StepBrowserWindow>(Type.GetType("UnityEditor.SceneHierarchyWindow,UnityEditor.dll"));
+            _stepBrowser = GetWindow<StepBrowserWindow>(InternalEditorTypes.SceneHierarchyWindowType);
             _stepBrowser.minSize = new Vector2(275, 150);
             _stepBrowser.titleContent = new GUIContent("Step Browser");
             _stepBrowser.Show(true);
@@ -195,15 +196,10 @@ namespace HardCodeLab.RockTomate.Editor.Windows
             }
         }
 
-        private static bool MatchesSearchResults(StepMetadata stepMetadata)
+        private static bool MatchesSearchResults(StepMetadata stepMetadata, string searchQuery)
         {
-            if (string.IsNullOrEmpty(_searchFieldText))
-                return true;
-
-            if (!stepMetadata.Name.Contains(_searchFieldText, StringComparison.OrdinalIgnoreCase))
-                return false;
-
-            return true;
+            var stepName = stepMetadata.Name.AlphanumOnly();
+            return stepName.Contains(searchQuery, StringComparison.OrdinalIgnoreCase);
         }
 
         private void FilterResults()
@@ -211,17 +207,19 @@ namespace HardCodeLab.RockTomate.Editor.Windows
             _filteredResults.Clear();
             _resultCount = 0;
 
+            var searchQuery = _searchFieldText.AlphanumOnly();
+
             foreach (var stepCategory in _stepCategories)
             {
                 List<Type> filteredSteps;
 
-                if (!string.IsNullOrEmpty(_searchFieldText))
+                if (!searchQuery.IsNullOrWhiteSpace())
                 {
                     filteredSteps = StepMetadataManager.GetStepTypesByCategory(stepCategory)
                         .ToList(stepType =>
                         {
                             var stepMetadata = StepMetadataManager.GetMetadata(stepType);
-                            return MatchesSearchResults(stepMetadata);
+                            return MatchesSearchResults(stepMetadata, searchQuery);
                         });
                 }
                 else
@@ -230,7 +228,6 @@ namespace HardCodeLab.RockTomate.Editor.Windows
                 }
 
                 _filteredResults.Add(stepCategory, filteredSteps);
-
                 _resultCount += filteredSteps.Count;
             }
         }

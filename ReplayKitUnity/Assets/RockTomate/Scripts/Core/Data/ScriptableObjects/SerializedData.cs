@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using HardCodeLab.Libraries.OdinSerializer;
+using HardCodeLab.RockTomate.Libraries.OdinSerializer;
 
 namespace HardCodeLab.RockTomate.Core.Data
 {
@@ -9,10 +9,15 @@ namespace HardCodeLab.RockTomate.Core.Data
     /// Utilizes Odin Serializer to Serialize ScriptableObject and handles serialization callbacks.
     /// </summary>
     /// <seealso cref="SerializedScriptableObject" />
-    public abstract class SerializedData : SerializedScriptableObject
+    [Serializable]
+    public abstract class SerializedData : ScriptableObject, ISerializationCallbackReceiver
     {
-        private static readonly Dictionary<SerializedData, Guid> DataToId = new Dictionary<SerializedData, Guid>();
-        private static readonly Dictionary<Guid, SerializedData> IdToData = new Dictionary<Guid, SerializedData>();
+        private static readonly Dictionary<ScriptableObject, Guid> DataToId = new Dictionary<ScriptableObject, Guid>();
+        private static readonly Dictionary<Guid, ScriptableObject> IdToData = new Dictionary<Guid, ScriptableObject>();
+
+        [HideInInspector]
+        [SerializeField]
+        private SerializationData serializationData;
 
         [SerializeField]
         private Guid _uniqueId = Guid.Empty;
@@ -27,115 +32,89 @@ namespace HardCodeLab.RockTomate.Core.Data
             protected set { _uniqueId = value; }
         }
 
-        private static void RegisterSerializedData(SerializedData data)
+        private void RegisterSerializedData()
         {
             Guid id;
-            if (DataToId.TryGetValue(data, out id))
+            if (DataToId.TryGetValue(this, out id))
             {
                 // found object instance, update ID
-                data.Id = id;
-                data._mIdBackup = data.Id;
+                Id = id; 
+                _mIdBackup = Id;
                 if (!IdToData.ContainsKey(id))
-                    IdToData.Add(id, data);
+                    IdToData.Add(id, this);
 
                 return;
             }
 
-            if (data.Id == Guid.Empty)
+            if (Id == Guid.Empty)
             {
                 // No ID yet, generate a new one.
-                data.Id = Guid.NewGuid();
-                data._mIdBackup = data.Id;
-                IdToData.Add(data.Id, data);
-                DataToId.Add(data, data.Id);
+                Id = Guid.NewGuid();
+                _mIdBackup = Id;
+                IdToData.Add(Id, this);
+                DataToId.Add(this, Id);
                 return;
             }
 
-            SerializedData tmp;
-            if (!IdToData.TryGetValue(data.Id, out tmp))
+            ScriptableObject tmp;
+            if (!IdToData.TryGetValue(Id, out tmp))
             {
                 // ID not known to the DB, so just register it
-                IdToData.Add(data.Id, data);
-                DataToId.Add(data, data.Id);
-                return;
-            }
-
-            if (tmp == data)
-            {
-                // DB inconsistency
-                DataToId.Add(data, data.Id);
+                IdToData.Add(Id, this);
+                DataToId.Add(this, Id);
                 return;
             }
 
             if (tmp == null)
             {
                 // object in DB got destroyed, replace with new
-                IdToData[data.Id] = data;
-                DataToId.Add(data, data.Id);
+                IdToData[Id] = this;
+                DataToId.Add(this, Id);
+                return;
+            }
+
+            if (tmp == this)
+            {
+                // DB inconsistency
+                DataToId.Add(this, Id);
                 return;
             }
 
             // we got a duplicate, generate new ID
-            data.Id = Guid.NewGuid();
-            data._mIdBackup = data.Id;
-            IdToData.Add(data.Id, data);
-            DataToId.Add(data, data.Id);
+            Id = Guid.NewGuid();
+            _mIdBackup = Id;
+            IdToData.Add(Id, this);
+            DataToId.Add(this, Id);
         }
 
-        private static void UnregisterSerializedData(SerializedData serializedData)
+        private void UnregisterSerializedData()
         {
-            IdToData.Remove(serializedData.Id);
-            DataToId.Remove(serializedData);
+            IdToData.Remove(Id);
+            DataToId.Remove(this);
         }
 
-        protected override void OnAfterDeserialize()
+        void ISerializationCallbackReceiver.OnAfterDeserialize()
+        {
+            UnitySerializationUtility.DeserializeUnityObject(this, ref serializationData);
+            TryRegisterSerializedData();
+        }
+
+        void ISerializationCallbackReceiver.OnBeforeSerialize()
+        {
+            TryRegisterSerializedData();
+            UnitySerializationUtility.SerializeUnityObject(this, ref serializationData);
+        }
+
+        protected void TryRegisterSerializedData()
         {
             if (Id == Guid.Empty || Id != _mIdBackup)
-                RegisterSerializedData(this);
-        }
-
-        protected override void OnBeforeSerialize()
-        {
-            if (Id == Guid.Empty || Id != _mIdBackup)
-                RegisterSerializedData(this);
+                RegisterSerializedData();
         }
 
         private void OnDestroy()
         {
-            UnregisterSerializedData(this);
+            UnregisterSerializedData();
             Id = Guid.Empty;
-        }
-
-        protected bool Equals(SerializedData other)
-        {
-            return base.Equals(other) && _uniqueId.Equals(other._uniqueId) && _mIdBackup.Equals(other._mIdBackup);
-        }
-
-        /// <inheritdoc />
-        public override bool Equals(object obj)
-        {
-            if (ReferenceEquals(null, obj))
-                return false;
-
-            if (ReferenceEquals(this, obj))
-                return true;
-
-            if (obj.GetType() != GetType())
-                return false;
-
-            return Equals((SerializedData) obj);
-        }
-
-        /// <inheritdoc />
-        public override int GetHashCode()
-        {
-            unchecked
-            {
-                int hashCode = base.GetHashCode();
-                hashCode = (hashCode * 397) ^ Id.GetHashCode();
-                hashCode = (hashCode * 397) ^ _mIdBackup.GetHashCode();
-                return hashCode;
-            }
         }
     }
 }

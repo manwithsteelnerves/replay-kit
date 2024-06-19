@@ -7,8 +7,8 @@ using HardCodeLab.RockTomate.Core.Managers;
 using HardCodeLab.RockTomate.Core.Metadata;
 using HardCodeLab.RockTomate.Editor.Helpers;
 using HardCodeLab.RockTomate.Core.Extensions;
-using HardCodeLab.RockTomate.Core.Preferences;
 using HardCodeLab.RockTomate.Editor.Managers;
+using HardCodeLab.RockTomate.Core.Preferences;
 
 namespace HardCodeLab.RockTomate.Editor.Controls
 {
@@ -183,7 +183,7 @@ namespace HardCodeLab.RockTomate.Editor.Controls
                 ? string.Format("{0} *", inputField.DisplayName)
                 : inputField.DisplayName;
 
-            var tooltip = string.Format("- {0} -\n{1}", inputField.ReturnType.Name, inputField.Tooltip).Trim('\n');
+            var tooltip = string.Format("- {0} -\n{1}", inputField.ReturnType.GetPrettyTypeName(), inputField.Tooltip).Trim('\n');
             var guiContent = new GUIContent(displayName, tooltip);
 
             switch (inputField.Mode)
@@ -245,7 +245,7 @@ namespace HardCodeLab.RockTomate.Editor.Controls
         private static void RenderOutputField(FieldMetadata outputField, OutputFieldData outputFieldData)
         {
             var guiContent = new GUIContent(outputField.DisplayName,
-                string.Format("- {0} -\n{1}", outputField.ReturnType.Name, outputField.Tooltip).Trim('\n'));
+                string.Format("- {0} -\n{1}", outputField.ReturnType.GetPrettyTypeName(), outputField.Tooltip).Trim('\n'));
 
             outputFieldData.Content = EditorGUILayout.TextField(guiContent, outputFieldData.Content);
         }

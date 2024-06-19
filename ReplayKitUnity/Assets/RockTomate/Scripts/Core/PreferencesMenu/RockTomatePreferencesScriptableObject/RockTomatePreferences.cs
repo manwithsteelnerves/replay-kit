@@ -1,6 +1,7 @@
 ﻿using System;
+using HardCodeLab.RockTomate.Core.Data;
 using UnityEngine;
-using HardCodeLab.Libraries.OdinSerializer;
+using HardCodeLab.RockTomate.Libraries.OdinSerializer;
 
 namespace HardCodeLab.RockTomate.Core.Preferences
 {
@@ -32,5 +33,19 @@ namespace HardCodeLab.RockTomate.Core.Preferences
         [Header("Job Session Console")]
         [Tooltip("If enabled, log entries from the previous Job Session will be deleted.")]
         public bool ClearOnJobStart = true;
+
+#if UNITY_2019_1_OR_NEWER
+        [Header("Shortcut Mapping")]
+        public Job ShortcutJob1;
+        public Job ShortcutJob2;
+        public Job ShortcutJob3;
+        public Job ShortcutJob4;
+        public Job ShortcutJob5;
+        public Job ShortcutJob6;
+        public Job ShortcutJob7;
+        public Job ShortcutJob8;
+        public Job ShortcutJob9;
+        public Job ShortcutJob10;
+#endif
     }
 }

@@ -60,8 +60,7 @@ namespace HardCodeLab.RockTomate.Editor.Managers
         [MenuItem(RootUtilsPath + "/Open Directory/Project Root", priority = 1001)]
         public static void OpenProjectRoot()
         {
-            var targetFilePath = PathHelpers.GetFullPath(PathHelpers.Combine(Application.dataPath, "../"));
-            Process.Start("explorer.exe", targetFilePath);
+            EditorUtility.RevealInFinder(Application.dataPath);
         }
 
         [MenuItem(RootUtilsPath + "/Unlock Assemblies", priority = 2000)]

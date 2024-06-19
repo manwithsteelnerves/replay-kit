@@ -1,5 +1,6 @@
 using System.IO;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using HardCodeLab.RockTomate.Core.Extensions;
 using HardCodeLab.RockTomate.Core.Definitions;
@@ -83,6 +84,15 @@ namespace HardCodeLab.RockTomate.Core.Helpers
             return FixSlashes(Path.GetDirectoryName(path));
         }
 
+        public static bool IsDirectoryEmpty(string path)
+        {
+#if NET_4_6 || NET_STANDARD_2_0
+            return !Directory.EnumerateFileSystemEntries(path).Any();
+#else
+            return !Directory.GetFileSystemEntries(path).Any();
+#endif
+        }
+        
         /// <summary>
         /// Deletes a directory and its contents.
         /// Unlike <see cref="Directory.Delete(string, bool)"/>, it individually sets file attributes to normal, marking them safe for removal.
