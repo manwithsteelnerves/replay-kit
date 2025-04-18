@@ -190,10 +190,10 @@ public class ScreenRecordingService extends Service
 
         mMediaRecorder.setVideoSize(profile.width, profile.height);
         mMediaRecorder.setVideoEncoder(VideoEncoder.H264);
-        mMediaRecorder.setAudioChannels(2);
 
         if (isMicEnabled)
         {
+            mMediaRecorder.setAudioChannels(2);
             mMediaRecorder.setAudioEncodingBitRate(128000);
             mMediaRecorder.setAudioSamplingRate(96000);
             mMediaRecorder.setAudioEncoder(AudioEncoder.AAC);

@@ -67,7 +67,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
         public abstract void OpenRecording(CompletionCallback callback = null);
 
-        public abstract void ShareRecording(string text = null, string subject = null, CompletionCallback callback = null);
+        public abstract void ShareRecording(string title = null, string message = null, CompletionCallback callback = null);
 
         public abstract void Flush();
 

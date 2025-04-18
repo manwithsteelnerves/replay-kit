@@ -45,3 +45,7 @@ ReplayKitUnity/ReplayKit2.0BetaCustomiOSRecording.unitypackage
 ReplayKitUnity/ReplayKitBetaVuforiaTest.unitypackage
 ReplayKitUnity/obj
 settings.json
+.idea
+ReplayKitUnity/.vscode
+ReplayKitUnity/UserSettings
+.vsconfig

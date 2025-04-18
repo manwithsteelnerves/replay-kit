@@ -89,7 +89,7 @@ namespace VoxelBusters.ScreenRecorderKit
         #region Static methods
 
         public static void ShareTexture(GifTexture source, string title = null,
-            string description = null, CompletionCallback callback = null)
+            string message = null, CompletionCallback callback = null)
         {
             // Gaurd case
             if (source == null)
@@ -112,7 +112,7 @@ namespace VoxelBusters.ScreenRecorderKit
                     ServiceProvider.ShareGif(
                         remoteUrl,
                         title,
-                        description,
+                        message,
                         callback);
                 },
                 onError: (error) =>
@@ -138,7 +138,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
                 // Destroy object
                 reference.gameObject.SetActive(false);
-                DestroyImmediate(reference.gameObject);
+                DestroyImmediate(reference.transform.parent.gameObject);
             });
             renderer.Texture    = source;
         }
@@ -212,6 +212,12 @@ namespace VoxelBusters.ScreenRecorderKit
             {
                 callback?.Invoke(success: true, error: null);
                 return;
+            }
+
+            if(LastPreview != null)
+            {
+                LastPreview.Cleanup();
+                LastPreview = null;
             }
 
             // We don't have to perform any specific action wrto preparing recorder
@@ -302,8 +308,6 @@ namespace VoxelBusters.ScreenRecorderKit
                 fileName: fileName,
                 callback: (result, error) =>
                 {
-                    LastPreview = null;
-
                     // send callback
                     callback?.Invoke(result, error);
                 });
@@ -320,9 +324,9 @@ namespace VoxelBusters.ScreenRecorderKit
             OpenTexture(LastPreview, callback);
         }
 
-        public override void ShareRecording(string text = null, string subject = null, CompletionCallback callback = null)
+        public override void ShareRecording(string title = null, string message = null, CompletionCallback callback = null)
         {
-            ShareTexture(LastPreview, text, subject, callback);
+            ShareTexture(LastPreview, title, message, callback);
         }
 
         public override void Flush()
@@ -340,6 +344,12 @@ namespace VoxelBusters.ScreenRecorderKit
             {
                 var     item    = m_frames.PopLast();
                 DestroyTexture(item);
+            }
+
+            if(LastPreview != null)
+            {
+                LastPreview.Cleanup();
+                LastPreview = null;
             }
         }
 
@@ -368,7 +378,7 @@ namespace VoxelBusters.ScreenRecorderKit
 
             // Initiate export process
             string  savePath    = $"{saveFolder}/{fileName}.gif";
-			var     encoder     = new GifEncoder(repeat: m_settings.Repeat, quality: m_settings.Quality);
+			var     encoder     = new GifEncoder(repeat: m_settings.Repeat, quality: m_settings.Quality, SystemInfo.graphicsUVStartsAtTop);
 			encoder.SetDelay(Mathf.RoundToInt(m_settings.TimePerFrame * 1000f));
 			var     exportOp    = new GifExportOperation(
                 encoder: encoder,

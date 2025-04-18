@@ -140,9 +140,9 @@ namespace VoxelBusters.ScreenRecorderKit
             NativeInterface.OpenRecording((success, error) => CallbackDispatcher.InvokeOnMainThread(callback, success, error));
         }
 
-        public override void ShareRecording(string text = null, string subject = null, CompletionCallback callback = null)
+        public override void ShareRecording(string title = null, string message = null, CompletionCallback callback = null)
         {
-            NativeInterface.ShareRecording(text, subject, (success, error) => CallbackDispatcher.InvokeOnMainThread(callback, success, error));
+            NativeInterface.ShareRecording(title, message, (success, error) => CallbackDispatcher.InvokeOnMainThread(callback, success, error));
         }
 
         public override void Flush()

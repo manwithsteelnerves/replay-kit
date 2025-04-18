@@ -395,7 +395,7 @@ MonoBehaviour:
       Data: Add a copy of generated pdf file
     - Name: IsSuppressed
       Entry: 5
-      Data: false
+      Data: true
     - Name: Formulas
       Entry: 7
       Data: 26|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[HardCodeLab.RockTomate.Core.Data.FormulaCollection,
@@ -2383,10 +2383,10 @@ MonoBehaviour:
       Data: Packages/manifest.json
     - Name: 
       Entry: 1
-      Data: Assets/Plugins/Android/com.voxelbusters.screenrecorderkit.androidlib
+      Data: Assets/ExternalDependencyManager
     - Name: 
       Entry: 1
-      Data: Assets/ExternalDependencyManager
+      Data: Packages/com.unity.asset-store-tools
     - Name: 
       Entry: 13
       Data: 
@@ -4300,16 +4300,4 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: ExternalVariableBanks
-      Entry: 7
-      Data: 261|System.Collections.Generic.List`1[[HardCodeLab.RockTomate.Core.Data.Field`1[[HardCodeLab.RockTomate.Core.Data.VariableBank,
-        RockTomate.Core]], RockTomate.Core]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+  ExternalVariableBanks: []

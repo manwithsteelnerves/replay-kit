@@ -74,7 +74,7 @@ namespace VoxelBusters.ScreenRecorderKit.VideoRecorderCore.iOS
             var tagHandle = GCHandle.FromIntPtr(tag);
 
             NativeSaveRecordingListener listener = (NativeSaveRecordingListener)tagHandle.Target;
-            listener.onFailureCallback(error.Code, error.Description);
+            listener.onFailureCallback(error.Code, error.DescriptionPtr.AsString());
         }
     }
 }

@@ -37,7 +37,7 @@ namespace VoxelBusters.ScreenRecorderKit.Editor
             {
                 new ButtonMeta(label: "Documentation",  onClick: ScreenRecorderKitEditorUtility.OpenDocumentationPage),
                 new ButtonMeta(label: "Tutorials",      onClick: ScreenRecorderKitEditorUtility.OpenTutorialsPage),
-                new ButtonMeta(label: "Discord",        onClick: ScreenRecorderKitEditorUtility.OpenSupportPage),
+                new ButtonMeta(label: "Support",        onClick: ScreenRecorderKitEditorUtility.OpenSupportPage),
                 new ButtonMeta(label: "Write Review",	onClick: ScreenRecorderKitEditorUtility.OpenProductPage),
                 new ButtonMeta(label: "Subscribe",	    onClick: ScreenRecorderKitEditorUtility.OpenSubscribePage),
             };

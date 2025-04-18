@@ -72,6 +72,18 @@ namespace VoxelBusters.ScreenRecorderKit
             return Frames[index];
         }
 
+        public void Cleanup()
+        {
+            if(Frames != null)
+            {
+                foreach (var frame in Frames)
+                {
+                    Object.Destroy(frame);
+                }
+                Frames = null;
+            }
+        }
+
         internal GifFrame[] ToGifFrames() => RawFrames;
 
         #endregion

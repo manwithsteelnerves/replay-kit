@@ -276,21 +276,21 @@ public class Helper
         return true;
     }
 
-    public static void shareVideo(Context context, String filePath, String text, String subject)
+    public static void shareVideo(Context context, String filePath, String title, String message)
     {
         File file = new File(filePath);
         if (file.exists())
         {
             final Intent sharingIntent = new Intent(android.content.Intent.ACTION_SEND);
             sharingIntent.setType("video/mp4");
-            if (text != null)
+            if (title != null)
             {
-                sharingIntent.putExtra(Intent.EXTRA_TEXT, text);
+                sharingIntent.putExtra(Intent.EXTRA_TEXT, message);
             }
 
-            if (subject != null)
+            if (message != null)
             {
-                sharingIntent.putExtra(android.content.Intent.EXTRA_SUBJECT, subject);
+                sharingIntent.putExtra(android.content.Intent.EXTRA_SUBJECT, title);
             }
             Uri fileUri = FileProvider.getUriForFile(context, Helper.getFileProviderAuthoityName(context), file);
 

@@ -86,7 +86,7 @@ namespace VoxelBusters.ScreenRecorderKit.Demo
 
         public void ShareRecording()
         {
-            m_recorder.ShareRecording(callback: (success, error) =>
+            m_recorder.ShareRecording(title: "Share Video", message: "Sharing a recorded video" ,callback: (success, error) =>
             {
                 if (success)
                 {

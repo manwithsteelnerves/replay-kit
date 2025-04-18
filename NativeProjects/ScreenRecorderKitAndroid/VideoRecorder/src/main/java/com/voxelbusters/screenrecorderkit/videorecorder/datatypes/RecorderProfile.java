@@ -99,15 +99,15 @@ public class RecorderProfile
                 int camcorderProfileWidth = (int) ((isLandscape ? camcorderProfile.videoFrameWidth : camcorderProfile.videoFrameHeight));
                 int camcorderProfileHeight = (int) ((isLandscape ? camcorderProfile.videoFrameHeight : camcorderProfile.videoFrameWidth));
 
-                float aspectRatio = size.y / (size.x * 1.0f);
+                /*float aspectRatio = size.y / (size.x * 1.0f);
                 if (camcorderProfileWidth >= size.x && camcorderProfileHeight >= size.y) {
                     recorderProfile.width = size.x;
                     recorderProfile.height = size.y;
                     Log.d("RecorderProfile", "Setting the screen size : " + size.x + "   " + size.y);
-                } else {
+                } else {*/
                     recorderProfile.width = camcorderProfileWidth;
                     recorderProfile.height = camcorderProfileHeight;
-                }
+                //}
             }
 
             recorderProfile.videoBitRate = getPreferredBitRate(camcorderProfile.quality, camcorderProfile.videoBitRate, bitRateFactor);
@@ -138,18 +138,26 @@ public class RecorderProfile
                     case QUALITY_MATCH_SCREEN_SIZE:
                     case QUALITY_1080P:
                         profile = CamcorderProfile.get(CamcorderProfile.QUALITY_1080P);
+                        profile.videoFrameWidth = 1920;
+                        profile.videoFrameHeight = 1080;
                         if (profile != null)
                             return profile;
                     case QUALITY_720P:
                         profile = CamcorderProfile.get(CamcorderProfile.QUALITY_720P);
+                        profile.videoFrameWidth = 1280;
+                        profile.videoFrameHeight = 720;
                         if (profile != null)
                             return profile;
                     case QUALITY_480P:
                         profile = CamcorderProfile.get(CamcorderProfile.QUALITY_480P);
+                        profile.videoFrameWidth = 640;
+                        profile.videoFrameHeight = 480;
                         if (profile != null)
                             return profile;
                     default:
                         profile = CamcorderProfile.get(CamcorderProfile.QUALITY_LOW);
+                        profile.videoFrameWidth = 640;
+                        profile.videoFrameHeight = 480;
                         return profile;
                 }
         } catch (Exception e)

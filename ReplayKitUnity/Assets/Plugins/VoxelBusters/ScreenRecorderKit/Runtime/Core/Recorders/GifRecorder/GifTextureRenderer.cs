@@ -52,25 +52,32 @@ namespace VoxelBusters.ScreenRecorderKit
             }
 
             // Create renderer object
-            var     rendererGO          = GameObjectUtility.CreateChild("GifRenderer(Fullscreen)", canvas.transform);
+            var     rendererParentGO          = GameObjectUtility.CreateChild("GifRenderer(Fullscreen)", canvas.transform);
+            var     rendererGO              = GameObjectUtility.CreateChild("GifRenderer", rendererParentGO.transform);
             var     renderer            = rendererGO.AddComponent<GifTextureRenderer>();
             renderer.AspectMode         = AspectRatioFitter.AspectMode.FitInParent;
-            var     rendererTransform   = (RectTransform)renderer.transform;
-            rendererTransform.anchorMin = Vector2.zero;
-            rendererTransform.anchorMax = Vector2.one;
-            rendererTransform.sizeDelta = Vector2.zero;
+            var     parentTransform   = (RectTransform)rendererParentGO.transform;
+            parentTransform.anchorMin = Vector2.zero;
+            parentTransform.anchorMax = Vector2.one;
+            parentTransform.sizeDelta = Vector2.zero;
+
+            if (SystemInfo.graphicsUVStartsAtTop)
+            {
+                rendererGO.transform.localScale = new Vector3(1f, -1f, 1f);
+            }
 
             // Create close button
             if (closeButtonPrefab == null)
             {
                 closeButtonPrefab       = ResourcesUtility.LoadBuiltinAsset<GameObject>("CloseButton");
             }
-            var     closeButtonGO       = GameObjectUtility.Instantiate(closeButtonPrefab, rendererGO.transform);
+            var     closeButtonGO       = GameObjectUtility.Instantiate(closeButtonPrefab, rendererParentGO.transform);
             var     closeButtonTrans    = (RectTransform)closeButtonGO.transform;
             closeButtonTrans.pivot      = Vector2.one;
             closeButtonTrans.anchorMin  = Vector2.one;
             closeButtonTrans.anchorMax  = Vector2.one;
             closeButtonTrans.anchoredPosition   = closeButtonOffset ?? new Vector2(-32f, -32f);
+            
             var     closeButton         = closeButtonGO.AddComponentIfNotFound<Button>();
             if (closeButtonAction != null)
             {
